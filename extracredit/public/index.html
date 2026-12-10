@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extra Credit Games: free games for curious students</title>
+<meta name="description" content="Free games for curious students: study games for school, by subject and grade. No ads, no paywall, no accounts, no tracking.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Extra Credit Games">
+<meta property="og:description" content="Free games for curious students.">
+<meta property="og:url" content="https://extracredit.games/">
+<meta property="og:image" content="https://extracredit.games/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Extra Credit Games: a smiling star reading a book, with letter tiles, a number grid, and playing cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://extracredit.games/">
+<link rel="alternate" hreflang="fr" href="https://extracredit.games/fr/">
+<link rel="alternate" hreflang="x-default" href="https://extracredit.games/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #ffffff; --grid: #edf1f5; --ink: #111111; --muted: #3c434b; --soft: #5b636c;
+    --tile: #ffffff; --line: #111111; --accent: #e05a2b; --accent-text: #b23a0c; --chem: #2f5d62; --cell: #8e3b72; --cell-bar: #d94f7c; --svt: #2f6b2c; --svt-bar: #3d7a3a; --math: #4a3aa8; --math-bar: #5b4bc4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #15181b; --grid: #22272c; --ink: #f1f1f1; --muted: #c9ced4; --soft: #a9b0b8;
+            --tile: #1d2125; --line: #f1f1f1; --accent: #ff7a45; --accent-text: #ff7a45; --chem: #7fd1c6; --cell: #f19cc1; --cell-bar: #d94f7c; --svt: #8fd18a; --svt-bar: #3d7a3a; --math: #b3a8f5; --math-bar: #5b4bc4; }
+  }
+  * { box-sizing: border-box; }
+  main { position: relative; }
+  .lang { position: absolute; top: 18px; right: 22px; margin: 0; font-size: .85rem; font-weight: 700; color: var(--muted); }
+  .lang [aria-current="page"] { color: var(--ink); border-bottom: 2.5px solid var(--accent); }
+  .lang a { color: var(--muted); text-decoration: none; }
+  .lang a:hover { color: var(--accent-text); }
+  html { background: var(--paper); }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.5;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 40px; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  h1 { margin: 0; font-size: clamp(2.6rem, 9vw, 3.6rem); font-weight: 900; letter-spacing: -.045em; line-height: .95; }
+  .brand { display: flex; align-items: center; gap: clamp(10px, 2.5vw, 18px); }
+  .brand img { flex: none; width: clamp(54px, 15vw, 84px); height: auto; }
+  h1 sup { font-size: .4em; color: var(--accent-text); font-weight: 800; letter-spacing: 0; margin-left: .1em; }
+  .lede { margin: 12px 0 28px; font-size: 1.1rem; color: var(--muted); }
+
+  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+  .game { display: flex; flex-direction: column; gap: 6px; padding: 0 18px 18px; background: var(--tile);
+          border: 2.5px solid var(--line); text-decoration: none; }
+  .game .bar { height: 7px; margin: 0 -18px 12px; }
+  .game .subject { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .game .name { font-size: 1.6rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+  .game .desc { color: var(--muted); }
+  .game .go { margin-top: auto; padding-top: 6px; font-weight: 800; }
+  .game:hover .go { color: var(--accent-text); }
+  .game:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--line); }
+  @media (prefers-reduced-motion: reduce) { .game:hover { transform: none; } }
+  .more { margin: 14px 0 0; font-size: .9rem; color: var(--soft); }
+  .support-line { margin-top: 28px; }
+  .support-line a { font-weight: 700; text-decoration: none; border-bottom: 2.5px solid var(--accent); }
+  .support-line a:hover { color: var(--accent-text); }
+
+  h2 { margin: 52px 0 6px; font-size: .85rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .rule { height: 2.5px; background: var(--line); margin-bottom: 16px; }
+  .adults { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; }
+  .adults section { display: flex; flex-direction: column; align-items: flex-start; }
+  .adults h3 { margin: 0 0 4px; font-size: 1.05rem; letter-spacing: -.01em; }
+  .adults p { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
+  .adults a { margin-top: auto; font-weight: 700; text-decoration: none; border-bottom: 2.5px solid var(--accent); }
+  .adults a:hover { color: var(--accent-text); }
+
+  .promises { list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .promises li { border: 2px solid var(--line); background: var(--tile); padding: 4px 12px; font-size: .85rem; font-weight: 800; }
+  footer { margin-top: 28px; font-size: .85rem; color: var(--soft); }
+  footer p { margin: 0 0 6px; }
+
+  /* Study games, grouped by stage */
+  .study-lede { margin: 0 0 16px; color: var(--muted); }
+  .stage h3 { margin: 0 0 10px; font-size: 1.05rem; letter-spacing: -.01em; }
+  .other-track a { font-weight: 700; text-decoration: none; border-bottom: 2.5px solid var(--accent); }
+  .other-track a:hover { color: var(--accent-text); }
+  /* The Daily Extra lives at dailyextra.fun: one quiet navy strip links across */
+  .daily-strip { margin: 22px 0 0; padding: 12px 16px; background: #012c43; color: #d6e2e9; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; align-items: center; }
+  .daily-strip b { color: #fcd257; }
+  .daily-strip a { color: #fff; font-weight: 700; text-decoration: none; border-bottom: 2.5px solid #fcd257; white-space: nowrap; }
+  .daily-strip a:hover { color: #fcd257; }
+  .daily-strip a:focus-visible { outline-color: #fcd257; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="lang" aria-label="Language / Langue"><span aria-current="page">English</span> · <a href="/fr/" hreflang="fr" lang="fr">Français</a></nav>
+  <div class="brand"><img src="/icons/badge.png" alt="" width="84" height="84"><h1>Extra Credit Games</h1></div>
+  <p class="lede">Free games for curious students.</p>
+<section id="study" aria-labelledby="study-h">
+<h2 id="study-h">Study games</h2>
+<div class="rule" aria-hidden="true"></div>
+<p class="study-lede">Classic games with quick study questions between moves.</p>
+<div class="stage">
+<h3>High school · Grades 9–12 (ages 14–18)</h3>
+<div class="games">
+<a class="game" href="/trace-elements/">
+<span class="bar" style="background:#2f5d62" aria-hidden="true"></span>
+<span class="subject" style="color:var(--chem)">Chemistry · Grade 10</span>
+<span class="name">Trace Elements</span>
+<span class="desc">Use the number clues to clear the grid without touching a hazard, with a chemistry question now and then.</span>
+<span class="go">Play →</span>
+</a>
+<a class="game" href="https://cellitaire.com/">
+<span class="bar" style="background:var(--cell-bar)" aria-hidden="true"></span>
+<span class="subject" style="color:var(--cell)">Biology · Cells</span>
+<span class="name">Cellitaire</span>
+<span class="desc">Solitaire on a board shaped like a cell.</span>
+<span class="go">Play →</span>
+</a>
+</div>
+</div>
+<p class="more other-track">In French, for the French national curriculum: <a href="/fr/#study" hreflang="fr">two games for cinquième (Grade 7) →</a></p>
+<p class="more">More subjects are in the works.</p>
+</section>
+<h2>For parents and educators</h2>
+  <div class="rule" aria-hidden="true"></div>
+  <div class="adults">
+    <section>
+      <h3>How it works</h3>
+      <p>Questions appear at natural pauses. Missed ones come back later until they stick. Every question has an explanation.</p>
+      <a href="/about/#how">How it works →</a>
+    </section>
+    <section>
+      <h3>In the classroom</h3>
+      <p>See what each game covers, and share a link that sets topics and difficulty for your class.</p>
+      <a href="/about/#teachers">For teachers →</a>
+    </section>
+    <section>
+      <h3>Why this exists</h3>
+      <p>Cellitaire started when my daughter’s friend asked for a biology study game. Then I got asked for more.</p>
+      <a href="/about/#story">The story →</a>
+    </section>
+  </div>
+
+  <p class="daily-strip"><span><b>The Daily Extra</b> · little daily puzzles for all ages</span> <a href="https://dailyextra.fun/">dailyextra.fun →</a></p>
+
+  <p class="more support-line">Extra Credit Games is free for everyone. If you’d like to help cover what it costs to run, you can <a href="/support/">give a little extra</a>.</p>
+
+  <ul class="promises" aria-label="Our promises">
+    <li>No ads</li><li>No paywall</li><li>No accounts</li><li>Progress stays on your device</li>
+  </ul>
+
+  <footer>
+    <p>Questions are written with AI help and checked by automated tests. If something disagrees with a teacher or textbook, go with them.</p>
+    <p><a href="/about/#feedback">Feedback</a> · <a href="https://github.com/ExtraCreditGames/extra-credit">Code you can check</a></p>
+  </footer>
+</main>
+</body>
+</html>

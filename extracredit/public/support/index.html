@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give a Little Extra · Extra Credit Games</title>
+<meta name="description" content="The games from Extra Credit Games are free for everyone. If you enjoy them, you can help cover the cost of running them and making new ones.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Give a Little Extra · Extra Credit Games">
+<meta property="og:description" content="The games from Extra Credit Games are free for everyone. If you enjoy them, you can help cover the cost of running them and making new ones.">
+<meta property="og:url" content="https://extracredit.games/support/">
+<meta property="og:image" content="https://extracredit.games/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Extra Credit Games: a smiling star reading a book, with letter tiles, a number grid, and playing cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://extracredit.games/support/">
+<link rel="alternate" hreflang="fr" href="https://extracredit.games/fr/soutenir/">
+<link rel="alternate" hreflang="x-default" href="https://extracredit.games/support/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #ffffff; --grid: #edf1f5; --ink: #111111; --muted: #3c434b; --soft: #5b636c;
+    --tile: #ffffff; --line: #111111; --accent: #e05a2b; --accent-text: #b23a0c; --chem: #2f5d62; --cell: #8e3b72; --cell-bar: #d94f7c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #15181b; --grid: #22272c; --ink: #f1f1f1; --muted: #c9ced4; --soft: #a9b0b8;
+            --tile: #1d2125; --line: #f1f1f1; --accent: #ff7a45; --accent-text: #ff7a45; --chem: #7fd1c6; --cell: #f19cc1; --cell-bar: #d94f7c; }
+  }
+  * { box-sizing: border-box; }
+  main { position: relative; }
+  .lang { position: absolute; top: 18px; right: 22px; margin: 0; font-size: .85rem; font-weight: 700; color: var(--muted); }
+  .lang [aria-current="page"] { color: var(--ink); border-bottom: 2.5px solid var(--accent); }
+  .lang a { color: var(--muted); text-decoration: none; }
+  .lang a:hover { color: var(--accent-text); }
+  html { background: var(--paper); }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.5;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 40px; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  h1 { margin: 0; font-size: clamp(2.6rem, 9vw, 3.6rem); font-weight: 900; letter-spacing: -.045em; line-height: .95; }
+  h1 sup { font-size: .4em; color: var(--accent-text); font-weight: 800; letter-spacing: 0; margin-left: .1em; }
+  .lede { margin: 12px 0 28px; font-size: 1.1rem; color: var(--muted); }
+
+  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .game { display: flex; flex-direction: column; gap: 6px; padding: 0 18px 18px; background: var(--tile);
+          border: 2.5px solid var(--line); text-decoration: none; }
+  .game .bar { height: 7px; margin: 0 -18px 12px; }
+  .game .subject { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .game .name { font-size: 1.6rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+  .game .desc { color: var(--muted); }
+  .game .go { margin-top: auto; padding-top: 6px; font-weight: 800; }
+  .game:hover .go { color: var(--accent-text); }
+  .game:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--line); }
+  @media (prefers-reduced-motion: reduce) { .game:hover { transform: none; } }
+  .more { margin: 14px 0 0; font-size: .9rem; color: var(--soft); }
+
+  h2 { margin: 52px 0 6px; font-size: .85rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .rule { height: 2.5px; background: var(--line); margin-bottom: 16px; }
+  .adults { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; }
+  .adults section { display: flex; flex-direction: column; align-items: flex-start; }
+  .adults h3 { margin: 0 0 4px; font-size: 1.05rem; letter-spacing: -.01em; }
+  .adults p { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
+  .adults a { margin-top: auto; font-weight: 700; text-decoration: none; border-bottom: 2.5px solid var(--accent); }
+  .adults a:hover { color: var(--accent-text); }
+
+  .promises { list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .promises li { border: 2px solid var(--line); background: var(--tile); padding: 4px 12px; font-size: .85rem; font-weight: 800; }
+  footer { margin-top: 28px; font-size: .85rem; color: var(--soft); }
+  footer p { margin: 0 0 6px; }
+  .back { display: inline-block; margin-bottom: 26px; font-weight: 800; text-decoration: none; }
+  .back h1 { font-size: 2rem; }
+  article section { margin-top: 40px; scroll-margin-top: 16px; }
+  article h2 { margin: 0 0 6px; }
+  article p, article li { color: var(--muted); max-width: 40em; }
+  article ul { padding-left: 1.2em; }
+  article a { font-weight: 700; text-decoration: none; border-bottom: 2.5px solid var(--accent); }
+  table { border-collapse: collapse; margin: 10px 0; font-size: .92rem; background: var(--tile); }
+  th, td { text-align: left; padding: 6px 12px; border: 2px solid var(--line); vertical-align: top; }
+  .addr { overflow-wrap: anywhere; }
+  .example { background: var(--tile); border: 2px solid var(--line); padding: 10px 12px; display: block; }
+  .scroll { overflow-x: auto; }
+  .give { display: inline-block; margin: 8px 0 6px; padding: 12px 20px; background: var(--ink); color: var(--paper); font-weight: 800; font-size: 1.05rem; text-decoration: none; border: 2.5px solid var(--line); }
+  .give:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .give:hover { transform: none; } }
+  .fine { font-size: .92rem; }
+  .signoff { margin-top: 36px; font-weight: 800; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="lang" aria-label="Language / Langue"><span aria-current="page">English</span> · <a href="/fr/soutenir/" hreflang="fr" lang="fr">Français</a></nav>
+  <a class="back" href="/"><h1>Extra Credit Games</h1></a>
+  <p class="lede">Give a little extra.</p>
+  <article>
+    <section id="give" aria-labelledby="give-h">
+      <h2 id="give-h">Supporting Extra Credit Games</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Extra Credit Games started with a simple idea: studying should be a little more fun, and good educational games should be available to everyone.</p>
+      <p>It's an independent project making free games for curious minds of all ages. No ads. No paywalls. No accounts. No pressure.</p>
+      <p>Building and running the games does cost something, though: domains, hosting, AI and other development tools, researching and checking the questions, and the time it takes to make sure everything works.</p>
+      <p>If you're an adult who enjoys what we've made, or a parent or educator who finds these games useful, you're welcome to give a little extra. It helps keep the games running and pays for new ones.</p>
+      <p><a class="give" href="https://ko-fi.com/extracreditgames">Give a little extra on Ko-fi&nbsp;→</a></p>
+      <p class="fine">Every game stays free whether or not you give. Giving doesn't unlock anything, and everyone gets exactly the same games. You choose the amount on Ko-fi.</p>
+      <p>Prefer to tip with bitcoin? Send it over Lightning to <strong class="addr">ecgames@strike.me</strong>, or use <a href="https://strike.me/@ecgames">our Strike page</a>.</p>
+      <p>Every contribution is appreciated. None is expected.</p>
+    </section>
+
+    <section id="commission" aria-labelledby="commission-h">
+      <h2 id="commission-h">Make something possible</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Have a subject you wish were more fun to study? Schools, teachers, and organisations can fund a new game, a translation of an existing one, or questions for a particular course. Whatever we make stays free for everyone.</p>
+      <p>If you'd like to be thanked, we're happy to name you on the About page. Never inside the games, and never as advertising.</p>
+      <p>To ask about a project, email <a href="mailto:feedback@extracredit.games">feedback@extracredit.games</a> or leave a note with a contribution on <a href="https://ko-fi.com/extracreditgames">Ko-fi</a>.</p>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-h">
+      <h2 id="privacy-h">Payments and privacy</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <ul>
+        <li>If you choose to give, you pay on Ko-fi's website, not ours. Ko-fi and the payment service you pick there handle your payment details, under their own privacy policies.</li>
+        <li>Extra Credit Games never sees your card details, and nothing about a contribution is connected to the games.</li>
+        <li>Bitcoin tips go through Strike, which handles them under its own privacy policy.</li>
+        <li>There are no Ko-fi or Strike buttons or scripts on our pages, only plain links.</li>
+        <li>Contributions are voluntary support for an independent project. They are not tax-deductible charitable donations.</li>
+      </ul>
+    </section>
+  </article>
+  <p class="signoff">And if you'd rather just play a game and learn something new, that's exactly why we're here.</p>
+  <footer><p><a href="/">← Back to the games</a></p></footer>
+</main>
+</body>
+</html>

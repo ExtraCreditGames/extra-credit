@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un petit coup de pouce · Extra Credit Games</title>
+<meta name="description" content="Les jeux d’Extra Credit Games sont gratuits pour tous. S’ils vous plaisent, vous pouvez aider à couvrir leurs coûts et à en créer de nouveaux.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Un petit coup de pouce · Extra Credit Games">
+<meta property="og:description" content="Les jeux d’Extra Credit Games sont gratuits pour tous. S’ils vous plaisent, vous pouvez aider à couvrir leurs coûts et à en créer de nouveaux.">
+<meta property="og:url" content="https://extracredit.games/fr/soutenir/">
+<meta property="og:image" content="https://extracredit.games/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Extra Credit Games : une étoile souriante qui lit un livre, avec des lettres, une grille de chiffres et des cartes à jouer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://extracredit.games/support/">
+<link rel="alternate" hreflang="fr" href="https://extracredit.games/fr/soutenir/">
+<link rel="alternate" hreflang="x-default" href="https://extracredit.games/support/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #ffffff; --grid: #edf1f5; --ink: #111111; --muted: #3c434b; --soft: #5b636c;
+    --tile: #ffffff; --line: #111111; --accent: #e05a2b; --accent-text: #b23a0c; --chem: #2f5d62; --cell: #8e3b72; --cell-bar: #d94f7c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #15181b; --grid: #22272c; --ink: #f1f1f1; --muted: #c9ced4; --soft: #a9b0b8;
+            --tile: #1d2125; --line: #f1f1f1; --accent: #ff7a45; --accent-text: #ff7a45; --chem: #7fd1c6; --cell: #f19cc1; --cell-bar: #d94f7c; }
+  }
+  * { box-sizing: border-box; }
+  main { position: relative; }
+  .lang { position: absolute; top: 18px; right: 22px; margin: 0; font-size: .85rem; font-weight: 700; color: var(--muted); }
+  .lang [aria-current="page"] { color: var(--ink); border-bottom: 2.5px solid var(--accent); }
+  .lang a { color: var(--muted); text-decoration: none; }
+  .lang a:hover { color: var(--accent-text); }
+  html { background: var(--paper); }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.5;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 40px; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  h1 { margin: 0; font-size: clamp(2.6rem, 9vw, 3.6rem); font-weight: 900; letter-spacing: -.045em; line-height: .95; }
+  h1 sup { font-size: .4em; color: var(--accent-text); font-weight: 800; letter-spacing: 0; margin-left: .1em; }
+  .lede { margin: 12px 0 28px; font-size: 1.1rem; color: var(--muted); }
+
+  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .game { display: flex; flex-direction: column; gap: 6px; padding: 0 18px 18px; background: var(--tile);
+          border: 2.5px solid var(--line); text-decoration: none; }
+  .game .bar { height: 7px; margin: 0 -18px 12px; }
+  .game .subject { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .game .name { font-size: 1.6rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+  .game .desc { color: var(--muted); }
+  .game .go { margin-top: auto; padding-top: 6px; font-weight: 800; }
+  .game:hover .go { color: var(--accent-text); }
+  .game:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--line); }
+  @media (prefers-reduced-motion: reduce) { .game:hover { transform: none; } }
+  .more { margin: 14px 0 0; font-size: .9rem; color: var(--soft); }
+
+  h2 { margin: 52px 0 6px; font-size: .85rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .rule { height: 2.5px; background: var(--line); margin-bottom: 16px; }
+  .adults { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; }
+  .adults section { display: flex; flex-direction: column; align-items: flex-start; }
+  .adults h3 { margin: 0 0 4px; font-size: 1.05rem; letter-spacing: -.01em; }
+  .adults p { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
+  .adults a { margin-top: auto; font-weight: 700; text-decoration: none; border-bottom: 2.5px solid var(--accent); }
+  .adults a:hover { color: var(--accent-text); }
+
+  .promises { list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .promises li { border: 2px solid var(--line); background: var(--tile); padding: 4px 12px; font-size: .85rem; font-weight: 800; }
+  footer { margin-top: 28px; font-size: .85rem; color: var(--soft); }
+  footer p { margin: 0 0 6px; }
+  .back { display: inline-block; margin-bottom: 26px; font-weight: 800; text-decoration: none; }
+  .back h1 { font-size: 2rem; }
+  article section { margin-top: 40px; scroll-margin-top: 16px; }
+  article h2 { margin: 0 0 6px; }
+  article p, article li { color: var(--muted); max-width: 40em; }
+  article ul { padding-left: 1.2em; }
+  article a { font-weight: 700; text-decoration: none; border-bottom: 2.5px solid var(--accent); }
+  table { border-collapse: collapse; margin: 10px 0; font-size: .92rem; background: var(--tile); }
+  th, td { text-align: left; padding: 6px 12px; border: 2px solid var(--line); vertical-align: top; }
+  .addr { overflow-wrap: anywhere; }
+  .example { background: var(--tile); border: 2px solid var(--line); padding: 10px 12px; display: block; }
+  .scroll { overflow-x: auto; }
+  .give { display: inline-block; margin: 8px 0 6px; padding: 12px 20px; background: var(--ink); color: var(--paper); font-weight: 800; font-size: 1.05rem; text-decoration: none; border: 2.5px solid var(--line); }
+  .give:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .give:hover { transform: none; } }
+  .fine { font-size: .92rem; }
+  .signoff { margin-top: 36px; font-weight: 800; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="lang" aria-label="Langue / Language"><a href="/support/" hreflang="en" lang="en">English</a> · <span aria-current="page">Français</span></nav>
+  <a class="back" href="/fr/"><h1>Extra Credit Games</h1></a>
+  <p class="lede">Un petit coup de pouce.</p>
+  <article>
+    <section id="give" aria-labelledby="give-h">
+      <h2 id="give-h">Soutenir Extra Credit Games</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Extra Credit Games est parti d’une idée simple : réviser devrait être un peu plus amusant, et de bons jeux éducatifs devraient être accessibles à tous.</p>
+      <p>C’est un projet indépendant qui crée des jeux gratuits pour les esprits curieux de tous âges. Sans pub. Sans abonnement. Sans compte. Sans pression.</p>
+      <p>Créer et faire fonctionner ces jeux a quand même un coût : les noms de domaine, l’hébergement, les outils de développement (dont l’IA), la préparation et la vérification des questions, et le temps passé à vérifier que tout fonctionne.</p>
+      <p>Si vous êtes un adulte qui apprécie ce que nous faisons, ou un parent ou un enseignant qui trouve ces jeux utiles, vous pouvez donner un petit coup de pouce. Cela aide à faire tourner les jeux et à en créer de nouveaux.</p>
+      <p><a class="give" href="https://ko-fi.com/extracreditgames">Donner un coup de pouce sur Ko-fi&nbsp;→</a></p>
+      <p class="fine">Tous les jeux restent gratuits, que vous donniez ou non. Donner ne débloque rien : tout le monde a exactement les mêmes jeux. Vous choisissez le montant sur Ko-fi (site en anglais).</p>
+      <p>Vous préférez donner en bitcoin ? Envoyez-le via Lightning à <strong class="addr">ecgames@strike.me</strong>, ou passez par <a href="https://strike.me/@ecgames">notre page Strike</a> (site en anglais).</p>
+      <p>Chaque contribution est appréciée. Aucune n’est attendue.</p>
+    </section>
+
+    <section id="commission" aria-labelledby="commission-h">
+      <h2 id="commission-h">Rendre un projet possible</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Une matière que vous aimeriez rendre plus amusante à réviser ? Écoles, enseignants et organisations peuvent financer un nouveau jeu, la traduction d’un jeu existant, ou des questions pour un programme précis. Tout ce que nous créons reste gratuit pour tous.</p>
+      <p>Si vous le souhaitez, nous vous remercierons volontiers sur la page À propos. Jamais dans les jeux, et jamais sous forme de publicité.</p>
+      <p>Pour proposer un projet, écrivez à <a href="mailto:feedback@extracredit.games">feedback@extracredit.games</a> ou laissez un mot avec une contribution sur <a href="https://ko-fi.com/extracreditgames">Ko-fi</a>.</p>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-h">
+      <h2 id="privacy-h">Paiements et confidentialité</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <ul>
+        <li>Si vous choisissez de donner, vous payez sur le site de Ko-fi, pas sur le nôtre. Ko-fi et le service de paiement que vous y choisissez traitent vos informations de paiement, selon leurs propres règles de confidentialité.</li>
+        <li>Extra Credit Games ne voit jamais vos coordonnées bancaires, et rien de ce qui concerne une contribution n’est lié aux jeux.</li>
+        <li>Les dons en bitcoin passent par Strike, qui les traite selon ses propres règles de confidentialité.</li>
+        <li>Il n’y a ni bouton ni script Ko-fi ou Strike sur nos pages, seulement de simples liens.</li>
+        <li>Les contributions sont un soutien volontaire à un projet indépendant. Ce ne sont pas des dons ouvrant droit à une réduction d’impôt.</li>
+      </ul>
+    </section>
+  </article>
+  <p class="signoff">Et si vous préférez simplement jouer et apprendre quelque chose de nouveau, c’est exactement pour ça que nous sommes là.</p>
+  <footer><p><a href="/fr/">← Retour aux jeux</a></p></footer>
+</main>
+</body>
+</html>

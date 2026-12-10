@@ -1,0 +1,122 @@
+[
+ {
+  "id": "c2-001",
+  "chapter": 2,
+  "level": 1,
+  "type": "qcm",
+  "skill": "connaissance",
+  "prompt": "Un jardinier ajoute de l'engrais au sol de son potager. Qu'apporte-t-il surtout à ses plantes ?",
+  "choices": [
+   "Du dioxyde de carbone",
+   "De la lumière",
+   "Des sels minéraux",
+   "Du sucre déjà fabriqué"
+  ],
+  "answer": 2,
+  "explanation": "Un engrais apporte des sels minéraux, par exemple de l'azote, du phosphore et du potassium. Les racines les prélèvent dans l'eau du sol."
+ },
+ {
+  "id": "c2-002",
+  "chapter": 2,
+  "level": 2,
+  "type": "vf",
+  "skill": "connaissance",
+  "prompt": "Vrai ou faux : une plante verte prélève dans le sol, par ses racines, le dioxyde de carbone dont elle a besoin.",
+  "vrai": false,
+  "explanation": "Faux. Les racines prélèvent l'eau et les sels minéraux du sol. Le dioxyde de carbone vient de l'air : il entre dans les feuilles par de petits orifices, les stomates."
+ },
+ {
+  "id": "c2-003",
+  "chapter": 2,
+  "level": 2,
+  "type": "qcm",
+  "skill": "graphique",
+  "prompt": "D'après le graphique, de combien de centimètres le plant a-t-il grandi entre le jour 5 et le jour 15 ?",
+  "choices": [
+   "14 cm",
+   "9 cm",
+   "5 cm",
+   "18 cm"
+  ],
+  "answer": 1,
+  "why": [
+   "14 cm est la hauteur au jour 15, pas ce que le plant a gagné.",
+   "Oui : 14 cm − 5 cm = 9 cm.",
+   "5 cm est la hauteur au jour 5.",
+   "18 cm est la hauteur au jour 20."
+  ],
+  "figure": {
+   "kind": "line",
+   "title": "Hauteur d'un plant de haricot éclairé et arrosé",
+   "x": {
+    "label": "Temps",
+    "unit": "jours"
+   },
+   "y": {
+    "label": "Hauteur",
+    "unit": "cm"
+   },
+   "points": [
+    [
+     0,
+     2
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     14
+    ],
+    [
+     20,
+     18
+    ]
+   ]
+  },
+  "explanation": "On lit la hauteur au jour 5 (5 cm) et au jour 15 (14 cm), puis on fait la différence : le plant a grandi de 9 cm."
+ },
+ {
+  "id": "c2-004",
+  "chapter": 2,
+  "level": 3,
+  "type": "raisonnement",
+  "skill": "document",
+  "prompt": "Lis le document sur l'expérience des deux cloches. Choisis la conclusion valide.",
+  "vois": "la plante privée de dioxyde de carbone ne grandit plus, alors que l'autre continue à grandir.",
+  "sais": "les deux plantes ont reçu la même lumière, la même eau et le même sol.",
+  "choices": [
+   "la plante a besoin du dioxyde de carbone de l'air pour produire sa matière",
+   "la plante a besoin d'obscurité pour grandir",
+   "le dioxyde de carbone empêche les plantes de grandir",
+   "la plante produit sa matière seulement à partir du sol"
+  ],
+  "answer": 0,
+  "figure": {
+   "kind": "doc",
+   "text": "Deux plantes identiques sont placées sous deux cloches transparentes, à la lumière, et arrosées de la même façon. Dans la cloche A, l'air contient du dioxyde de carbone. Dans la cloche B, un produit retire tout le dioxyde de carbone de l'air. Après dix jours, la plante A a grandi et la plante B n'a presque pas changé."
+  },
+  "explanation": "Une seule chose diffère entre les deux cloches : la présence de dioxyde de carbone. La plante qui en est privée ne grandit plus, donc ce gaz est nécessaire à la production de sa matière."
+ },
+ {
+  "id": "c2-005",
+  "chapter": 2,
+  "level": 2,
+  "type": "qcm",
+  "skill": "connaissance",
+  "prompt": "Un champignon de Paris n'a pas de chlorophylle. Comment obtient-il la matière dont il a besoin ?",
+  "choices": [
+   "Il la produit à partir de la lumière, comme une plante verte",
+   "Il la prélève dans la matière produite par d'autres êtres vivants",
+   "Il la fabrique uniquement à partir de l'air",
+   "Il n'a besoin d'aucune matière pour grandir"
+  ],
+  "answer": 1,
+  "explanation": "Sans chlorophylle, un champignon ne peut pas produire sa matière à partir de la lumière. Il se nourrit de matière déjà produite par d'autres êtres vivants, par exemple des feuilles mortes ou du fumier."
+ }
+]

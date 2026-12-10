@@ -1,0 +1,129 @@
+[
+ {
+  "id": "c4-001",
+  "chapter": 4,
+  "level": 1,
+  "type": "qcm",
+  "skill": "graphique",
+  "prompt": "D'après le graphique, quelle activité dépense le plus d'énergie en 30 minutes ?",
+  "choices": [
+   "La lecture",
+   "La marche",
+   "La course",
+   "Le vélo"
+  ],
+  "answer": 2,
+  "figure": {
+   "kind": "bar",
+   "title": "Énergie dépensée en 30 minutes par un élève de 13 ans (valeurs approximatives)",
+   "x": {
+    "label": "Activité"
+   },
+   "y": {
+    "label": "Énergie",
+    "unit": "kJ"
+   },
+   "points": [
+    [
+     "Lecture",
+     120
+    ],
+    [
+     "Marche",
+     330
+    ],
+    [
+     "Vélo",
+     560
+    ],
+    [
+     "Course",
+     850
+    ]
+   ]
+  },
+  "explanation": "La barre de la course est la plus haute : environ 850 kJ. Plus l'effort est intense, plus les muscles dépensent d'énergie."
+ },
+ {
+  "id": "c4-002",
+  "chapter": 4,
+  "level": 1,
+  "type": "vf",
+  "skill": "connaissance",
+  "prompt": "Vrai ou faux : pendant un effort, les muscles consomment plus de dioxygène qu'au repos.",
+  "vrai": true,
+  "explanation": "Vrai. Les muscles qui travaillent ont besoin de plus d'énergie. Ils consomment donc plus de dioxygène et de nutriments qu'au repos."
+ },
+ {
+  "id": "c4-003",
+  "chapter": 4,
+  "level": 2,
+  "type": "raisonnement",
+  "skill": "graphique",
+  "prompt": "On mesure la température du corps d'un coureur pendant 40 minutes de course. Choisis la conclusion valide.",
+  "vois": "la température du corps monte de 37 °C à environ 38,5 °C pendant la course.",
+  "sais": "les muscles qui travaillent produisent de la chaleur.",
+  "choices": [
+   "la chaleur produite par les muscles réchauffe le corps",
+   "le coureur a de la fièvre à cause d'une maladie",
+   "la course refroidit le corps",
+   "la température du corps ne dépend pas de l'effort"
+  ],
+  "answer": 0,
+  "figure": {
+   "kind": "line",
+   "title": "Température du corps d'un coureur",
+   "x": {
+    "label": "Temps",
+    "unit": "min"
+   },
+   "y": {
+    "label": "Température",
+    "unit": "°C"
+   },
+   "points": [
+    [
+     0,
+     37.0
+    ],
+    [
+     10,
+     37.6
+    ],
+    [
+     20,
+     38.1
+    ],
+    [
+     30,
+     38.4
+    ],
+    [
+     40,
+     38.5
+    ]
+   ]
+  },
+  "explanation": "La température monte pendant la course parce que les muscles en activité produisent de la chaleur. La transpiration aide ensuite le corps à ne pas trop chauffer."
+ },
+ {
+  "id": "c4-004",
+  "chapter": 4,
+  "level": 2,
+  "type": "qcm",
+  "skill": "document",
+  "prompt": "D'après le document, pourquoi un fumeur s'essouffle-t-il plus vite pendant un effort ?",
+  "choices": [
+   "Ses muscles n'ont plus besoin de dioxygène",
+   "Ses poumons fabriquent du monoxyde de carbone",
+   "Son sang transporte moins de dioxygène jusqu'aux muscles",
+   "Son cœur s'arrête de battre pendant l'effort"
+  ],
+  "answer": 2,
+  "figure": {
+   "kind": "doc",
+   "text": "La fumée de cigarette contient un gaz toxique, le monoxyde de carbone. Il passe dans le sang au niveau des poumons et se fixe sur les globules rouges, à la place d'une partie du dioxygène. Le sang d'un fumeur transporte donc moins de dioxygène."
+  },
+  "explanation": "Le monoxyde de carbone prend la place d'une partie du dioxygène sur les globules rouges. Les muscles reçoivent moins de dioxygène, ce qui gêne l'effort."
+ }
+]

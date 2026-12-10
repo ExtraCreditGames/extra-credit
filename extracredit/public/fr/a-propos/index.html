@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos d’Extra Credit Games</title>
+<meta name="description" content="Comment fonctionnent les jeux d’Extra Credit Games, comment les utiliser en classe, pourquoi ils existent, et pourquoi ils ne collectent jamais de données personnelles.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="À propos d’Extra Credit Games">
+<meta property="og:description" content="Comment fonctionnent les jeux, comment les utiliser en classe, pourquoi ils existent, et pourquoi ils ne collectent jamais de données personnelles.">
+<meta property="og:url" content="https://extracredit.games/fr/a-propos/">
+<meta property="og:image" content="https://extracredit.games/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Extra Credit Games : une étoile souriante qui lit un livre, avec des lettres, une grille de chiffres et des cartes à jouer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://extracredit.games/about/">
+<link rel="alternate" hreflang="fr" href="https://extracredit.games/fr/a-propos/">
+<link rel="alternate" hreflang="x-default" href="https://extracredit.games/about/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #ffffff; --grid: #edf1f5; --ink: #111111; --muted: #3c434b; --soft: #5b636c;
+    --tile: #ffffff; --line: #111111; --accent: #e05a2b; --accent-text: #b23a0c; --chem: #2f5d62; --cell: #8e3b72; --cell-bar: #d94f7c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #15181b; --grid: #22272c; --ink: #f1f1f1; --muted: #c9ced4; --soft: #a9b0b8;
+            --tile: #1d2125; --line: #f1f1f1; --accent: #ff7a45; --accent-text: #ff7a45; --chem: #7fd1c6; --cell: #f19cc1; --cell-bar: #d94f7c; }
+  }
+  * { box-sizing: border-box; }
+  main { position: relative; }
+  .lang { position: absolute; top: 18px; right: 22px; margin: 0; font-size: .85rem; font-weight: 700; color: var(--muted); }
+  .lang [aria-current="page"] { color: var(--ink); border-bottom: 2.5px solid var(--accent); }
+  .lang a { color: var(--muted); text-decoration: none; }
+  .lang a:hover { color: var(--accent-text); }
+  html { background: var(--paper); }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.5;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 40px; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  h1 { margin: 0; font-size: clamp(2.6rem, 9vw, 3.6rem); font-weight: 900; letter-spacing: -.045em; line-height: .95; }
+  h1 sup { font-size: .4em; color: var(--accent-text); font-weight: 800; letter-spacing: 0; margin-left: .1em; }
+  .lede { margin: 12px 0 28px; font-size: 1.1rem; color: var(--muted); }
+
+  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .game { display: flex; flex-direction: column; gap: 6px; padding: 0 18px 18px; background: var(--tile);
+          border: 2.5px solid var(--line); text-decoration: none; }
+  .game .bar { height: 7px; margin: 0 -18px 12px; }
+  .game .subject { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .game .name { font-size: 1.6rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+  .game .desc { color: var(--muted); }
+  .game .go { margin-top: auto; padding-top: 6px; font-weight: 800; }
+  .game:hover .go { color: var(--accent-text); }
+  .game:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--line); }
+  @media (prefers-reduced-motion: reduce) { .game:hover { transform: none; } }
+  .more { margin: 14px 0 0; font-size: .9rem; color: var(--soft); }
+
+  h2 { margin: 52px 0 6px; font-size: .85rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .rule { height: 2.5px; background: var(--line); margin-bottom: 16px; }
+  .adults { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; }
+  .adults section { display: flex; flex-direction: column; align-items: flex-start; }
+  .adults h3 { margin: 0 0 4px; font-size: 1.05rem; letter-spacing: -.01em; }
+  .adults p { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
+  .adults a { margin-top: auto; font-weight: 700; text-decoration: none; border-bottom: 2.5px solid var(--accent); }
+  .adults a:hover { color: var(--accent-text); }
+
+  .promises { list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .promises li { border: 2px solid var(--line); background: var(--tile); padding: 4px 12px; font-size: .85rem; font-weight: 800; }
+  footer { margin-top: 28px; font-size: .85rem; color: var(--soft); }
+  footer p { margin: 0 0 6px; }
+  .back { display: inline-block; margin-bottom: 26px; font-weight: 800; text-decoration: none; }
+  .back h1 { font-size: 2rem; }
+  article section { margin-top: 40px; scroll-margin-top: 16px; }
+  article h2 { margin: 0 0 6px; }
+  article p, article li { color: var(--muted); max-width: 40em; }
+  article ul { padding-left: 1.2em; }
+  article a { font-weight: 700; text-decoration: none; border-bottom: 2.5px solid var(--accent); }
+  table { border-collapse: collapse; margin: 10px 0; font-size: .92rem; background: var(--tile); }
+  th, td { text-align: left; padding: 6px 12px; border: 2px solid var(--line); vertical-align: top; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; overflow-wrap: anywhere; }
+  table.settings th[scope=row] { font-weight: 400; white-space: nowrap; }
+  table.settings td:nth-child(2) { min-width: 12em; }
+  @media (max-width: 600px) {
+    table.settings, table.settings tbody, table.settings tr, table.settings th, table.settings td { display: block; }
+    table.settings { background: none; }
+    table.settings thead { display: none; }
+    table.settings tr { background: var(--tile); border: 2px solid var(--line); padding: 8px 12px; margin-bottom: 8px; }
+    table.settings th, table.settings td { border: 0; padding: 2px 0; }
+    table.settings th[scope=row] code { font-weight: 700; }
+    table.settings td:nth-child(2) { min-width: 0; }
+  }
+  .example { background: var(--tile); border: 2px solid var(--line); padding: 10px 12px; display: block; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="lang" aria-label="Langue / Language"><a href="/about/" hreflang="en" lang="en">English</a> · <span aria-current="page">Français</span></nav>
+  <a class="back" href="/fr/"><h1>Extra Credit Games</h1></a>
+  <p class="lede">À propos du projet, pour les parents et les enseignants.</p>
+  <article>
+    <section id="how" aria-labelledby="how-h">
+      <h2 id="how-h">Comment ça marche</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Chaque jeu reprend un classique que vous connaissez déjà (le solitaire, une grille d’indices chiffrés, un jeu où l’on pousse des blocs) avec de courtes questions de révision aux pauses naturelles : après quelques coups ou entre deux salles, jamais au milieu d’une action. Dans Cellitaire et Trace Elements, les élèves choisissent la fréquence des questions ; dans Trace Elements, ils peuvent aussi demander une question quand ils le veulent, ou désactiver les questions et simplement jouer. Expédition SVT pose une question à un point de contrôle après chaque nouvelle salle, et l’on peut répondre à d’autres questions pour gagner des indices.</p>
+      <ul>
+        <li><strong>Les questions ratées reviennent</strong> un peu plus tard, puis à intervalles plus longs une fois réussies, pour étaler l’entraînement dans le temps.</li>
+        <li><strong>Chaque question a une explication.</strong> Dans Trace Elements, chaque mauvaise option explique aussi l’erreur de raisonnement qui y mène.</li>
+        <li><strong>Les bonnes réponses rapportent des indices :</strong> par l’ATP dans Cellitaire et l’énergie dans Trace Elements, et directement dans Expédition SVT. Les mauvaises réponses ne font pas baisser le score.</li>
+        <li><strong>Le carnet de laboratoire de Trace Elements est toujours consultable :</strong> les notes de chaque chapitre, des exemples corrigés et un tableau périodique interactif. L’atlas cellulaire de Cellitaire est plutôt une collection : la page de chaque organite se découvre en répondant à des questions sur lui.</li>
+      </ul>
+    </section>
+
+    <section id="teachers" aria-labelledby="teachers-h">
+      <h2 id="teachers-h">Pour les enseignants</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p><strong>Trace Elements</strong> (en anglais) s’adresse à la chimie de Grade 10 (à peu près le niveau de la seconde). Il couvre sept chapitres : la matière, la structure de l’atome, le tableau périodique, les liaisons, les formules et la nomenclature, les réactions (y compris l’équilibrage des équations) et la mole. <strong>Cellitaire</strong> (en anglais) porte sur la cellule et ses organites, au niveau de la fin du collège et du début du lycée (troisième et seconde). <strong>Expédition SVT</strong>, en français, suit le programme de SVT de cinquième (cycle 4) : nutrition des animaux et des végétaux, alimentation humaine, l’organisme pendant un effort, séismes, volcans, et la dynamique des fluides sur Terre (météo, climat, vents et courants). Ses questions font aussi travailler la lecture de graphiques et de tableaux, et le raisonnement « Je vois que… Or je sais que… Donc… ».</p>
+      <p><strong>À sa place</strong>, en français, suit le programme de mathématiques de cinquième : produire et utiliser une expression littérale (calcul littéral, objectif 1). Il n’y a pas de questions à part : les casse-tête sont les maths elles-mêmes (trier, associer, construire et calculer des expressions), avec des indices libres et sans chrono.</p>
+      <p>Expédition SVT n’utilise pas de lien de classe : le parcours suit les chapitres dans l’ordre, la région des vents et des courants est ouverte dès le départ, et son Carnet propose de courtes révisions des chapitres déjà atteints.</p>
+      <p>Vous pouvez envoyer aux élèves un lien Trace Elements qui règle leurs thèmes et leurs paramètres. Seules ces valeurs publiques sont lues ; rien de personnel n’est jamais mis dans un lien ni lu depuis un lien.</p>
+      <div class="scroll"><table class="settings">
+        <thead><tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Effet</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>topics</code></th><td><code>matter</code>, <code>atomic-structure</code>, <code>periodic-table</code>, <code>bonding</code>, <code>formulas</code>, <code>reactions</code>, <code>moles</code></td><td>Les chapitres d’où viennent les questions.</td></tr>
+          <tr><th scope="row"><code>level</code></th><td><code>1</code>, <code>2</code>, <code>3</code>, <code>4</code></td><td>Niveaux de question : 1 mémorisation, 2 compréhension, 3 application, 4 analyse.</td></tr>
+          <tr><th scope="row"><code>freq</code></th><td><code>classic</code>, <code>casual</code>, <code>balanced</code>, <code>study</code></td><td>La fréquence des questions, d’aucune (classic) à fréquente (study).</td></tr>
+          <tr><th scope="row"><code>board</code></th><td><code>introductory</code>, <code>intermediate</code>, <code>advanced</code></td><td>La taille de la grille : 9 × 9, 16 × 16 ou 30 × 16.</td></tr>
+          <tr><th scope="row"><code>noguess</code></th><td><code>1</code>, <code>0</code></td><td>Avec 1, chaque grille se résout par la logique, sans deviner.</td></tr>
+          <tr><th scope="row"><code>mode</code></th><td><code>study</code></td><td>Ouvre une séance de questions sans grille.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Exemple, pour les liaisons et la mole aux niveaux 2 et 3, avec des questions fréquentes :</p>
+      <code class="example">https://extracredit.games/trace-elements/?topics=bonding,moles&amp;level=2,3&amp;freq=study</code>
+      <p>Les estimations de progression dans les jeux ne reflètent que les réponses à leurs questions. Ce ne sont pas des notes, et de courtes questions ne constituent pas une évaluation complète. Plus de détails dans le <a href="/about/trace-elements/" hreflang="en">guide pour les enseignants de Trace Elements</a> (en anglais).</p>
+    </section>
+
+    <section id="story" aria-labelledby="story-h">
+      <h2 id="story-h">L’histoire</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Cellitaire est né quand une amie de ma fille a demandé un jeu pour réviser la biologie. Ma fille en voulait un aussi : je lui ai posé quelques questions sur ce qui l’aiderait, et je l’ai construit à partir de ses réponses. L’idée était simple : prendre un jeu déjà amusant et y glisser de petites questions, pour que réviser ressemble plus à une pause qu’à des devoirs. Puis on m’en a demandé d’autres. Trace Elements est arrivé ensuite, puis Expédition SVT et À sa place, en français, et d’autres matières sont en préparation.</p>
+      <p>Il y a aussi <a href="https://dailyextra.fun/" hreflang="en">The Daily Extra</a> : trois petits casse-tête quotidiens en anglais (un mot, un mini sudoku et un défi de calcul), pour tout le monde, sans lien avec un cours. Mêmes règles que les jeux : pas de compte, pas de série à tenir, pas de pression, et l’aide est toujours gratuite.</p>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-h">
+      <h2 id="privacy-h">Confidentialité</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <ul>
+        <li>Pas de compte, pas de pub et pas de suivi. Rien de ce que vous faites dans un jeu ne nous est envoyé.</li>
+        <li>La progression est enregistrée uniquement dans le navigateur de l’élève. Trace Elements permet de l’exporter dans un fichier, de l’importer sur un autre appareil ou de l’effacer complètement.</li>
+        <li>Comme tout site web, ces pages vous parviennent par un hébergeur (Cloudflare), qui traite des informations de connexion de base, comme l’adresse IP, pour les afficher. La seule chose que nous regardons, c’est combien de fois les pages sont visitées, d’après les statistiques de Cloudflare. Les jeux n’utilisent ces informations pour rien.</li>
+        <li>Si vous choisissez de soutenir Extra Credit Games, le paiement se fait sur le site de Ko-fi, pas sur le nôtre, et n’est pas lié aux jeux. Les détails sont sur la <a href="/fr/soutenir/#privacy">page de soutien</a>.</li>
+      </ul>
+    </section>
+
+    <section id="questions" aria-labelledby="questions-h">
+      <h2 id="questions-h">À propos des questions</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Les questions et les notes ont été écrites avec l’aide d’outils d’IA et vérifiées par des tests automatiques. Pour chaque jeu, les tests vérifient le format de chaque question et cherchent les doublons. Dans Trace Elements, ils vérifient aussi les formules, l’équilibrage des équations et les calculs. Les jeux n’utilisent pas d’IA pendant que vous jouez. Les questions n’ont pas encore été relues par un enseignant. Si une réponse ne correspond pas à ce que dit votre professeur ou votre manuel, ce sont eux qui ont raison.</p>
+      <p>Chaque question de Trace Elements propose en dessous une option « Report a problem » (signaler un problème). Pour tout autre signalement, voir <a href="#feedback">Remarques et corrections</a>.</p>
+    </section>
+
+    <section id="feedback" aria-labelledby="feedback-h">
+      <h2 id="feedback-h">Remarques et corrections</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Si vous êtes parent ou enseignant et que vous repérez une erreur, avez une idée ou rencontrez un problème, écrivez à <a href="mailto:feedback@extracredit.games">feedback@extracredit.games</a>. Le message m’arrive directement et n’est publié nulle part. Indiquez le jeu et la question, et ne mentionnez ni le nom des enfants ni leur école.</p>
+      <p>Les élèves peuvent demander à un parent ou à un enseignant de l’envoyer pour eux.</p>
+    </section>
+
+    <section id="support" aria-labelledby="support-h">
+      <h2 id="support-h">Soutenir Extra Credit Games</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Les jeux sont gratuits et le resteront, sans rien à débloquer. Si vous souhaitez aider à couvrir leurs coûts et à en créer de nouveaux, voyez <a href="/fr/soutenir/">Un petit coup de pouce</a>. Les contributions passent par Ko-fi, et les jeux ne demandent jamais d’argent.</p>
+    </section>
+
+    <section id="code" aria-labelledby="code-h">
+      <h2 id="code-h">Code vérifiable</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Le code est public sous la licence PolyForm Noncommercial 1.0.0 : libre pour tout usage non commercial, y compris à l’école. Les enseignants, les élèves et les familles peuvent utiliser ces jeux librement, en classe et à la maison. Les questions, les puzzles et les illustrations appartiennent à Extra Credit Games et ne peuvent pas être copiés ni republiés.</p>
+      <p>Le code qui fait fonctionner les jeux est sur <a href="https://github.com/ExtraCreditGames/extra-credit">GitHub</a> (site en anglais), pour que chacun puisse vérifier qu’ils fonctionnent comme le décrit cette page.</p>
+    </section>
+  </article>
+
+  <ul class="promises" aria-label="Nos engagements">
+    <li>Sans pub</li><li>Sans abonnement</li><li>Sans compte</li><li>Progression gardée sur l’appareil</li>
+  </ul>
+  <footer><p><a href="/fr/">← Retour aux jeux</a></p></footer>
+</main>
+</body>
+</html>

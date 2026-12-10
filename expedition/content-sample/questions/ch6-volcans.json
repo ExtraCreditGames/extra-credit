@@ -1,0 +1,103 @@
+[
+ {
+  "id": "c6-001",
+  "chapter": 6,
+  "level": 2,
+  "type": "qcm",
+  "skill": "connaissance",
+  "prompt": "Quel est le gaz le plus abondant parmi les gaz rejetés par un volcan ?",
+  "choices": [
+   "Le dioxygène",
+   "L'hélium",
+   "Le diazote",
+   "La vapeur d'eau"
+  ],
+  "answer": 3,
+  "explanation": "Les gaz volcaniques sont surtout formés de vapeur d'eau. On y trouve aussi du dioxyde de carbone et des gaz soufrés, qui donnent leur odeur aux fumerolles."
+ },
+ {
+  "id": "c6-002",
+  "chapter": 6,
+  "level": 1,
+  "type": "vf",
+  "skill": "connaissance",
+  "prompt": "Vrai ou faux : les cendres d'une éruption explosive peuvent gêner les avions très loin du volcan.",
+  "vrai": true,
+  "explanation": "Vrai. Les cendres fines montent haut dans l'atmosphère et le vent les transporte sur de longues distances. Elles peuvent abîmer les moteurs des avions, qui doivent alors changer de route."
+ },
+ {
+  "id": "c6-003",
+  "chapter": 6,
+  "level": 3,
+  "type": "raisonnement",
+  "skill": "graphique",
+  "prompt": "Des volcanologues mesurent chaque mois la hauteur du sol au sommet d'un volcan. Choisis la conclusion valide.",
+  "vois": "le sol au sommet du volcan s'est soulevé de 60 mm en six mois.",
+  "sais": "du magma qui s'accumule sous un volcan peut faire gonfler le sol.",
+  "choices": [
+   "le volcan s'enfonce dans le sol",
+   "le volcan est sûrement éteint",
+   "du magma s'accumule sans doute sous le volcan",
+   "le soulèvement vient de la neige tombée au sommet"
+  ],
+  "answer": 2,
+  "figure": {
+   "kind": "line",
+   "title": "Soulèvement du sol au sommet d'un volcan (exemple fictif)",
+   "x": {
+    "label": "Mois"
+   },
+   "y": {
+    "label": "Soulèvement",
+    "unit": "mm"
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     18
+    ],
+    [
+     4,
+     30
+    ],
+    [
+     5,
+     44
+    ],
+    [
+     6,
+     60
+    ]
+   ]
+  },
+  "explanation": "Le sol se soulève de plus en plus. Cela montre sans doute que du magma s'accumule sous le volcan. Les volcanologues surveillent ce signe pour prévenir les habitants à temps."
+ },
+ {
+  "id": "c6-004",
+  "chapter": 6,
+  "level": 2,
+  "type": "qcm",
+  "skill": "connaissance",
+  "prompt": "Un volcanologue mesure chaque semaine les gaz soufrés qui sortent d'un volcan. À quoi cela sert-il ?",
+  "choices": [
+   "À repérer des changements qui peuvent annoncer une éruption",
+   "À fabriquer de la lave",
+   "À calculer l'âge du volcan",
+   "À empêcher le volcan d'entrer en éruption"
+  ],
+  "answer": 0,
+  "explanation": "Quand du magma monte, la quantité ou la composition des gaz qui s'échappent peut changer. Suivre ces gaz aide à repérer une éruption qui se prépare."
+ }
+]

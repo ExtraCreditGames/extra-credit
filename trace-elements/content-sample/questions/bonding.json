@@ -1,0 +1,51 @@
+{
+  "module": "bonding",
+  "questions": [
+    {
+      "id": "bond-s01", "v": 1, "module": "bonding", "topic": "ionic", "objective": "bond.ions", "level": 1, "type": "mc",
+      "prompt": "What happens to the electrons when sodium reacts with chlorine to make sodium chloride?",
+      "choices": [
+        { "text": "Each sodium atom gives one electron to a chlorine atom" },
+        { "text": "Each chlorine atom gives one electron to a sodium atom", "why": "Chlorine, a non-metal, gains an electron to fill its outer shell." },
+        { "text": "The two atoms share a pair of electrons", "why": "Sharing electrons happens between non-metal atoms, in covalent bonds." },
+        { "text": "Sodium takes a proton from chlorine", "why": "Protons never move between atoms in a chemical reaction." }
+      ],
+      "answer": 0,
+      "explanation": "Sodium loses its single outer electron to become [[Na^+]], and chlorine gains it to become [[Cl^-]]. The oppositely charged ions attract each other.",
+      "misconceptions": ["ions-change-protons"], "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    },
+    {
+      "id": "bond-s02", "v": 1, "module": "bonding", "topic": "ionic", "objective": "bond.ions", "level": 2, "type": "mc",
+      "prompt": "Magnesium forms [[Mg^2+]] ions and hydroxide ions are [[OH^-]]. Which is the formula of magnesium hydroxide?",
+      "choices": [
+        { "text": "[[MgOH2]]", "why": "Without brackets, the 2 applies only to hydrogen, so this has one oxygen atom." },
+        { "text": "[[Mg(OH)2]]" },
+        { "text": "[[MgOH]]", "why": "One [[OH^-]] ion balances only half of the 2+ charge." },
+        { "text": "[[Mg2OH]]", "why": "Two [[Mg^2+]] ions carry a 4+ charge, which one [[OH^-]] ion can't balance." }
+      ],
+      "answer": 1,
+      "explanation": "Two [[OH^-]] ions balance one [[Mg^2+]] ion. The brackets show that the 2 applies to the whole hydroxide group: [[Mg(OH)2]].",
+      "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    },
+    {
+      "id": "bond-s03", "v": 1, "module": "bonding", "topic": "covalent", "objective": "bond.shared-pairs", "level": 2, "type": "tf",
+      "prompt": "True or false: the two atoms in a molecule of [[H2]] share one pair of electrons.",
+      "answer": true,
+      "explanation": "True. Each hydrogen atom contributes one electron, and the shared pair is a single covalent bond.",
+      "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    },
+    {
+      "id": "bond-s04", "v": 1, "module": "bonding", "topic": "ionic", "objective": "bond.ions", "level": 1, "type": "mc",
+      "prompt": "Which pair of elements is most likely to form an ionic compound?",
+      "choices": [
+        { "text": "Potassium and bromine" },
+        { "text": "Carbon and oxygen", "why": "Two non-metals usually share electrons instead." },
+        { "text": "Nitrogen and hydrogen", "why": "Two non-metals usually share electrons instead." },
+        { "text": "Neon and argon", "why": "Noble gases have full outer shells and rarely form compounds." }
+      ],
+      "answer": 0,
+      "explanation": "Ionic compounds usually form between a metal and a non-metal. Potassium is a metal that loses one electron, and bromine is a non-metal that gains one.",
+      "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    }
+  ]
+}

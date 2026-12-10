@@ -1,0 +1,303 @@
+{
+ "version": 1,
+ "chapters": [
+  {
+   "id": 1,
+   "title": "L'entrée",
+   "story": "La porte grince un peu. Dans l'entrée, des cartes de calcul sont tombées du meuble à chaussures."
+  },
+  {
+   "id": 2,
+   "title": "La chambre d'amis",
+   "story": "Les tiroirs de la commode débordent de petits papiers. On les reprend un par un."
+  },
+  {
+   "id": 3,
+   "title": "La véranda",
+   "story": "Sur la table en rotin, au soleil, il reste quelques calculs à remettre en ordre."
+  }
+ ],
+ "levels": [
+  {
+   "id": "1-1",
+   "chapter": 1,
+   "type": "sort",
+   "title": "Le meuble à chaussures",
+   "prompt": "Trie les cartes : expression littérale ou expression numérique ?",
+   "hint": "Regarde si la carte contient une lettre. Les parenthèses et les signes d'opération ne sont pas des lettres.",
+   "explain": "Une expression littérale contient au moins une lettre qui désigne un nombre. Une expression numérique ne contient que des nombres.",
+   "bins": [
+    {
+     "id": "litterale",
+     "label": "Expression littérale"
+    },
+    {
+     "id": "numerique",
+     "label": "Expression numérique"
+    }
+   ],
+   "items": [
+    {
+     "text": "a + 9",
+     "bin": "litterale"
+    },
+    {
+     "text": "8 − 3",
+     "bin": "numerique"
+    },
+    {
+     "text": "5 × t",
+     "bin": "litterale"
+    },
+    {
+     "text": "12 ÷ 4 + 1",
+     "bin": "numerique"
+    },
+    {
+     "text": "m × m",
+     "bin": "litterale"
+    },
+    {
+     "text": "2 × (6 + 1)",
+     "bin": "numerique"
+    }
+   ]
+  },
+  {
+   "id": "1-2",
+   "chapter": 1,
+   "type": "match",
+   "title": "Les étiquettes du portemanteau",
+   "prompt": "Associe chaque phrase à l'expression qui lui correspond.",
+   "hint": "Pour chaque phrase, demande-toi quelle opération on fait avec le nombre y.",
+   "explain": "Acheter y objets à 3 € l'un coûte 3 × y. La moitié de y s'écrit y ÷ 2. Dans 6 ans, on aura 6 ans de plus : y + 6.",
+   "pairs": [
+    {
+     "situation": "Le prix de y cahiers à 3 € l'un",
+     "expression": "3 × y",
+     "checks": [
+      {
+       "env": {
+        "y": 4
+       },
+       "value": 12
+      }
+     ]
+    },
+    {
+     "situation": "La moitié des y élèves d'une classe",
+     "expression": "y ÷ 2",
+     "checks": [
+      {
+       "env": {
+        "y": 24
+       },
+       "value": 12
+      }
+     ]
+    },
+    {
+     "situation": "L'âge de Sam dans 6 ans, s'il a y ans aujourd'hui",
+     "expression": "y + 6",
+     "checks": [
+      {
+       "env": {
+        "y": 11
+       },
+       "value": 17
+      }
+     ]
+    }
+   ],
+   "extras": [
+    "y − 6"
+   ]
+  },
+  {
+   "id": "1-3",
+   "chapter": 1,
+   "type": "compute",
+   "title": "La carte du paillasson",
+   "prompt": "Calcule 3 × b − b pour b = 5.",
+   "hint": "Remplace chaque b par 5. La multiplication passe avant la soustraction.",
+   "explain": "3 × 5 − 5 = 15 − 5 = 10. On remplace chaque b par 5, puis on fait la multiplication avant la soustraction.",
+   "expression": "3 × b − b",
+   "env": {
+    "b": 5
+   },
+   "choices": [
+    {
+     "value": 10
+    },
+    {
+     "value": 0,
+     "why": "La soustraction a été faite en premier : 3 × (5 − 5) = 0. La multiplication passe avant la soustraction."
+    },
+    {
+     "value": 20,
+     "why": "Le signe − a été lu comme un + : 15 + 5 = 20. Ici, on enlève b."
+    }
+   ]
+  },
+  {
+   "id": "2-1",
+   "chapter": 2,
+   "type": "build",
+   "title": "Les timbres de Noé",
+   "prompt": "Écris le nombre de timbres de Noé après j semaines.",
+   "situation": "Noé a déjà 5 timbres. Chaque semaine, il en reçoit 2 de plus.",
+   "hint": "Combien de timbres reçoit-il en j semaines ? Ajoute ensuite ceux qu'il avait déjà.",
+   "explain": "En j semaines, Noé reçoit 2 × j timbres. Avec les 5 du début, il en a 2 × j + 5.",
+   "tiles": [
+    "2",
+    "×",
+    "j",
+    "+",
+    "5",
+    "−"
+   ],
+   "answer": "2 × j + 5",
+   "checks": [
+    {
+     "env": {
+      "j": 3
+     },
+     "value": 11
+    },
+    {
+     "env": {
+      "j": 10
+     },
+     "value": 25
+    }
+   ]
+  },
+  {
+   "id": "2-2",
+   "chapter": 2,
+   "type": "pattern",
+   "title": "Les cure-dents",
+   "prompt": "La figure n est une rangée de n carrés collés, faite de cure-dents. Écris le nombre de cure-dents de la figure n.",
+   "hint": "Compare les figures 1, 2 et 3 : combien de cure-dents ajoute-t-on pour chaque nouveau carré ?",
+   "explain": "Le premier carré utilise 4 cure-dents, puis chaque carré collé en ajoute 3. La figure n en utilise 3 × n + 1.",
+   "figure": {
+    "kind": "squares-row",
+    "unit": "cure-dents"
+   },
+   "tiles": [
+    "3",
+    "×",
+    "n",
+    "+",
+    "1",
+    "4"
+   ],
+   "answer": "3 × n + 1"
+  },
+  {
+   "id": "2-3",
+   "chapter": 2,
+   "type": "order",
+   "title": "Le papier du tiroir du bas",
+   "prompt": "Range les étapes du calcul de (m − 1) × 5 + 2 pour m = 3.",
+   "hint": "Remplace d'abord la lettre. Ensuite, les parenthèses passent avant tout le reste.",
+   "explain": "(3 − 1) × 5 + 2 = 2 × 5 + 2 = 10 + 2 = 12. Parenthèses, puis multiplication, puis addition.",
+   "expression": "(m − 1) × 5 + 2",
+   "env": {
+    "m": 3
+   }
+  },
+  {
+   "id": "3-1",
+   "chapter": 3,
+   "type": "sort",
+   "title": "Les pots de fleurs",
+   "prompt": "Range chaque expression selon le nombre de lettres différentes qu'elle contient.",
+   "hint": "Une lettre écrite deux fois compte une seule fois.",
+   "explain": "On compte les lettres différentes : k² − 1 n'en a qu'une, alors que x + y + 1 en a deux.",
+   "bins": [
+    {
+     "id": "une",
+     "label": "Une lettre"
+    },
+    {
+     "id": "deux",
+     "label": "Deux lettres"
+    }
+   ],
+   "items": [
+    {
+     "text": "3 × r + 2",
+     "bin": "une"
+    },
+    {
+     "text": "a × b",
+     "bin": "deux"
+    },
+    {
+     "text": "k² − 1",
+     "bin": "une"
+    },
+    {
+     "text": "x + y + 1",
+     "bin": "deux"
+    },
+    {
+     "text": "p + p",
+     "bin": "une"
+    },
+    {
+     "text": "2 × u + v",
+     "bin": "deux"
+    }
+   ]
+  },
+  {
+   "id": "3-2",
+   "chapter": 3,
+   "type": "pattern",
+   "title": "Les fanions",
+   "prompt": "La figure n est faite de n fanions triangulaires séparés. Écris le nombre de côtés à coudre pour la figure n.",
+   "hint": "Un fanion a trois côtés. Combien en faut-il pour deux fanions, puis pour trois ?",
+   "explain": "Chaque fanion a 3 côtés, donc la figure n en a 3 × n.",
+   "figure": {
+    "kind": "triangles",
+    "unit": "côtés"
+   },
+   "tiles": [
+    "3",
+    "×",
+    "n",
+    "+",
+    "2"
+   ],
+   "answer": "3 × n"
+  },
+  {
+   "id": "3-3",
+   "chapter": 3,
+   "type": "compute",
+   "title": "Le carnet sur la table",
+   "prompt": "Calcule 10 − b² pour b = 3.",
+   "hint": "Le carré se calcule avant la soustraction.",
+   "explain": "10 − 3² = 10 − 9 = 1. La puissance se calcule avant la soustraction.",
+   "expression": "10 − b²",
+   "env": {
+    "b": 3
+   },
+   "choices": [
+    {
+     "value": 1
+    },
+    {
+     "value": 49,
+     "why": "La soustraction a été faite avant le carré : (10 − 3)² = 49. Le carré passe en premier."
+    },
+    {
+     "value": 4,
+     "why": "3² a été lu comme 3 × 2 = 6. Or 3² = 3 × 3 = 9."
+    }
+   ]
+  }
+ ]
+}

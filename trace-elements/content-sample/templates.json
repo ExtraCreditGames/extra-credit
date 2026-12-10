@@ -1,0 +1,103 @@
+{
+  "note": "Sample templates for the public code. Text placeholders are {{name}}; the kinds are defined in src/learning/templates.js.",
+  "schoolAr": { "H": 1.0, "C": 12.0, "N": 14.0, "O": 16.0, "Na": 23.0, "Mg": 24.3, "S": 32.1, "Cl": 35.5, "K": 39.1, "Ca": 40.1 },
+  "avogadro": 6.022e23,
+  "lists": {
+    "compounds": [
+      { "formula": "H2O", "name": "water" },
+      { "formula": "CO2", "name": "carbon dioxide" },
+      { "formula": "NaCl", "name": "sodium chloride" },
+      { "formula": "MgO", "name": "magnesium oxide" },
+      { "formula": "CaCO3", "name": "calcium carbonate" },
+      { "formula": "KOH", "name": "potassium hydroxide" },
+      { "formula": "H2SO4", "name": "sulfuric acid" },
+      { "formula": "MgSO4·7H2O", "name": "hydrated magnesium sulfate" }
+    ],
+    "nuclides": [
+      { "symbol": "He", "z": 2, "a": 4, "charge": 0 },
+      { "symbol": "C", "z": 6, "a": 13, "charge": 0 },
+      { "symbol": "N", "z": 7, "a": 15, "charge": 0 },
+      { "symbol": "O", "z": 8, "a": 18, "charge": 0 },
+      { "symbol": "O", "z": 8, "a": 16, "charge": -2 },
+      { "symbol": "Na", "z": 11, "a": 23, "charge": 1 },
+      { "symbol": "Mg", "z": 12, "a": 25, "charge": 2 },
+      { "symbol": "Cl", "z": 17, "a": 37, "charge": -1 },
+      { "symbol": "K", "z": 19, "a": 41, "charge": 0 }
+    ],
+    "particleSpecies": [
+      { "formula": "N2", "name": "nitrogen", "particle": "molecules" },
+      { "formula": "H2O", "name": "water", "particle": "molecules" },
+      { "formula": "CH4", "name": "methane", "particle": "molecules" },
+      { "formula": "Ne", "name": "neon", "particle": "atoms" },
+      { "formula": "Ca", "name": "calcium", "particle": "atoms" }
+    ],
+    "solutes": [
+      { "formula": "KCl", "name": "potassium chloride" },
+      { "formula": "NaOH", "name": "sodium hydroxide" },
+      { "formula": "HNO3", "name": "nitric acid" },
+      { "formula": "MgSO4", "name": "magnesium sulfate" }
+    ],
+    "yieldProducts": [
+      { "formula": "CaO", "name": "calcium oxide" },
+      { "formula": "NaCl", "name": "sodium chloride" },
+      { "formula": "MgO", "name": "magnesium oxide" },
+      { "formula": "CuO", "name": "copper(II) oxide" }
+    ]
+  },
+  "templates": [
+    {
+      "id": "tpl-mr", "kind": "relative-formula-mass", "module": "moles", "topic": "relative-mass", "objective": "mol.calculate-mr", "level": 3, "list": "compounds",
+      "prompt": "Using the relative atomic masses provided, find M_{r} for {{name}} ([[{{formula}}]]). Round to one decimal place.",
+      "explanation": "M_{r} is the sum of the relative atomic masses of all the atoms in the formula: {{working}}.",
+      "sources": ["openstax-chem2e"]
+    },
+    {
+      "id": "tpl-mass-to-moles", "kind": "mass-to-moles", "module": "moles", "topic": "molar-mass", "objective": "mol.mass-moles", "level": 3, "list": "compounds",
+      "values": { "moles": [0.100, 0.200, 0.500, 1.00, 1.50, 2.00] },
+      "prompt": "A sample of {{name}}, [[{{formula}}]], has a mass of {{mass}} g. What amount is this, in moles?",
+      "explanation": "First find the molar mass: {{working}}, so M = {{molarMass}} g/mol. Then n = m ÷ M = {{mass}} ÷ {{molarMass}} = {{answer}} mol.",
+      "sources": ["openstax-chem2e"]
+    },
+    {
+      "id": "tpl-moles-to-mass", "kind": "moles-to-mass", "module": "moles", "topic": "molar-mass", "objective": "mol.mass-moles", "level": 3, "list": "compounds",
+      "values": { "moles": [0.100, 0.250, 0.500, 1.20, 2.00, 4.00] },
+      "prompt": "Find the mass, in grams, of {{moles}} mol of {{name}} ([[{{formula}}]]).",
+      "explanation": "The molar mass comes from M_{r}: {{working}}, so M = {{molarMass}} g/mol. Then m = n × M = {{moles}} × {{molarMass}} = {{answer}} g.",
+      "sources": ["openstax-chem2e"]
+    },
+    {
+      "id": "tpl-moles-to-particles", "kind": "moles-to-particles", "module": "moles", "topic": "the-mole", "objective": "mol.particles-moles", "level": 3, "list": "particleSpecies",
+      "values": { "moles": [0.200, 0.500, 1.00, 2.00, 3.50] },
+      "prompt": "A container holds {{moles}} mol of {{name}}, [[{{formula}}]]. How many {{particle}} is that?",
+      "explanation": "Multiply the amount by the Avogadro constant: {{moles}} × 6.022 × 10^{23} = {{answer}} {{particle}}.",
+      "sources": ["openstax-chem2e", "nist-avogadro"]
+    },
+    {
+      "id": "tpl-subatomic", "kind": "subatomic", "module": "atomic-structure", "topic": "atomic-mass-number", "objective": "atom.mass-number-neutrons", "level": 2, "list": "nuclides",
+      "values": { "particles": ["protons", "neutrons", "electrons"] },
+      "prompt": "Count the {{particle}} in a single {{nuclide}} {{what}}.", "ionWord": "ion", "atomWord": "atom",
+      "explanations": {
+        "protons": "The lower number, {{z}}, is the atomic number, which is the number of protons.",
+        "neutrons": "Subtract the atomic number from the mass number: {{a}} − {{z}} = {{neutrons}}.",
+        "electronsAtom": "In a neutral atom, the electron count equals the proton count: {{z}}.",
+        "electronsPositiveIon": "The {{charge}} charge shows that {{chargeSize}} electron{{s}} left the {{z}} it started with, leaving {{electrons}}.",
+        "electronsNegativeIon": "The {{charge}} charge shows {{chargeSize}} extra electron{{s}} on top of the {{z}} it started with, making {{electrons}}."
+      },
+      "sources": ["openstax-chem2e"]
+    },
+    {
+      "id": "tpl-concentration", "kind": "concentration", "module": "moles", "topic": "concentration", "objective": "mol.concentration", "level": 3, "list": "solutes",
+      "values": { "concentrations": [0.100, 0.200, 0.500, 1.00, 2.00], "volumes": [50.0, 100, 250, 500] },
+      "prompt": "A solution is made by dissolving {{moles}} mol of {{name}}, [[{{formula}}]], and adding water to make {{volume}} cm^{3}. Find its concentration in mol/dm^{3}.",
+      "explanation": "Change cm^{3} to dm^{3} by dividing by 1000: {{volume}} cm^{3} = {{volumeDm3}} dm^{3}. Then c = n ÷ V = {{moles}} ÷ {{volumeDm3}} = {{answer}} mol/dm^{3}.",
+      "sources": ["openstax-chem2e"]
+    },
+    {
+      "id": "tpl-percent-yield", "kind": "percentage-yield", "module": "moles", "topic": "limiting-yield", "objective": "mol.percentage-yield", "level": 3, "list": "yieldProducts",
+      "values": { "theoretical": [5.00, 10.0, 20.0, 30.0], "percentRange": [60, 90] },
+      "prompt": "The theoretical yield of {{name}}, [[{{formula}}]], from a reaction is {{theoretical}} g. The actual yield is {{actual}} g. Calculate the percentage yield.",
+      "explanation": "Percentage yield = actual ÷ theoretical × 100 = {{actual}} ÷ {{theoretical}} × 100 = {{answer}}%.",
+      "sources": ["openstax-chem2e"]
+    }
+  ]
+}

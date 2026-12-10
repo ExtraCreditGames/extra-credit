@@ -1,0 +1,91 @@
+/* The Science of You: rough playable version. Extra Credit ink and graph paper, deep teal game colour. */
+:root { color-scheme: light dark; --paper: #fbfaf6; --grid: #ecefe9; --ink: #15181b; --muted: #3c434b; --soft: #5b636c; --tile: #fff;
+  --game: #0f5257; --game-soft: #d9e7e5; --accent: #e05a2b; --ok: #1d6b3a; --okbg: #e5f3ea; --no: #8a3b12; --nobg: #fbe9df; --usual: #8d979f; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #15181b; --grid: #22272c; --ink: #f1f1f1; --muted: #c9ced4; --soft: #a9b0b8; --tile: #1d2125;
+    --game: #6cc3bb; --game-soft: #24393a; --accent: #ff7a45; --ok: #8fd6a8; --okbg: #173323; --no: #ffb08a; --nobg: #3a2216; --usual: #8d979f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 16px 16px;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.skip { position: absolute; left: -9999px; } .skip:focus { left: 12px; top: 12px; background: var(--tile); padding: 6px 10px; z-index: 5; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.top, main, .foot { max-width: 520px; margin: 0 auto; padding-left: 18px; padding-right: 18px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-top: 16px; padding-bottom: 10px; border-bottom: 2.5px solid var(--ink); }
+.top .name { font-weight: 900; letter-spacing: -.03em; font-size: 1.15rem; }
+.top sup { color: var(--accent); font-size: .6em; }
+.top .step { font-size: .85rem; font-weight: 700; color: var(--soft); white-space: nowrap; }
+main { padding-top: 16px; padding-bottom: 20px; }
+main:focus, main:focus-visible { outline: none; }
+.foot { font-size: .82rem; color: var(--soft); padding-bottom: 28px; }
+.foot a { color: var(--soft); }
+.ec-badge { width: 20px; height: 20px; vertical-align: -5px; margin-right: 5px; }
+h1 { font-size: clamp(2rem, 9vw, 2.6rem); font-weight: 900; letter-spacing: -.04em; line-height: 1.05; margin: 10px 0 8px; }
+h2 { font-size: 1.2rem; font-weight: 900; letter-spacing: -.02em; margin: 0 0 6px; }
+p { margin: 0 0 10px; }
+.muted { color: var(--muted); }
+.chip { display: inline-block; font-size: .78rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; color: #fff; background: #0f5257; margin-bottom: 8px; }
+.label { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin: 0 0 4px; }
+.exp { background: var(--tile); border: 2px solid var(--ink); padding: 12px 14px; margin-bottom: 12px; }
+.exp p:last-child { margin: 0; }
+.ask { font-weight: 800; font-size: 1.15rem; line-height: 1.3; margin: 0 0 12px; }
+button { font: inherit; color: var(--ink); background: var(--tile); border: 2px solid var(--ink); padding: 11px 14px; min-height: 48px; font-weight: 700; cursor: pointer; }
+button:hover:not(:disabled) { box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); }
+button:disabled { cursor: default; }
+button.primary { background: var(--ink); color: var(--paper); width: 100%; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { button:hover:not(:disabled) { transform: none; } }
+.options { display: grid; gap: 8px; margin-bottom: 12px; }
+.options button { text-align: left; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.options button.right { background: var(--okbg); border-color: var(--ok); }
+.options button.wrong { background: var(--nobg); border-color: var(--no); }
+.options .tag { font-size: .8rem; font-weight: 800; white-space: nowrap; color: var(--ok); }
+/* slider */
+.guess { text-align: center; font-size: 2.2rem; font-weight: 900; color: var(--game); line-height: 1; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--game); appearance: none; background: transparent; }
+input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: linear-gradient(to right, var(--game) var(--p, 50%), var(--game-soft) var(--p, 50%)); }
+input[type=range]::-moz-range-track { height: 10px; border-radius: 5px; background: var(--game-soft); }
+input[type=range]::-moz-range-progress { height: 10px; border-radius: 5px; background: var(--game); }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; border-radius: 50%; background: var(--tile); border: 4px solid var(--game); margin-top: -11px; }
+input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--tile); border: 4px solid var(--game); }
+.ticks { display: flex; justify-content: space-between; font-size: .8rem; color: var(--soft); margin: 0 0 14px; }
+/* reveal */
+.reveal { border-top: 2px dashed color-mix(in srgb, var(--ink) 40%, transparent); padding-top: 12px; margin-top: 4px; }
+.rows { display: grid; gap: 10px; margin: 4px 0 12px; }
+.row .lab { display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; font-weight: 700; }
+.row .lab span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.row .b { height: 16px; background: color-mix(in srgb, var(--soft) 18%, transparent); margin-top: 3px; }
+.row .b i { display: block; height: 100%; width: 0; transition: width .6s ease-out; }
+@media (prefers-reduced-motion: reduce) { .row .b i { transition: none; } }
+.verdict { font-weight: 900; font-size: 1.1rem; margin: 0 0 6px; }
+.verdict.ok { color: var(--ok); } .verdict.no { color: var(--no); }
+.src { font-size: .85rem; color: var(--soft); }
+.src a, .refs a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 2px; overflow-wrap: anywhere; }
+/* myth deck */
+.deck { position: relative; height: 230px; margin: 6px 16px 16px 0; touch-action: pan-y; }
+.card { position: absolute; inset: 0; background: var(--tile); border: 2.5px solid var(--ink); padding: 18px; display: flex; flex-direction: column; justify-content: center; }
+.card.b1 { transform: translate(8px, 8px); background: var(--game-soft); }
+.card.b2 { transform: translate(16px, 16px); background: color-mix(in srgb, var(--game-soft) 60%, var(--paper)); }
+.card.top { cursor: grab; transition: transform .25s ease-out; user-select: none; }
+.card.top.dragging { transition: none; cursor: grabbing; }
+.card .claim { font-size: 1.35rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 10px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.two button { text-align: center; font-weight: 900; }
+.two button.right { background: var(--okbg); border-color: var(--ok); }
+.two button.wrong { background: var(--nobg); border-color: var(--no); }
+/* end */
+.learned { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 6px; }
+.learned li { background: var(--tile); border: 2px solid var(--ink); padding: 8px 12px; display: flex; gap: 10px; align-items: baseline; }
+.learned .n { font-weight: 900; color: var(--game); min-width: 1.4em; }
+.refs { list-style: none; padding: 0; margin: 6px 0 16px; font-size: .88rem; color: var(--muted); }
+.refs li { padding-left: 2em; text-indent: -2em; margin: 0 0 8px; }
+.end-actions { display: grid; gap: 10px; }
+.end-actions a { text-align: center; font-weight: 700; color: var(--ink); }
+/* study drawings */
+.figure { margin: 4px 0 12px; }
+.figure svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; }
+.fig-card { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.fig-line { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.fig-label { fill: var(--ink); font: 800 15px system-ui, sans-serif; }
+.figure figcaption { text-align: center; font-size: .88rem; color: var(--soft); margin-top: 4px; }

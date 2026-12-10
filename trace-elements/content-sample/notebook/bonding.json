@@ -1,0 +1,25 @@
+{
+  "module": "bonding",
+  "title": "Chemical bonding",
+  "summary": "Atoms bond by transferring electrons (ionic bonding) or by sharing them (covalent bonding).",
+  "concepts": [
+    { "title": "Ionic bonding", "topic": "ionic", "body": [
+      "Metal atoms lose electrons to become positive ions, and non-metal atoms gain electrons to become negative ions.",
+      "In an ionic compound the charges cancel, so [[Ca^2+]] and [[Cl^-]] combine as [[CaCl2]]."
+    ] },
+    { "title": "Covalent bonding", "topic": "covalent", "body": [
+      "Non-metal atoms can share pairs of electrons. Each shared pair is one covalent bond.",
+      "In [[HCl]], hydrogen and chlorine share one pair of electrons."
+    ] }
+  ],
+  "workedExamples": [
+    { "title": "Formula from charges", "problem": "Aluminium forms [[Al^3+]] and oxygen forms [[O^2-]]. What is the formula of aluminium oxide?", "steps": ["The smallest charge both can reach is 6.", "Two [[Al^3+]] give 6+, and three [[O^2-]] give 6−."], "answer": "[[Al2O3]]" }
+  ],
+  "formulas": [],
+  "glossary": [
+    { "term": "Ion", "definition": "An atom or group of atoms with an electric charge, because it has gained or lost electrons." },
+    { "term": "Covalent bond", "definition": "A pair of electrons shared between two atoms." }
+  ],
+  "misconceptions": ["ions-change-protons"],
+  "sources": ["openstax-chem2e"]
+}

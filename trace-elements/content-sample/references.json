@@ -1,0 +1,8 @@
+{
+  "note": "Sample references for the public code.",
+  "references": [
+    { "id": "openstax-chem2e", "title": "Chemistry 2e", "publisher": "OpenStax, Rice University (CC BY 4.0)", "url": "https://openstax.org/details/books/chemistry-2e" },
+    { "id": "nist-avogadro", "title": "CODATA recommended value of the Avogadro constant", "publisher": "National Institute of Standards and Technology", "url": "https://physics.nist.gov/cgi-bin/cuu/Value?na" },
+    { "id": "pubchem-periodic-table", "title": "Periodic Table of Elements", "publisher": "PubChem, National Library of Medicine (NIH)", "url": "https://pubchem.ncbi.nlm.nih.gov/periodic-table/" }
+  ]
+}

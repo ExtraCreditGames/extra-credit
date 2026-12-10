@@ -1,0 +1,34 @@
+[
+  {
+    "topic": "Nucleus & DNA",
+    "art": "nucleus",
+    "name": "Nucleus",
+    "tag": "The instruction library",
+    "role": "A double membrane with pores keeps the chromosomes apart from the rest of the cell. DNA is copied here, and genes are read into RNA here.",
+    "fact": "A skeletal muscle fiber can have hundreds of nuclei, because each fiber forms when many cells fuse together."
+  },
+  {
+    "topic": "Mitochondria & respiration",
+    "art": "mitochondrion",
+    "name": "Mitochondrion",
+    "tag": "The energy converter",
+    "role": "Uses oxygen to finish breaking down sugars and fats. Its folded inner membrane holds the enzymes that make ATP.",
+    "fact": "Almost all of your mitochondria came from your mother, because the mitochondria in sperm are usually destroyed after fertilization."
+  },
+  {
+    "topic": "Chloroplasts & photosynthesis",
+    "art": "chloroplast",
+    "name": "Chloroplast",
+    "tag": "The sugar factory",
+    "role": "Chlorophyll in stacked membrane discs, called thylakoids, absorbs light. In the fluid around them, the stroma, carbon dioxide is built into sugar.",
+    "fact": "In many plants, chloroplasts move inside the cell: they gather toward dim light and line up edge-on to avoid strong light."
+  },
+  {
+    "topic": "Membrane & transport",
+    "art": "membrane",
+    "name": "Cell membrane",
+    "tag": "The selective border",
+    "role": "Small, uncharged molecules such as oxygen slip straight through it, while channels and pumps handle ions and larger molecules.",
+    "fact": "Water often crosses membranes through protein channels called aquaporins. Peter Agre shared the 2003 Nobel Prize in Chemistry for discovering them."
+  }
+]

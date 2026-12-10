@@ -1,0 +1,27 @@
+{
+  "module": "atomic-structure",
+  "title": "Atomic structure",
+  "summary": "Atoms are made of a tiny, heavy nucleus of protons and neutrons, with electrons in shells around it.",
+  "concepts": [
+    { "title": "The three particles", "topic": "subatomic-particles", "body": [
+      "Protons have a charge of +1 and neutrons have no charge. Both have a relative mass of about 1.",
+      "Electrons have a charge of −1 and a very small mass. In a neutral atom, the number of electrons equals the number of protons."
+    ] },
+    { "title": "Reading an atomic symbol", "topic": "atomic-mass-number", "body": [
+      "In [[^{23}_{11}Na]], the bottom number (11) is the atomic number: the number of protons. The top number (23) is the mass number: protons plus neutrons.",
+      "Neutrons = mass number − atomic number, so this sodium atom has 12 neutrons."
+    ] }
+  ],
+  "workedExamples": [
+    { "title": "Particles in an ion", "problem": "How many electrons are in a [[^{24}_{12}Mg^2+]] ion?", "steps": ["The atomic number is 12, so there are 12 protons.", "A 2+ charge means two electrons have been lost."], "answer": "12 − 2 = 10 electrons." }
+  ],
+  "formulas": [
+    { "name": "Neutrons", "expression": "neutrons = mass number − atomic number", "meaning": "Protons and neutrons together give the mass number." }
+  ],
+  "glossary": [
+    { "term": "Isotopes", "definition": "Atoms of the same element with different numbers of neutrons." },
+    { "term": "Mass number", "definition": "The total number of protons and neutrons in the nucleus of an atom." }
+  ],
+  "misconceptions": ["electron-mass-like-proton"],
+  "sources": ["openstax-chem2e", "pubchem-periodic-table"]
+}

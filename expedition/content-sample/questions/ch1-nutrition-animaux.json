@@ -1,0 +1,116 @@
+[
+ {
+  "id": "c1-001",
+  "chapter": 1,
+  "level": 1,
+  "type": "vf",
+  "skill": "connaissance",
+  "prompt": "Vrai ou faux : le dioxyde de carbone rejeté par un animal est produit par les cellules de ses organes.",
+  "vrai": true,
+  "explanation": "Vrai. En utilisant les nutriments et le dioxygène, les cellules des organes produisent du dioxyde de carbone. Le sang l'emporte jusqu'aux organes respiratoires, qui le rejettent."
+ },
+ {
+  "id": "c1-002",
+  "chapter": 1,
+  "level": 1,
+  "type": "qcm",
+  "skill": "graphique",
+  "prompt": "D'après le graphique, quel animal fait le plus de mouvements respiratoires par minute au repos ?",
+  "choices": [
+   "Le cheval",
+   "La souris",
+   "L'être humain",
+   "Le chat"
+  ],
+  "answer": 1,
+  "why": [
+   "Le cheval a la barre la plus basse : environ 12 par minute.",
+   "Oui : environ 150 par minute, la barre la plus haute.",
+   "L'être humain respire environ 15 fois par minute au repos.",
+   "Le chat respire environ 25 fois par minute au repos."
+  ],
+  "figure": {
+   "kind": "bar",
+   "title": "Mouvements respiratoires au repos (valeurs approximatives)",
+   "x": {
+    "label": "Animal"
+   },
+   "y": {
+    "label": "Fréquence respiratoire",
+    "unit": "par minute"
+   },
+   "points": [
+    [
+     "Souris",
+     150
+    ],
+    [
+     "Chat",
+     25
+    ],
+    [
+     "Être humain",
+     15
+    ],
+    [
+     "Cheval",
+     12
+    ]
+   ]
+  },
+  "explanation": "On cherche la barre la plus haute : celle de la souris, environ 150 mouvements par minute. Les petits mammifères respirent en général beaucoup plus vite que les grands."
+ },
+ {
+  "id": "c1-003",
+  "chapter": 1,
+  "level": 2,
+  "type": "raisonnement",
+  "skill": "document",
+  "prompt": "On place un escargot dans un bocal fermé avec un petit récipient d'eau de chaux. Choisis la conclusion valide.",
+  "vois": "l'eau de chaux se trouble seulement dans le bocal qui contient l'escargot.",
+  "sais": "l'eau de chaux se trouble en présence de dioxyde de carbone.",
+  "choices": [
+   "l'escargot absorbe le dioxyde de carbone de l'air",
+   "l'eau de chaux se trouble toute seule avec le temps",
+   "l'escargot rejette du dioxygène",
+   "l'escargot rejette du dioxyde de carbone"
+  ],
+  "answer": 3,
+  "figure": {
+   "kind": "table",
+   "headers": [
+    "Bocal",
+    "Contenu",
+    "Eau de chaux après 2 heures"
+   ],
+   "rows": [
+    [
+     "A",
+     "Escargot + eau de chaux",
+     "Trouble"
+    ],
+    [
+     "B (témoin)",
+     "Eau de chaux seule",
+     "Limpide"
+    ]
+   ]
+  },
+  "explanation": "La seule différence entre les bocaux est la présence de l'escargot, et l'eau de chaux ne se trouble que dans son bocal. L'escargot rejette donc du dioxyde de carbone en respirant."
+ },
+ {
+  "id": "c1-004",
+  "chapter": 1,
+  "level": 1,
+  "type": "ordre",
+  "skill": "connaissance",
+  "prompt": "Range les étapes pour mesurer la fréquence respiratoire d'un camarade.",
+  "steps": [
+   "Le camarade s'assoit et reste calme quelques minutes",
+   "On lance le chronomètre",
+   "On compte les mouvements de sa cage thoracique pendant une minute",
+   "On note le résultat dans le tableau"
+  ],
+  "explanation": "On mesure au repos, sur une durée connue : on compte les mouvements de la cage thoracique pendant une minute, puis on note le résultat pour pouvoir le comparer."
+ }
+]

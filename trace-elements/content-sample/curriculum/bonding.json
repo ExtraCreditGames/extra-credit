@@ -1,0 +1,14 @@
+{
+  "module": "bonding",
+  "topics": [
+    { "id": "ionic", "title": "Ions and ionic compounds", "objectives": [
+      { "id": "bond.ions", "text": "Students can explain how metal and non-metal atoms become ions and combine in a fixed ratio." }
+    ] },
+    { "id": "covalent", "title": "Shared electrons", "objectives": [
+      { "id": "bond.shared-pairs", "text": "Students can describe a single covalent bond as one pair of electrons shared by two atoms." }
+    ] }
+  ],
+  "misconceptions": [
+    { "id": "ions-change-protons", "text": "Atoms turn into ions by gaining or losing protons.", "correction": "Ions form when atoms gain or lose electrons. The number of protons, and so the element, stays the same." }
+  ]
+}

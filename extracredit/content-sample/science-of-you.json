@@ -1,0 +1,33 @@
+{
+  "note": "Sample cards for the public code, written only so the page runs and its tests pass. Each reference is [plain text, italic part, plain text], APA 7th; DOIs checked against Crossref.",
+  "refs": {
+    "darley": { "cite": "Darley & Latané (1968)", "doi": "10.1037/h0025589", "r": ["Darley, J. M., & Latané, B. (1968). Bystander intervention in emergencies: Diffusion of responsibility. ", "Journal of Personality and Social Psychology, 8", "(4, Pt. 1), 377–383."] },
+    "loftus": { "cite": "Loftus & Palmer (1974)", "doi": "10.1016/S0022-5371(74)80011-3", "r": ["Loftus, E. F., & Palmer, J. C. (1974). Reconstruction of automobile destruction: An example of the interaction between language and memory. ", "Journal of Verbal Learning and Verbal Behavior, 13", "(5), 585–589."] },
+    "roediger": { "cite": "Roediger & Karpicke (2006)", "doi": "10.1111/j.1467-9280.2006.01693.x", "r": ["Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. ", "Psychological Science, 17", "(3), 249–255."] },
+    "simons": { "cite": "Simons & Chabris (1999)", "doi": "10.1068/p281059", "r": ["Simons, D. J., & Chabris, C. F. (1999). Gorillas in our midst: Sustained inattentional blindness for dynamic events. ", "Perception, 28", "(9), 1059–1074."] }
+  },
+  "cards": [
+    { "kind": "slider", "topic": "Other people", "learned": "People help more when they think no one else can.",
+      "setup": ["College students talked over an intercom from separate rooms. During the talk, one voice seemed to have a seizure.", "Some students believed they were the only other person listening. Others believed four more people could hear it too."],
+      "ask": "Among students who thought they were the only listener, what share went for help before the seizure ended?",
+      "actual": 85, "actualText": "85%",
+      "explain": "85% of students who believed they were alone went for help before the seizure ended. Among those who thought four others were listening, it was 31%. When responsibility seems shared, each person feels less of it.",
+      "src": ["darley"] },
+    { "kind": "choice", "topic": "Memory", "learned": "The words in a question can change what you remember.",
+      "setup": ["People watched short films of car crashes.", "Afterwards, some were asked how fast the cars were going when they “smashed” into each other. Others were asked the same question with the word “hit”."],
+      "ask": "Which group gave higher speeds?",
+      "options": ["The people asked about “smashed”", "The people asked about “hit”", "No difference"], "answer": 0,
+      "explain": "People asked about “smashed” estimated about 41 mph, against about 34 mph for “hit”. One word in the question was enough to shift what they remembered seeing.",
+      "src": ["loftus"] },
+    { "kind": "choice", "topic": "Learning", "learned": "Testing yourself beats rereading.",
+      "setup": ["Students read a short science passage.", "Then some read it again, while others wrote down everything they could remember without looking."],
+      "ask": "A week later, which group remembered more of the passage?",
+      "options": ["The students who practised recalling it", "The students who reread it", "No difference"], "answer": 0,
+      "explain": "After a week, the students who practised recalling the passage remembered more of it. Rereading feels easier, but pulling information out of memory is what makes it stick.",
+      "src": ["roediger"] },
+    { "kind": "myth", "topic": "Attention", "learned": "You can miss things right in front of you.",
+      "claim": "If someone in a gorilla suit walked through a video you were watching closely, you’d be sure to notice.", "fact": false,
+      "explain": "In a well-known study, people counting basketball passes in a video often missed a person in a gorilla suit walking through the scene. About half didn’t see it at all. Attention is narrower than it feels.",
+      "src": ["simons"] }
+  ]
+}

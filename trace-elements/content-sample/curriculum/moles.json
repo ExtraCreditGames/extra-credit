@@ -1,0 +1,23 @@
+{
+  "module": "moles",
+  "topics": [
+    { "id": "relative-mass", "title": "Relative formula mass", "objectives": [
+      { "id": "mol.calculate-mr", "text": "Students can add relative atomic masses to find the relative formula mass of a compound." }
+    ] },
+    { "id": "molar-mass", "title": "Mass and moles", "objectives": [
+      { "id": "mol.mass-moles", "text": "Students can convert between mass and amount in moles using molar mass." }
+    ] },
+    { "id": "the-mole", "title": "Counting particles", "objectives": [
+      { "id": "mol.particles-moles", "text": "Students can use the Avogadro constant to convert between moles and numbers of particles." }
+    ] },
+    { "id": "concentration", "title": "Concentration", "objectives": [
+      { "id": "mol.concentration", "text": "Students can find the concentration of a solution from the amount of solute and the volume." }
+    ] },
+    { "id": "limiting-yield", "title": "Yield", "objectives": [
+      { "id": "mol.percentage-yield", "text": "Students can calculate a percentage yield from an actual and a theoretical mass." }
+    ] }
+  ],
+  "misconceptions": [
+    { "id": "molar-mass-is-atom-count", "text": "The molar mass of a compound is the number of atoms in its formula.", "correction": "Molar mass is the mass of one mole of the substance, in g/mol. It equals the relative formula mass, not the atom count." }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "module": "atomic-structure",
+  "topics": [
+    { "id": "subatomic-particles", "title": "Protons, neutrons, and electrons", "objectives": [
+      { "id": "atom.particles", "text": "Students can compare the charge, relative mass, and position of protons, neutrons, and electrons." }
+    ] },
+    { "id": "atomic-mass-number", "title": "Atomic number and mass number", "objectives": [
+      { "id": "atom.mass-number-neutrons", "text": "Students can use an atomic number and a mass number to count the particles in an atom or ion." }
+    ] }
+  ],
+  "misconceptions": [
+    { "id": "electron-mass-like-proton", "text": "An electron weighs about as much as a proton.", "correction": "An electron's mass is roughly 1/1836 of a proton's, so electrons add almost nothing to an atom's mass." }
+  ]
+}

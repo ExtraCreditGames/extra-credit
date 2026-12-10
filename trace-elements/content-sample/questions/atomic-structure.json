@@ -1,0 +1,51 @@
+{
+  "module": "atomic-structure",
+  "questions": [
+    {
+      "id": "atom-s01", "v": 1, "module": "atomic-structure", "topic": "subatomic-particles", "objective": "atom.particles", "level": 1, "type": "mc",
+      "prompt": "Where is almost all of the mass of an atom found?",
+      "choices": [
+        { "text": "In the nucleus" },
+        { "text": "In the electron shells", "why": "Electrons are very light, so the shells hold only a tiny share of the mass." },
+        { "text": "Spread evenly through the atom", "why": "The mass is concentrated in a very small region at the centre." }
+      ],
+      "answer": 0,
+      "explanation": "Protons and neutrons, which make up the nucleus, are each about 1836 times heavier than an electron, so the nucleus holds nearly all of the mass.",
+      "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    },
+    {
+      "id": "atom-s02", "v": 1, "module": "atomic-structure", "topic": "atomic-mass-number", "objective": "atom.mass-number-neutrons", "level": 2, "type": "tf",
+      "prompt": "True or false: two isotopes of the same element have the same number of protons.",
+      "answer": true,
+      "explanation": "True. Isotopes of an element share its atomic number, so they have the same number of protons. They differ only in their number of neutrons.",
+      "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    },
+    {
+      "id": "atom-s03", "v": 1, "module": "atomic-structure", "topic": "atomic-mass-number", "objective": "atom.mass-number-neutrons", "level": 2, "type": "numeric",
+      "prompt": "An atom has 9 protons and 10 neutrons. What is its mass number?",
+      "answer": 19, "tolerance": { "abs": 0 }, "units": null, "calculator": false,
+      "explanation": "Mass number = protons + neutrons = 9 + 10 = 19. An atom with 9 protons is fluorine.",
+      "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    },
+    {
+      "id": "atom-s04", "v": 1, "module": "atomic-structure", "topic": "subatomic-particles", "objective": "atom.particles", "level": 2, "type": "multi",
+      "prompt": "Select every statement that is true of an electron.",
+      "choices": [
+        { "text": "It has a negative charge" },
+        { "text": "It is found outside the nucleus" },
+        { "text": "Its mass is about the same as a proton's", "why": "An electron's mass is roughly 1/1836 of a proton's." },
+        { "text": "It is found inside the nucleus", "why": "The nucleus holds protons and neutrons; electrons occupy shells around it." }
+      ],
+      "answer": [0, 1],
+      "explanation": "Electrons carry a charge of −1 and sit in shells around the nucleus. They are far lighter than protons and neutrons.",
+      "misconceptions": ["electron-mass-like-proton"], "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    },
+    {
+      "id": "atom-s05", "v": 1, "module": "atomic-structure", "topic": "subatomic-particles", "objective": "atom.particles", "level": 2, "type": "order",
+      "prompt": "Put these in order of size, from smallest to largest.",
+      "steps": ["A proton", "A hydrogen atom", "A water molecule", "A red blood cell"],
+      "explanation": "A proton is tens of thousands of times narrower than a hydrogen atom. A water molecule is made of three atoms, and a red blood cell contains trillions of molecules.",
+      "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    }
+  ]
+}

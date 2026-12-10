@@ -1,0 +1,26 @@
+{
+  "name": "a-sa-place",
+  "version": "0.1.0",
+  "private": true,
+  "description": "À sa place: a calm tidying puzzle game for 5e calcul littéral (produire et utiliser une expression littérale). Part of Extra Credit.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "scripts": {
+    "test": "node --test 'tests/unit/*.test.js'",
+    "validate": "node scripts/validate-levels.js",
+    "build": "node scripts/build.js",
+    "e2e": "playwright test",
+    "check": "npm test && npm run build && npm run e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.65.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "playwright-core": "1.65.0",
+    "playwright": "1.65.0"
+  }
+}

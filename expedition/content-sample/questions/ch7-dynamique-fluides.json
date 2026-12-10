@@ -1,0 +1,84 @@
+[
+ {
+  "id": "c7-001",
+  "chapter": 7,
+  "level": 1,
+  "type": "qcm",
+  "skill": "connaissance",
+  "prompt": "Quel objet, posé sur un toit, montre la direction d'où vient le vent ?",
+  "choices": [
+   "Un sismographe",
+   "Une balance",
+   "Un thermomètre",
+   "Une girouette"
+  ],
+  "answer": 3,
+  "explanation": "La girouette tourne sur un axe et s'oriente dans le vent : elle indique la direction d'où il vient."
+ },
+ {
+  "id": "c7-002",
+  "chapter": 7,
+  "level": 1,
+  "type": "vf",
+  "skill": "connaissance",
+  "prompt": "Vrai ou faux : un vent d'ouest souffle vers l'ouest.",
+  "vrai": false,
+  "explanation": "Faux. Un vent porte le nom de la direction d'où il vient. Un vent d'ouest vient de l'ouest et souffle vers l'est."
+ },
+ {
+  "id": "c7-003",
+  "chapter": 7,
+  "level": 2,
+  "type": "qcm",
+  "skill": "document",
+  "prompt": "D'après le tableau, quelle station se trouve sans doute au centre d'une dépression ?",
+  "choices": [
+   "La station A",
+   "La station B",
+   "La station C",
+   "La station D"
+  ],
+  "answer": 2,
+  "figure": {
+   "kind": "table",
+   "headers": [
+    "Station",
+    "Pression (hPa)"
+   ],
+   "rows": [
+    [
+     "A",
+     "1030"
+    ],
+    [
+     "B",
+     "1012"
+    ],
+    [
+     "C",
+     "995"
+    ],
+    [
+     "D",
+     "1020"
+    ]
+   ]
+  },
+  "explanation": "Une dépression est une zone où la pression est plus basse qu'autour d'elle. La station C a la pression la plus basse : 995 hPa."
+ },
+ {
+  "id": "c7-004",
+  "chapter": 7,
+  "level": 2,
+  "type": "ordre",
+  "skill": "schema",
+  "prompt": "Range les étapes de la formation d'un nuage de pluie au-dessus de la mer.",
+  "steps": [
+   "Le Soleil chauffe la mer et une partie de l'eau s'évapore",
+   "La vapeur d'eau monte avec l'air chaud",
+   "En altitude, l'air se refroidit et la vapeur forme des gouttelettes",
+   "Les gouttelettes grossissent et tombent en pluie"
+  ],
+  "explanation": "L'eau évaporée monte avec l'air. En se refroidissant en altitude, la vapeur forme des gouttelettes qui font le nuage. Quand elles deviennent assez grosses, elles tombent."
+ }
+]

@@ -1,0 +1,84 @@
+[
+ {
+  "id": "c3-001",
+  "chapter": 3,
+  "level": 1,
+  "type": "qcm",
+  "skill": "connaissance",
+  "prompt": "Pourquoi les fruits secs, comme les abricots secs, se conservent-ils longtemps ?",
+  "choices": [
+   "Le séchage ajoute des vitamines",
+   "Le séchage les rend plus sucrés pour les micro-organismes",
+   "Ils ont été cuits à très haute température",
+   "Ils contiennent très peu d'eau, ce qui gêne la multiplication des micro-organismes"
+  ],
+  "answer": 3,
+  "explanation": "Les micro-organismes ont besoin d'eau pour se multiplier. En retirant presque toute l'eau d'un aliment, le séchage les empêche presque de s'y développer."
+ },
+ {
+  "id": "c3-002",
+  "chapter": 3,
+  "level": 1,
+  "type": "vf",
+  "skill": "connaissance",
+  "prompt": "Vrai ou faux : une cuisson à haute température détruit la plupart des micro-organismes présents dans un aliment.",
+  "vrai": true,
+  "explanation": "Vrai. La chaleur d'une bonne cuisson tue la plupart des micro-organismes. C'est pour cela que certains aliments, comme le poulet, doivent être bien cuits."
+ },
+ {
+  "id": "c3-003",
+  "chapter": 3,
+  "level": 2,
+  "type": "qcm",
+  "skill": "document",
+  "prompt": "D'après le tableau, quel lait se conserve le plus longtemps avant d'être ouvert ?",
+  "choices": [
+   "Le lait cru",
+   "Le lait UHT",
+   "Le lait pasteurisé",
+   "Les trois se conservent aussi longtemps"
+  ],
+  "answer": 1,
+  "figure": {
+   "kind": "table",
+   "headers": [
+    "Lait",
+    "Traitement",
+    "Conservation avant ouverture"
+   ],
+   "rows": [
+    [
+     "Cru",
+     "Aucun chauffage",
+     "Environ 3 jours au réfrigérateur"
+    ],
+    [
+     "Pasteurisé",
+     "Chauffé vers 72 °C quelques secondes",
+     "Environ 7 jours au réfrigérateur"
+    ],
+    [
+     "UHT",
+     "Chauffé vers 140 °C quelques secondes",
+     "Plusieurs mois à température ambiante"
+    ]
+   ]
+  },
+  "explanation": "Le lait UHT se garde plusieurs mois. Plus le lait a été chauffé fort, plus il reste peu de micro-organismes vivants, et plus il se conserve longtemps."
+ },
+ {
+  "id": "c3-004",
+  "chapter": 3,
+  "level": 2,
+  "type": "ordre",
+  "skill": "connaissance",
+  "prompt": "Range les étapes d'une expérience qui montre la présence de micro-organismes sur des mains non lavées.",
+  "steps": [
+   "Poser un doigt non lavé sur une gélose stérile",
+   "Refermer la boîte et la placer au chaud",
+   "Attendre deux ou trois jours",
+   "Observer des colonies à l'endroit où le doigt a été posé"
+  ],
+  "explanation": "Les micro-organismes déposés par le doigt se multiplient au chaud sur la gélose. Après quelques jours, ils forment des colonies visibles à l'œil nu."
+ }
+]

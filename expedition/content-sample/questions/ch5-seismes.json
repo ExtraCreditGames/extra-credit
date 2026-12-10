@@ -1,0 +1,90 @@
+[
+ {
+  "id": "c5-001",
+  "chapter": 5,
+  "level": 2,
+  "type": "qcm",
+  "skill": "raisonnement",
+  "prompt": "Les vibrations d'un séisme arrivent à la station A vingt secondes avant d'arriver à la station B. Quelle station est sans doute la plus proche du foyer ?",
+  "choices": [
+   "La station A",
+   "La station B",
+   "Les deux sont à la même distance",
+   "On ne peut rien dire sans connaître la magnitude"
+  ],
+  "answer": 0,
+  "explanation": "Les ondes sismiques partent du foyer et mettent du temps à se propager. Elles atteignent d'abord les stations les plus proches : ici, la station A."
+ },
+ {
+  "id": "c5-002",
+  "chapter": 5,
+  "level": 1,
+  "type": "vf",
+  "skill": "connaissance",
+  "prompt": "Vrai ou faux : les secousses d'un séisme durent en général plusieurs heures.",
+  "vrai": false,
+  "explanation": "Faux. Les secousses durent en général de quelques secondes à quelques minutes. D'autres séismes plus petits, les répliques, peuvent suivre pendant des jours."
+ },
+ {
+  "id": "c5-003",
+  "chapter": 5,
+  "level": 2,
+  "type": "qcm",
+  "skill": "graphique",
+  "prompt": "D'après le graphique, quelle ville est sans doute la plus proche de l'épicentre ?",
+  "choices": [
+   "La ville A",
+   "La ville B",
+   "La ville C",
+   "La ville D"
+  ],
+  "answer": 1,
+  "figure": {
+   "kind": "bar",
+   "title": "Intensité ressentie dans quatre villes après un même séisme (exemple fictif)",
+   "x": {
+    "label": "Ville"
+   },
+   "y": {
+    "label": "Intensité"
+   },
+   "points": [
+    [
+     "A",
+     3
+    ],
+    [
+     "B",
+     6
+    ],
+    [
+     "C",
+     4
+    ],
+    [
+     "D",
+     2
+    ]
+   ]
+  },
+  "explanation": "En général, les secousses sont plus fortes près de l'épicentre et diminuent quand on s'en éloigne. La ville B, où l'intensité est la plus forte, en est sans doute la plus proche."
+ },
+ {
+  "id": "c5-004",
+  "chapter": 5,
+  "level": 2,
+  "type": "raisonnement",
+  "skill": "raisonnement",
+  "prompt": "Les sismographes d'une région enregistrent des secousses chaque année. Choisis la conclusion valide.",
+  "vois": "de petites secousses sont enregistrées chaque année sous cette région.",
+  "sais": "un séisme se produit quand des roches cassent et glissent le long d'une faille.",
+  "choices": [
+   "la région ne connaîtra jamais de séisme fort",
+   "les secousses viennent de la pluie",
+   "les roches de cette région ne bougent pas",
+   "des failles sont actives sous cette région"
+  ],
+  "answer": 3,
+  "explanation": "Chaque secousse correspond à une rupture des roches le long d'une faille. Des secousses régulières montrent que des failles sont actives sous la région."
+ }
+]

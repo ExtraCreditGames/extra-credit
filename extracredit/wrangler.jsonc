@@ -1,0 +1,13 @@
+// Cloudflare config for extracredit.games — a Worker that only serves the static files in ./public.
+// Trace Elements is built into ./public/trace-elements by `cd ../trace-elements && npm run build`.
+// Build the games first (each one's npm run build), then deploy from this folder: npx wrangler deploy
+{
+  "name": "extracredit",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "extracredit.games", "custom_domain": true },
+    { "pattern": "www.extracredit.games", "custom_domain": true }
+  ]
+}

@@ -1,0 +1,15 @@
+node_modules/
+.wrangler/
+.e2e/
+test-results/
+playwright-report/
+__pycache__/
+# Build outputs
+/cellitaire.html
+/site/
+trace-elements/build/
+extracredit/public/trace-elements/
+extracredit/public/expedition/
+extracredit/public/a-sa-place/
+extracredit/public/lab/science-of-you/cards.json
+expedition/content/bundle.json

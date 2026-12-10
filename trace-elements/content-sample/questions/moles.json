@@ -1,0 +1,24 @@
+{
+  "module": "moles",
+  "questions": [
+    {
+      "id": "mol-s01", "v": 1, "module": "moles", "topic": "the-mole", "objective": "mol.particles-moles", "level": 2, "type": "numeric",
+      "prompt": "How many moles of oxygen atoms are in 1 mol of [[CO2]]?",
+      "answer": 2, "tolerance": { "abs": 0 }, "units": "mol", "calculator": false,
+      "explanation": "Each [[CO2]] molecule contains two oxygen atoms, so 1 mol of [[CO2]] contains 2 mol of oxygen atoms.",
+      "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    },
+    {
+      "id": "mol-s02", "v": 1, "module": "moles", "topic": "molar-mass", "objective": "mol.mass-moles", "level": 1, "type": "mc",
+      "prompt": "The molar mass of a substance, in g/mol, has the same value as which of these?",
+      "choices": [
+        { "text": "Its relative formula mass" },
+        { "text": "The number of atoms in its formula", "why": "Atoms have different masses, so counting them doesn't give the mass." },
+        { "text": "The volume of 1 g of it", "why": "Molar mass is about mass per mole, not volume." }
+      ],
+      "answer": 0,
+      "explanation": "One mole of a substance has a mass in grams equal to its relative formula mass. For water, M_{r} = 18.0, so its molar mass is 18.0 g/mol.",
+      "misconceptions": ["molar-mass-is-atom-count"], "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    }
+  ]
+}

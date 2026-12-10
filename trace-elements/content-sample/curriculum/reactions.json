@@ -1,0 +1,14 @@
+{
+  "module": "reactions",
+  "topics": [
+    { "id": "balancing", "title": "Balancing equations", "objectives": [
+      { "id": "rxn.balance", "text": "Students can balance a symbol equation with the smallest whole-number coefficients." }
+    ] },
+    { "id": "neutralisation", "title": "Acids and bases", "objectives": [
+      { "id": "rxn.acid-base", "text": "Students can name the acid, the base, and the products in a neutralisation reaction." }
+    ] }
+  ],
+  "misconceptions": [
+    { "id": "balance-by-subscripts", "text": "An equation can be balanced by changing the small numbers inside a formula.", "correction": "Changing a subscript makes a different substance. Only the coefficients in front of the formulas can change." }
+  ]
+}

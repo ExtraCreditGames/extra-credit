@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace Elements: a guide for teachers · Extra Credit Games</title>
+<meta name="description" content="How Trace Elements supports chemistry learning, what it covers, how to set up a class link, and what its mastery estimates mean.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Trace Elements: a guide for teachers">
+<meta property="og:description" content="What Trace Elements covers, how to set up a class link, and what its mastery estimates mean.">
+<meta property="og:url" content="https://extracredit.games/about/trace-elements/">
+<meta property="og:image" content="https://extracredit.games/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Extra Credit Games: a smiling star reading a book, with letter tiles, a number grid, and playing cards">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #ffffff; --grid: #edf1f5; --ink: #111111; --muted: #3c434b; --soft: #5b636c;
+    --tile: #ffffff; --line: #111111; --accent: #e05a2b; --accent-text: #b23a0c; --chem: #2f5d62; --cell: #8e3b72; --cell-bar: #d94f7c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #15181b; --grid: #22272c; --ink: #f1f1f1; --muted: #c9ced4; --soft: #a9b0b8;
+            --tile: #1d2125; --line: #f1f1f1; --accent: #ff7a45; --accent-text: #ff7a45; --chem: #7fd1c6; --cell: #f19cc1; --cell-bar: #d94f7c; }
+  }
+  * { box-sizing: border-box; }
+  main { position: relative; }
+  .lang { position: absolute; top: 18px; right: 22px; margin: 0; font-size: .85rem; font-weight: 700; color: var(--muted); }
+  .lang [aria-current="page"] { color: var(--ink); border-bottom: 2.5px solid var(--accent); }
+  .lang a { color: var(--muted); text-decoration: none; }
+  .lang a:hover { color: var(--accent-text); }
+  html { background: var(--paper); }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.5;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 40px; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  h1 { margin: 0; font-size: clamp(2.6rem, 9vw, 3.6rem); font-weight: 900; letter-spacing: -.045em; line-height: .95; }
+  h1 sup { font-size: .4em; color: var(--accent-text); font-weight: 800; letter-spacing: 0; margin-left: .1em; }
+  .lede { margin: 12px 0 28px; font-size: 1.1rem; color: var(--muted); }
+
+  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .game { display: flex; flex-direction: column; gap: 6px; padding: 0 18px 18px; background: var(--tile);
+          border: 2.5px solid var(--line); text-decoration: none; }
+  .game .bar { height: 7px; margin: 0 -18px 12px; }
+  .game .subject { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .game .name { font-size: 1.6rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+  .game .desc { color: var(--muted); }
+  .game .go { margin-top: auto; padding-top: 6px; font-weight: 800; }
+  .game:hover .go { color: var(--accent-text); }
+  .game:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--line); }
+  @media (prefers-reduced-motion: reduce) { .game:hover { transform: none; } }
+  .more { margin: 14px 0 0; font-size: .9rem; color: var(--soft); }
+
+  h2 { margin: 52px 0 6px; font-size: .85rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .rule { height: 2.5px; background: var(--line); margin-bottom: 16px; }
+  .adults { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; }
+  .adults section { display: flex; flex-direction: column; align-items: flex-start; }
+  .adults h3 { margin: 0 0 4px; font-size: 1.05rem; letter-spacing: -.01em; }
+  .adults p { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
+  .adults a { margin-top: auto; font-weight: 700; text-decoration: none; border-bottom: 2.5px solid var(--accent); }
+  .adults a:hover { color: var(--accent-text); }
+
+  .promises { list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .promises li { border: 2px solid var(--line); background: var(--tile); padding: 4px 12px; font-size: .85rem; font-weight: 800; }
+  footer { margin-top: 28px; font-size: .85rem; color: var(--soft); }
+  footer p { margin: 0 0 6px; }
+  .back { display: inline-block; margin-bottom: 26px; font-weight: 800; text-decoration: none; }
+  .back h1 { font-size: 2rem; }
+  article section { margin-top: 40px; scroll-margin-top: 16px; }
+  article h2 { margin: 0 0 6px; }
+  article p, article li { color: var(--muted); max-width: 40em; }
+  article ul { padding-left: 1.2em; }
+  article a { font-weight: 700; text-decoration: none; border-bottom: 2.5px solid var(--accent); }
+  table { border-collapse: collapse; margin: 10px 0; font-size: .92rem; background: var(--tile); }
+  th, td { text-align: left; padding: 6px 12px; border: 2px solid var(--line); vertical-align: top; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; overflow-wrap: anywhere; }
+  table.settings th[scope=row] { font-weight: 400; white-space: nowrap; }
+  table.settings td:nth-child(2) { min-width: 12em; }
+  @media (max-width: 600px) {
+    table.settings, table.settings tbody, table.settings tr, table.settings th, table.settings td { display: block; }
+    table.settings { background: none; }
+    table.settings thead { display: none; }
+    table.settings tr { background: var(--tile); border: 2px solid var(--line); padding: 8px 12px; margin-bottom: 8px; }
+    table.settings th, table.settings td { border: 0; padding: 2px 0; }
+    table.settings th[scope=row] code { font-weight: 700; }
+    table.settings td:nth-child(2) { min-width: 0; }
+  }
+  .example { background: var(--tile); border: 2px solid var(--line); padding: 10px 12px; display: block; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/"><h1>Extra Credit Games</h1></a>
+  <p class="lede">Trace Elements: a guide for teachers.</p>
+  <article>
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">What it is</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p><a href="/trace-elements/">Trace Elements</a> is a free number-clue grid game with optional chemistry practice. It needs no accounts and doesn't track students, so a class can start in seconds on a Chromebook, phone, or laptop.</p>
+      <p>It is written for students aged about 14 to 16 in Grade 10 chemistry (IB MYP, pre-IB, honours, or equivalent). Trace Elements is an independent resource. It is not affiliated with or endorsed by the International Baccalaureate Organization, and its course outline is a proposal, not an official syllabus.</p>
+    </section>
+
+    <section id="coverage" aria-labelledby="coverage-h">
+      <h2 id="coverage-h">What it covers</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Version 0.1 has 373 questions, plus 7 generators that make new calculation questions, across seven chapters: matter, atomic structure, the periodic table, bonding, formulas and naming, reactions (including equation balancing), and moles and stoichiometry.</p>
+      <p>Each question is tagged as recall, understanding, application, or analysis, and loosely mapped to MYP sciences criteria A to D where the match is clear. Six more chapters are planned: acids and bases, energetics, rates and equilibrium, redox, organic chemistry, and inquiry skills. If your course is organised differently, <a href="mailto:feedback@extracredit.games">let us know</a> and we can re-order or add material.</p>
+      <p>The questions and notes were written with AI assistance and checked by automated tests for formula syntax, balanced equations, calculations, and duplicates. No teacher has reviewed them yet. If you'd be willing to check some, please get in touch.</p>
+    </section>
+
+    <section id="learning" aria-labelledby="learning-h">
+      <h2 id="learning-h">How it supports learning</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <ul>
+        <li><strong>Retrieval practice:</strong> questions appear at natural pauses in play, and students can also ask for one.</li>
+        <li><strong>Spaced review:</strong> missed questions come back after a few others. Correct ones return at growing gaps, and the top levels need recall after 1, 3, and 7 days.</li>
+        <li><strong>Feedback:</strong> every question has an explanation, and wrong options explain the specific misconception behind them.</li>
+        <li><strong>Choice:</strong> students choose topics, difficulty, and how often questions appear, or turn them off.</li>
+        <li><strong>Wrong answers don't count against a player's score:</strong> a wrong answer earns no energy and loses no progress. Questions can't be skipped, so a student who isn't sure makes their best guess and reads the explanation. Losing a game never loses learning progress.</li>
+        <li><strong>Lab Notebook:</strong> every chapter's notes, worked examples, misconceptions, glossary, and an interactive periodic table are always free to read. Nothing educational is locked.</li>
+      </ul>
+    </section>
+
+    <section id="class-link" aria-labelledby="class-link-h">
+      <h2 id="class-link-h">Setting up a class link</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Add settings to the address. Only these public values are read; nothing personal is ever put in or read from a link.</p>
+      <div class="scroll"><table class="settings">
+        <thead><tr><th scope="col">Setting</th><th scope="col">Values</th><th scope="col">Example</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>topics</code></th><td>Chapter ids, separated by commas: <code>matter</code>, <code>atomic-structure</code>, <code>periodic-table</code>, <code>bonding</code>, <code>formulas</code>, <code>reactions</code>, <code>moles</code></td><td><code>topics=bonding,moles</code></td></tr>
+          <tr><th scope="row"><code>level</code></th><td>Any of <code>1</code> to <code>4</code></td><td><code>level=2,3</code></td></tr>
+          <tr><th scope="row"><code>freq</code></th><td><code>classic</code>, <code>casual</code>, <code>balanced</code>, <code>study</code></td><td><code>freq=study</code></td></tr>
+          <tr><th scope="row"><code>board</code></th><td><code>introductory</code>, <code>intermediate</code>, <code>advanced</code></td><td><code>board=introductory</code></td></tr>
+          <tr><th scope="row"><code>noguess</code></th><td><code>1</code> or <code>0</code></td><td><code>noguess=1</code></td></tr>
+          <tr><th scope="row"><code>mode</code></th><td><code>play</code> or <code>study</code> (opens a study session)</td><td><code>mode=study</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>Example:</p>
+      <code class="example">https://extracredit.games/trace-elements/?topics=bonding,moles&amp;level=2,3&amp;freq=study&amp;mode=study</code>
+      <p>The link changes that student's settings on that device, and they can change them back in Settings.</p>
+    </section>
+
+    <section id="mastery" aria-labelledby="mastery-h">
+      <h2 id="mastery-h">What mastery estimates mean</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Each question sits at a level from 0 to 5 that rises with correct answers spread over time. A chapter's mastery is the average across its questions, shown as a percentage. It reflects performance on Trace Elements questions only. It is not a grade, and short game questions are not a complete assessment of any MYP criterion. It never uses speed, time played, or game wins.</p>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-h">
+      <h2 id="privacy-h">Privacy</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>There are no accounts and no tracking. Progress is stored only in the student's own browser. Students can export a progress file, import it on another device, or delete everything in Settings. More detail is in the <a href="/about/#privacy">privacy section</a> of the About page.</p>
+    </section>
+
+    <section id="reports" aria-labelledby="reports-h">
+      <h2 id="reports-h">Reporting errors and requesting topics</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Under every question there is a "Report a problem" option. It prepares a short report with only the question's id and version, for a parent or teacher to email. To report a problem or ask for a topic, email <a href="mailto:feedback@extracredit.games">feedback@extracredit.games</a>. Please leave out students' names and school details.</p>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-h">
+      <h2 id="limits-h">Limitations</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <ul>
+        <li>Short questions can't assess practical skills, extended writing, or experimental design in depth.</li>
+        <li>Calculation answers are checked numerically, within a tolerance. The working is not marked.</li>
+        <li>Progress stays on one device unless the student exports it.</li>
+      </ul>
+    </section>
+  </article>
+
+  <footer><p><a href="/about/#teachers">← Back to About</a> · <a href="/">The games</a></p></footer>
+</main>
+</body>
+</html>

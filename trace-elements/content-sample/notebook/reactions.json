@@ -1,0 +1,26 @@
+{
+  "module": "reactions",
+  "title": "Reactions and equations",
+  "summary": "A balanced equation has the same number of atoms of each element on both sides.",
+  "concepts": [
+    { "title": "Balancing", "topic": "balancing", "body": [
+      "A reaction only reshuffles atoms into new substances, so the count of each element is the same before and after.",
+      "Balance by changing the coefficients in front of formulas, never the subscripts inside them."
+    ] },
+    { "title": "Neutralisation", "topic": "neutralisation", "body": [
+      "An acid and a base react to make a salt and water.",
+      "For example, [[HNO3 + KOH -> KNO3 + H2O]]."
+    ] }
+  ],
+  "workedExamples": [
+    { "title": "Balancing a combustion", "problem": "Balance [[C3H8 + O2 -> CO2 + H2O]].", "steps": ["Three carbon atoms make three [[CO2]].", "Eight hydrogen atoms make four [[H2O]].", "That is 6 + 4 = 10 oxygen atoms, so five [[O2]]."], "answer": "[[C3H8 + 5O2 -> 3CO2 + 4H2O]]" }
+  ],
+  "formulas": [
+    { "name": "Neutralisation", "expression": "acid + base → salt + water", "meaning": "The general pattern for an acid reacting with a soluble base." }
+  ],
+  "glossary": [
+    { "term": "Coefficient", "definition": "The number written in front of a formula in an equation, showing how many units react or form." }
+  ],
+  "misconceptions": ["balance-by-subscripts"],
+  "sources": ["openstax-chem2e"]
+}

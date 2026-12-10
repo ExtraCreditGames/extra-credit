@@ -1,0 +1,13 @@
+{
+  "id": "sample-course",
+  "title": "Sample chemistry course",
+  "version": 1,
+  "note": "Sample content for the public code. It is written only so the game runs and its tests pass; it is not the course used on extracredit.games. Modules marked mvp:false are planned and have no questions.",
+  "modules": [
+    { "id": "atomic-structure", "prefix": "atom", "title": "Atomic structure",        "mvp": true },
+    { "id": "bonding",          "prefix": "bond", "title": "Chemical bonding",        "mvp": true },
+    { "id": "reactions",        "prefix": "rxn",  "title": "Reactions and equations", "mvp": true },
+    { "id": "moles",            "prefix": "mol",  "title": "Amount of substance",     "mvp": true },
+    { "id": "energetics",       "prefix": "nrg",  "title": "Energy changes",          "mvp": false }
+  ]
+}

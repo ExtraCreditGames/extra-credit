@@ -1,0 +1,12 @@
+# Cellitaire lives on its own domain. 302 (temporary) so it can move under extracredit.games later
+# without browsers having cached a permanent redirect.
+/cellitaire https://cellitaire.com/ 302
+/cellitaire/* https://cellitaire.com/:splat 302
+
+# The chemistry game was called ChemSweeper until December 2026. 301 (permanent) so old links keep working.
+/chemsweeper /trace-elements/ 301
+/chemsweeper/* /trace-elements/:splat 301
+
+# The Daily Extra moved to its own site in December 2026. 301 (permanent) so old links and bookmarks keep working.
+/daily https://dailyextra.fun/ 301
+/daily/* https://dailyextra.fun/:splat 301

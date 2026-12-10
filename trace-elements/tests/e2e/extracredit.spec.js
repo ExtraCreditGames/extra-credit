@@ -1,0 +1,560 @@
+// extracredit.games umbrella site (served from ../extracredit/public by the Playwright web server).
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const axe = async (page) => (await new AxeBuilder({ page })
+  .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze())
+  .violations.map(v => `${v.id}: ${v.help} e.g. ${v.nodes[0]?.target}`);
+
+test('home: tagline, the English study games, and links', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveText('Extra Credit Games');
+  await expect(page.locator('.lede')).toHaveText('Free games for curious students.');
+  expect(await page.locator('body').innerText()).not.toContain('Free, forever');
+  await expect(page.locator('.study-lede')).toHaveText('Classic games with quick study questions between moves.');
+  // English track only, grouped by stage; empty stages are hidden
+  await expect(page.locator('.stage h3')).toHaveText(['High school · Grades 9–12 (ages 14–18)']);
+  await expect(page.getByText(/Middle school/)).toHaveCount(0);
+  await expect(page.locator('.game')).toHaveCount(2);
+  await expect(page.getByRole('link', { name: /Trace Elements/ })).toHaveAttribute('href', '/trace-elements/');
+  await expect(page.getByRole('link', { name: /Cellitaire/ }).first()).toHaveAttribute('href', 'https://cellitaire.com/');
+  await expect(page.locator('a.game[href="/expedition/"], a.game[href="/a-sa-place/"]')).toHaveCount(0);
+  await expect(page.locator('.other-track a')).toHaveAttribute('href', '/fr/#study');
+  for (const href of ['/about/#how', '/about/#teachers', '/about/#story']) {
+    await expect(page.locator(`a[href="${href}"]`)).toHaveCount(1);
+  }
+  for (const badge of ['No ads', 'No paywall', 'No accounts', 'Progress stays on your device']) {
+    await expect(page.getByText(badge, { exact: true })).toBeVisible();
+  }
+});
+
+test('home: adult links line up', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.startsWith('mobile'), 'columns stack on phones');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const ys = await page.locator('.adults a').evaluateAll(as => as.map(a => a.getBoundingClientRect().y));
+  expect(ys).toHaveLength(3);
+  expect(Math.max(...ys) - Math.min(...ys)).toBeLessThanOrEqual(2);
+});
+
+test('home: phone layout', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto('/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  const xs = await page.locator('.games a').evaluateAll(as => as.map(a => Math.round(a.getBoundingClientRect().x)));
+  expect(xs[0]).toBe(xs[1]);
+  const strip = await page.locator('.daily-strip').boundingBox();
+  expect(strip.x + strip.width).toBeLessThanOrEqual(375);
+});
+
+test('home: axe light and dark', async ({ page }) => {
+  await page.goto('/');
+  expect(await axe(page)).toEqual([]);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await axe(page)).toEqual([]);
+});
+
+test('about: sections and anchors', async ({ page }) => {
+  await page.goto('/about/');
+  for (const id of ['how', 'teachers', 'story', 'privacy', 'questions', 'feedback', 'code']) {
+    await expect(page.locator(`#${id}`)).toHaveCount(1);
+  }
+  await expect(page.getByText(/Cellitaire started when my daughter’s friend asked/)).toBeVisible();
+  await expect(page.getByText(/https:\/\/extracredit\.games\/trace-elements\/\?topics=/)).toBeVisible();
+  await expect(page.locator('a[href="/about/trace-elements/"]')).toHaveCount(1);
+  await expect(page.locator('a[href="/"]').first()).toBeVisible();
+});
+
+test('about: axe light and dark', async ({ page }) => {
+  await page.goto('/about/');
+  expect(await axe(page)).toEqual([]);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await axe(page)).toEqual([]);
+});
+
+test('about: claims are attributed to the right game', async ({ page }) => {
+  await page.goto('/about/');
+  const items = await page.locator('#how li, #how p').allInnerTexts();
+  const free = items.find(t => /always free to read/i.test(t));
+  expect(free).toBeTruthy();
+  expect(free).not.toMatch(/Cell Atlas[^.]*always free|always free[^.]*Cell Atlas/); // Cellitaire's Atlas unlocks as you play
+  const off = items.find(t => /turn questions/i.test(t));
+  expect(off).toMatch(/Trace Elements/);                  // only Trace Elements can turn questions off / ask any time
+  const why = items.find(t => /wrong options/i.test(t));
+  expect(why).toMatch(/Trace Elements/);                  // per-option feedback is Trace Elements'
+});
+
+// Text drawn straight on the graph paper: axe can't judge contrast over a background image,
+// so compute it against both the paper and the grid-line colour, in both colour schemes.
+for (const scheme of ['light', 'dark']) {
+  for (const path of ['/', '/about/', '/fr/', '/fr/a-propos/', '/support/', '/fr/soutenir/']) {
+    test(`contrast on graph paper: ${path} ${scheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.setViewportSize({ width: 375, height: 800 });
+      await page.goto(path);
+      const failures = await page.evaluate(() => {
+        const rgb = (c) => c.match(/[\d.]+/g).slice(0, 3).map(Number);
+        const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+        const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+        const probe = (v) => { const d = document.createElement('div'); d.style.color = `var(${v})`; document.body.append(d); const c = rgb(getComputedStyle(d).color); d.remove(); return c; };
+        const backs = [probe('--paper'), probe('--grid')];
+        const sel = '.lang a, .lang span, h1, h1 sup, .lede, main > h2, .more, .more a, .signoff, .adults h3, .adults p, .adults a, footer, footer a, article h2, article p, article li, article a';
+        const out = [];
+        for (const el of document.querySelectorAll(sel)) {
+          if (el.closest('.game, table, .example, .promises, .give, .daily-strip')) continue; // own solid backgrounds: axe checks these
+          const cs = getComputedStyle(el);
+          const size = parseFloat(cs.fontSize), bold = Number(cs.fontWeight) >= 700;
+          const need = size >= 24 || (bold && size >= 18.66) ? 3 : 4.5;
+          const worst = Math.min(...backs.map(b => ratio(rgb(cs.color), b)));
+          if (worst < need) out.push(`${el.tagName.toLowerCase()}.${el.className} "${el.textContent.trim().slice(0, 20)}" ${worst.toFixed(2)} < ${need}`);
+        }
+        return out;
+      });
+      expect(failures).toEqual([]);
+    });
+  }
+}
+
+test('about: precise wording', async ({ page }) => {
+  await page.goto('/about/');
+  const text = await page.locator('main').innerText();
+  expect(text).not.toMatch(/daily streaks/);                  // Cellitaire has a 3-in-a-row bonus
+  expect(text).not.toMatch(/"Report a problem" link/);        // it's a fold-out option, not a link
+  expect(text).toMatch(/In Trace Elements[^.]*balanced equations/); // the detailed checks are Trace Elements'
+});
+
+test('about: its own share preview and dark toolbar colour', async ({ page }) => {
+  for (const path of ['/', '/about/']) {
+    await page.goto(path);
+    await expect(page.locator('meta[name="theme-color"][media="(prefers-color-scheme: dark)"]')).toHaveAttribute('content', '#15181b');
+  }
+  await page.goto('/about/');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'About Extra Credit Games');
+  await expect(page.locator('meta[property="og:description"]')).not.toHaveAttribute('content', 'Classic games with quick study questions between moves.');
+});
+
+test('about: phone layout', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto('/about/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
+test('privacy wording: no tracking, hosting and visit counts are disclosed, no absolute claims', async ({ page }) => {
+  for (const path of ['/', '/about/']) {
+    await page.goto(path);
+    const text = await page.locator('body').innerText();
+    expect(text).not.toMatch(/No data collected|no analytics/i);   // we do count visits
+  }
+  await page.goto('/about/');
+  const privacy = await page.locator('#privacy').innerText();
+  expect(privacy).toMatch(/no tracking/i);
+  expect(privacy).toMatch(/Cloudflare.*IP addresses/);
+  expect(privacy).toMatch(/how many times pages are visited/);
+  for (const path of ['/', '/about/', '/fr/', '/fr/a-propos/', '/trace-elements/']) {
+    await page.goto(path);
+    expect(await page.content(), path).not.toMatch(/personal data|donnée personnelle|never collect personal|Nothing a student types/i);
+  }
+});
+
+test('feedback: About EN/FR offer the private email, not GitHub; footers link there', async ({ page }) => {
+  for (const [path, home, label] of [['/about/', '/', 'Feedback'], ['/fr/a-propos/', '/fr/', 'Remarques']]) {
+    await page.goto(path);
+    const fb = page.locator('#feedback');
+    await expect(fb.locator('a[href="mailto:feedback@extracredit.games"]')).toHaveCount(1);
+    await expect(fb.locator('a[href*="github.com"]')).toHaveCount(0);
+    await page.goto(home);
+    await expect(page.locator('footer').getByRole('link', { name: label })).toHaveAttribute('href', `${path}#feedback`);
+  }
+});
+
+test('home EN/FR: no sideways scrolling on a 320px phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const path of ['/', '/fr/']) {
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(320);
+  }
+});
+
+test('home: each stage’s tiles sit side by side on a laptop', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.startsWith('mobile'), 'tiles stack on phones');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  for (const path of ['/', '/fr/']) {
+    await page.goto(path);
+    const ys = await page.locator('.game').evaluateAll(as => as.map(a => Math.round(a.getBoundingClientRect().y)));
+    expect(ys, path).toHaveLength(2); expect(ys[0], path).toBe(ys[1]);
+  }
+});
+
+test('about: covers Expédition SVT accurately', async ({ page }) => {
+  await page.goto('/about/');
+  const how = await page.locator('#how').innerText();
+  expect(how).toMatch(/Expédition SVT/);
+  expect(how).not.toMatch(/^Students choose how often questions appear/m);
+  await expect(page.locator('#teachers')).toContainText('Expédition SVT');
+  await expect(page.locator('#teachers')).toContainText('cinquième');
+  await expect(page.locator('#story')).toContainText('Expédition SVT');
+  await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /\(none\)/);
+});
+
+// ---------- French pages ----------
+const PAIRS = [['/', '/fr/'], ['/about/', '/fr/a-propos/'], ['/support/', '/fr/soutenir/']];
+
+test('language switch links each page to its counterpart, both ways', async ({ page }) => {
+  for (const [en, fr] of PAIRS) {
+    await page.goto(en);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('.lang a[hreflang="fr"]')).toHaveAttribute('href', fr);
+    await expect(page.locator('.lang [aria-current="page"]')).toHaveText('English');
+    await page.goto(fr);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+    await expect(page.locator('.lang a[hreflang="en"]')).toHaveAttribute('href', en);
+    await expect(page.locator('.lang [aria-current="page"]')).toHaveText('Français');
+    for (const path of [en, fr]) {
+      await page.goto(path);
+      await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', `https://extracredit.games${en}`);
+      await expect(page.locator('link[rel="alternate"][hreflang="fr"]')).toHaveAttribute('href', `https://extracredit.games${fr}`);
+      await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', `https://extracredit.games${en}`);
+    }
+  }
+});
+
+test('fr home: French tagline, the French track only, a link to the English games', async ({ page }) => {
+  await page.goto('/fr/');
+  await expect(page.locator('.lede')).toHaveText('Des jeux gratuits pour les élèves curieux.');
+  await expect(page.locator('.stage h3')).toHaveText(['Collège · de la 6e à la 3e (11 à 15 ans)']);
+  await expect(page.getByText(/Lycée/)).toHaveCount(0);
+  await expect(page.locator('.game')).toHaveCount(2);
+  await expect(page.locator('a.game[href="/expedition/"]')).toBeVisible();
+  await expect(page.locator('a.game[href="/a-sa-place/"]')).toBeVisible();
+  await expect(page.locator('a.game[href="/trace-elements/"], a.game[href="https://cellitaire.com/"]')).toHaveCount(0);
+  await expect(page.locator('.other-track a')).toHaveAttribute('href', '/#study');
+  await expect(page.locator('.other-track')).toContainText(/en anglais/i);
+  await expect(page.locator('.daily-strip')).toContainText('en anglais');
+  for (const id of ['how', 'teachers', 'story']) await expect(page.locator(`a[href="/fr/a-propos/#${id}"]`)).toHaveCount(1);
+  for (const badge of ['Sans pub', 'Sans abonnement', 'Sans compte', 'Progression gardée sur l’appareil']) await expect(page.getByText(badge, { exact: true })).toBeVisible();
+});
+
+test('fr about: the same sections, in the same order, as the English page', async ({ page }) => {
+  const ids = async (path) => { await page.goto(path); return page.locator('article section').evaluateAll(ss => ss.map(s => s.id)); };
+  const en = await ids('/about/');
+  expect(en.length).toBeGreaterThanOrEqual(6);
+  expect(await ids('/fr/a-propos/')).toEqual(en);
+  const count = async (path, sel) => { await page.goto(path); return page.locator(sel).count(); };
+  for (const sel of ['article li', 'article table tr', 'article a']) expect(await count('/fr/a-propos/', sel), sel).toBe(await count('/about/', sel));
+});
+
+test('fr about: privacy, AI note and back link in French', async ({ page }) => {
+  await page.goto('/fr/a-propos/');
+  const privacy = await page.locator('#privacy').innerText();
+  expect(privacy).toMatch(/pas de suivi/);
+  expect(privacy).toMatch(/Cloudflare.*adresse IP/);
+  expect(privacy).toMatch(/combien de fois les pages sont visitées/);
+  await expect(page.locator('#questions')).toContainText('pas encore été relues par un enseignant');
+  await expect(page.locator('a[href="/fr/"]').first()).toBeVisible();
+  expect(await page.locator('main').innerText()).not.toMatch(/ [:;!?»]/); // French spacing uses narrow no-break spaces
+});
+
+test('fr pages: axe light and dark, and phone layout', async ({ page }) => {
+  for (const path of ['/fr/', '/fr/a-propos/']) {
+    await page.goto(path);
+    expect(await axe(page), path).toEqual([]);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    expect(await axe(page), `${path} dark`).toEqual([]);
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.setViewportSize({ width: 375, height: 740 });
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(375);
+    await page.setViewportSize({ width: 1280, height: 800 });
+  }
+});
+
+test('fr home: adult links line up', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.startsWith('mobile'), 'columns stack on phones');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/fr/');
+  const ys = await page.locator('.adults a').evaluateAll(as => as.map(a => a.getBoundingClientRect().y));
+  expect(Math.max(...ys) - Math.min(...ys)).toBeLessThanOrEqual(2);
+});
+
+test('about: wording fixes (one "and", three games checked)', async ({ page }) => {
+  await page.goto('/about/');
+  await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /and and/);
+  await expect(page.locator('#questions')).not.toContainText('Both games');
+});
+
+test('language switch: the language being shown is underlined, the other is not', async ({ page }) => {
+  for (const path of ['/', '/about/', '/fr/', '/fr/a-propos/', '/support/', '/fr/soutenir/']) {
+    await page.goto(path);
+    const border = (sel) => page.locator(sel).evaluate(el => parseFloat(getComputedStyle(el).borderBottomWidth) + (getComputedStyle(el).textDecorationLine.includes('underline') ? 1 : 0));
+    expect(await border('.lang [aria-current="page"]'), path).toBeGreaterThan(0);
+    expect(await border('.lang a'), path).toBe(0);
+  }
+});
+
+test('no "wrong answers never cost anything" phrasing on any page', async ({ page }) => {
+  for (const path of ['/', '/about/', '/fr/', '/fr/a-propos/', '/support/', '/fr/soutenir/']) {
+    await page.goto(path);
+    expect(await page.locator('body').innerText(), path).not.toMatch(/never cost|ne coûte jamais|ne te coûte/i);
+  }
+});
+
+test('no "rewards" wording; wrong answers are described as not counting against the score', async ({ page }) => {
+  for (const path of ['/', '/about/', '/fr/', '/fr/a-propos/', '/support/', '/fr/soutenir/']) {
+    await page.goto(path);
+    expect(await page.locator('body').innerText(), path).not.toMatch(/reward|récompense/i);
+  }
+  await page.goto('/about/');
+  await expect(page.locator('#how')).toContainText("Wrong answers don't count against a player's score.");
+  await page.goto('/fr/a-propos/');
+  await expect(page.locator('#how')).toContainText('Les mauvaises réponses ne font pas baisser le score.');
+});
+
+test('every site page uses the star logo as its icon, and the icon files load', async ({ page, request }) => {
+  for (const path of ['/', '/about/', '/fr/', '/fr/a-propos/', '/support/', '/fr/soutenir/']) {
+    await page.goto(path);
+    const hrefs = await page.locator('link[rel~="icon"], link[rel="apple-touch-icon"]').evaluateAll(ls => ls.map(l => l.getAttribute('href')));
+    expect(hrefs, path).toEqual(['/favicon.ico', '/icons/icon-192.png', '/icons/apple-touch-icon.png']);
+  }
+  for (const f of ['/favicon.ico', '/icons/icon-192.png', '/icons/apple-touch-icon.png']) {
+    const r = await request.get(f);
+    expect(r.status(), f).toBe(200);
+    expect((await r.body()).length, f).toBeGreaterThan(1000);
+  }
+});
+
+test('home pages: the star badge sits beside the title, decorative, and fits a phone', async ({ page }) => {
+  for (const path of ['/', '/fr/']) {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(path);
+    const img = page.locator('.brand img');
+    await expect(img).toHaveAttribute('alt', '');
+    await expect(page.locator('.brand h1')).toHaveText('Extra Credit Games');
+    expect(await img.evaluate(i => i.complete && i.naturalWidth > 100), path).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(360);
+    const [b, l] = await Promise.all([page.locator('.brand').boundingBox(), page.locator('.lang').boundingBox()]);
+    expect(b.y >= l.y + l.height || b.x + b.width <= l.x, `${path}: title clear of the language switch`).toBe(true);
+  }
+});
+
+test('shared links show the Extra Credit card (Trace Elements keeps its own), and the file is a real 1200×630 image', async ({ page, request }) => {
+  const card = 'https://extracredit.games/og-card.jpg';
+  for (const path of ['/', '/about/', '/support/', '/fr/', '/fr/a-propos/', '/fr/soutenir/', '/expedition/', '/a-sa-place/']) {
+    await page.goto(path);
+    await expect(page.locator('meta[property="og:image"]'), path).toHaveAttribute('content', card);
+    await expect(page.locator('meta[name="twitter:card"]'), path).toHaveAttribute('content', 'summary_large_image');
+    await expect(page.locator('meta[property="og:image:alt"]'), path).toHaveAttribute('content', /Extra Credit/);
+  }
+  const r = await request.get('/og-card.jpg');
+  expect(r.status()).toBe(200);
+  const b = await r.body();
+  expect(b.length).toBeLessThan(200_000);
+  expect([b[0], b[1]]).toEqual([0xff, 0xd8]);
+});
+
+test('each game footer links home with the star badge', async ({ page }) => {
+  for (const path of ['/trace-elements/', '/expedition/', '/a-sa-place/']) {
+    await page.goto(path);
+    const img = page.locator('img.ec-badge');
+    await expect(img, path).toHaveCount(1);
+    await expect(img).toHaveAttribute('alt', '');
+    await expect.poll(() => img.evaluate(i => i.complete && i.naturalWidth > 0), { message: path }).toBe(true);
+    expect(await img.evaluate(i => i.closest('a')?.getAttribute('href')), path).toMatch(/^(\/|\.\.\/|https:\/\/extracredit\.games\/(fr\/)?)$/);
+  }
+});
+
+const KOFI = 'https://ko-fi.com/extracreditgames';
+
+test('support pages: plain Ko-fi link, no scripts, no prices, same sections in English and French', async ({ page }) => {
+  const shape = async (path) => {
+    await page.goto(path);
+    await expect(page.locator('a.give')).toHaveAttribute('href', KOFI);
+    expect(await page.locator('script, iframe').count(), path).toBe(0);
+    const text = await page.locator('main').innerText();
+    expect(text, path).not.toMatch(/[$€£]\s?\d|\d\s?[$€£]/);
+    return { ids: await page.locator('article section').evaluateAll(s => s.map(x => x.id)), li: await page.locator('article li').count(), a: await page.locator('article a').count() };
+  };
+  const en = await shape('/support/');
+  expect(en.ids).toEqual(['give', 'commission', 'privacy']);
+  expect(await shape('/fr/soutenir/')).toEqual(en);
+  await page.goto('/support/');
+  await expect(page.locator('#privacy')).toContainText('never sees your card details');
+  await expect(page.locator('#give')).toContainText('Giving doesn\'t unlock anything');
+});
+
+test('support pages: axe light and dark, phone layout', async ({ page }) => {
+  for (const path of ['/support/', '/fr/soutenir/']) {
+    await page.goto(path);
+    expect(await axe(page), path).toEqual([]);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    expect(await axe(page), `${path} dark`).toEqual([]);
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.setViewportSize({ width: 375, height: 740 });
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(375);
+    await page.setViewportSize({ width: 1280, height: 800 });
+  }
+});
+
+test('support is linked quietly from the home and About pages, and never from inside a game', async ({ page }) => {
+  for (const [path, target] of [['/', '/support/'], ['/about/', '/support/'], ['/fr/', '/fr/soutenir/'], ['/fr/a-propos/', '/fr/soutenir/']]) {
+    await page.goto(path);
+    expect(await page.locator(`a[href="${target}"]`).count(), path).toBe(1);
+    expect(await page.locator(`a[href^="${KOFI}"]`).count(), path).toBe(0);
+  }
+  await page.goto('/about/');
+  await expect(page.locator('#privacy')).toContainText('Ko-fi');
+  await page.goto('/fr/a-propos/');
+  await expect(page.locator('#privacy')).toContainText('Ko-fi');
+  for (const path of ['/trace-elements/', '/expedition/']) {
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    const html = await page.content();
+    expect(html, path).not.toMatch(/ko-fi|strike\.me|bitcoin|\/support\/|soutenir|donat|coup de pouce/i);
+  }
+});
+
+test('support pages: a plain Lightning address and Strike link for bitcoin tips, in English and French', async ({ page }) => {
+  for (const path of ['/support/', '/fr/soutenir/']) {
+    await page.goto(path);
+    await expect(page.locator('.addr', { hasText: 'ecgames@strike.me' }), path).toHaveCount(1);
+    await expect(page.locator('a[href="https://strike.me/@ecgames"]'), path).toHaveCount(1);
+    await expect(page.locator('#privacy'), path).toContainText('Strike');
+    expect(await page.locator('script[src*="strike"]').count(), path).toBe(0);
+  }
+  for (const path of ['/', '/about/', '/fr/', '/fr/a-propos/']) {
+    await page.goto(path);
+    expect(await page.locator('a[href*="strike.me"]').count(), path).toBe(0);
+  }
+});
+
+test('home pages: The Daily Extra is a strip linking to dailyextra.fun; old /daily links forward there', async ({ page, request }) => {
+  for (const [path, text] of [['/', 'The Daily Extra · little daily puzzles for all ages'], ['/fr/', 'The Daily Extra · de petits casse-tête quotidiens pour tous les âges, en anglais']]) {
+    await page.goto(path);
+    const strip = page.locator('.daily-strip');
+    await expect(strip, path).toHaveCount(1);
+    await expect(strip.locator('span')).toHaveText(text);
+    await expect(strip.locator('a')).toHaveAttribute('href', 'https://dailyextra.fun/');
+    expect(await page.locator('a[href^="/daily"], script[src^="/daily"]').count(), path).toBe(0);
+    await expect(page.locator('body')).not.toContainText('A Little Extra');
+  }
+  for (const path of ['/about/', '/fr/a-propos/']) { await page.goto(path); await expect(page.locator('#story a[href="https://dailyextra.fun/"]')).toHaveCount(1); }
+  const redirects = await (await request.get('/_redirects')).text();
+  expect(redirects).toContain('/daily https://dailyextra.fun/ 301');
+  expect(redirects).toContain('/daily/* https://dailyextra.fun/:splat 301');
+  expect((await request.get('/daily/')).status(), 'the old copy is gone').toBe(404);
+});
+
+test('the business is called Extra Credit Games everywhere, and the support page uses one font', async ({ page }) => {
+  for (const path of ['/', '/about/', '/support/', '/fr/', '/fr/a-propos/', '/fr/soutenir/', '/expedition/', '/a-sa-place/']) {
+    await page.goto(path);
+    const text = await page.evaluate(() => document.title + ' ' + document.body.innerText + ' ' + [...document.querySelectorAll('meta[content]')].map(m => m.content).join(' '));
+    expect(text.match(/Extra Credit(?! Games)/g), path).toBeNull();
+  }
+  for (const path of ['/support/', '/fr/soutenir/']) {
+    await page.goto(path);
+    const fonts = await page.evaluate(() => new Set([...document.querySelectorAll('main *')].map(e => getComputedStyle(e).fontFamily)).size);
+    expect(fonts, path).toBe(1);
+  }
+});
+
+test('about pages describe À sa place in both languages', async ({ page }) => {
+  await page.goto('/about/');
+  await expect(page.locator('#teachers')).toContainText('À sa place is in French, for cinquième maths');
+  await expect(page.locator('#story')).toContainText('Expédition SVT and À sa place');
+  await page.goto('/fr/a-propos/');
+  await expect(page.locator('#teachers')).toContainText('produire et utiliser une expression littérale');
+  await expect(page.locator('#story')).toContainText('Expédition SVT et À sa place');
+});
+
+test('The Science of You (rough version): unlisted, plays through every card, cites every answer, accessible', async ({ page }) => {
+  const errors = [], outside = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('request', r => { if (!r.url().startsWith('http://127.0.0.1')) outside.push(r.url()); });
+  await page.goto('/');
+  await expect(page.locator('a[href*="science-of-you"]')).toHaveCount(0);
+  await page.goto('/lab/science-of-you/');
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex, nofollow');
+  await page.getByRole('button', { name: 'Start' }).click();
+  // The cards load from cards.json (sample cards in the browser tests).
+  const cards = await page.evaluate(() => window.scienceOfYou.CARDS);
+  expect(cards.length).toBeGreaterThan(0);
+  for (const c of cards) {
+    if (c.figure) await expect(page.locator('.exp svg[role=img]')).toHaveAttribute('aria-label', c.figure.label);
+    if (c.kind === 'slider') { await page.locator('#guess').fill('30'); await page.getByRole('button', { name: 'Check my guess' }).click(); }
+    else if (c.kind === 'choice') await page.locator('.options button').first().click();
+    else await page.getByRole('button', { name: /Myth/ }).click();
+    await expect(page.locator('.reveal .verdict')).toBeVisible();
+    await expect(page.locator('.reveal .src')).toContainText(/\(\d{4}\)/);
+    expect(await axe(page)).toEqual([]);
+    await page.locator('.reveal button.primary').click();
+  }
+  await expect(page.getByRole('heading', { name: 'That’s the round.' })).toBeVisible();
+  await expect(page.locator('.refs li')).toHaveCount(new Set(cards.flatMap(c => c.src)).size);
+  for (const a of await page.locator('.refs a').all()) expect(await a.getAttribute('href')).toMatch(/^https:\/\/doi\.org\/10\./);
+  expect(errors).toEqual([]);
+  expect(outside).toEqual([]);
+});
+
+test('The Science of You draws a line-matching figure from the card data', async ({ page }) => {
+  const figure = { type: 'lines', label: 'Test figure: three lines, X, Y, and Z.', caption: 'Test caption.', left: 50, right: [['X', 30], ['Y', 50], ['Z', 70]] };
+  await page.route('**/lab/science-of-you/cards.json', route => route.fulfill({ json: {
+    refs: { t: { cite: 'Test (2000)', doi: null, r: ['Test. ', 'Title', '.'] } },
+    cards: [{ kind: 'choice', topic: 'Test', learned: 'Test.', setup: ['One.', 'Two.'], figure, ask: 'Which?', options: ['A', 'B', 'C'], answer: 0, explain: 'Because.', src: ['t'] }],
+  } }));
+  await page.goto('/lab/science-of-you/');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.locator('.exp svg[role=img]')).toHaveAttribute('aria-label', figure.label);
+  await expect(page.locator('.exp svg line')).toHaveCount(4);
+  await expect(page.locator('.exp figcaption')).toHaveText('Test caption.');
+  expect(await axe(page)).toEqual([]);
+});
+
+test('the Trace Elements guide for teachers: linked from both About pages, accessible, no GitHub', async ({ page }) => {
+  for (const path of ['/about/', '/fr/a-propos/']) {
+    await page.goto(path);
+    await expect(page.locator('#teachers a[href="/about/trace-elements/"]'), path).toHaveCount(1);
+  }
+  await page.goto('/about/trace-elements/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  for (const id of ['coverage', 'learning', 'class-link', 'mastery', 'privacy', 'reports', 'limits']) await expect(page.locator(`#${id}`)).toHaveCount(1);
+  await expect(page.locator('#reports a[href="mailto:feedback@extracredit.games"]')).toHaveCount(1);
+  expect(await page.locator('a[href*="github.com"]').count()).toBe(0);
+  const text = await page.locator('main').innerText();
+  expect(text).not.toMatch(/never cost|reward|No data collected|open source/i);
+  expect(await axe(page)).toEqual([]);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await axe(page)).toEqual([]);
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto('/about/trace-elements/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
+test('code you can check: footers and About pages link the public code, with the new licence and no CC BY-NC-SA', async ({ page }) => {
+  const REPO = 'https://github.com/ExtraCreditGames/extra-credit';
+  for (const [path, label] of [['/', 'Code you can check'], ['/fr/', 'Code vérifiable']]) {
+    await page.goto(path);
+    await expect(page.locator('footer').getByRole('link', { name: label })).toHaveAttribute('href', REPO);
+  }
+  for (const path of ['/about/', '/fr/a-propos/']) {
+    await page.goto(path);
+    await expect(page.locator(`#code a[href="${REPO}"]`), path).toHaveCount(1);
+    await expect(page.locator('#code'), path).toContainText('PolyForm Noncommercial');
+  }
+  for (const path of ['/', '/about/', '/support/', '/fr/', '/fr/a-propos/', '/fr/soutenir/', '/about/trace-elements/', '/trace-elements/']) {
+    await page.goto(path);
+    const html = await page.content();
+    expect(html, path).not.toMatch(/CC BY-NC-SA|creativecommons\.org\/licenses\/by-nc-sa|open[- ]source|NotThatKindOfDrLiz/i);
+  }
+});
+
+test('the game formerly called ChemSweeper: old links redirect, and no page names Minesweeper', async ({ page }) => {
+  const { readFileSync } = await import('node:fs');
+  const redirects = readFileSync(new URL('../../../extracredit/public/_redirects', import.meta.url), 'utf8');
+  expect(redirects).toMatch(/^\/chemsweeper \/trace-elements\/ 301$/m);
+  expect(redirects).toMatch(/^\/chemsweeper\/\* \/trace-elements\/:splat 301$/m);
+  for (const path of ['/', '/about/', '/fr/', '/fr/a-propos/', '/trace-elements/']) {
+    await page.goto(path);
+    const html = await page.content();
+    expect(html, path).not.toMatch(/mine ?sweeper|démineur|chemsweeper/i);
+  }
+});

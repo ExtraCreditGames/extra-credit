@@ -1,0 +1,34 @@
+{
+  "module": "moles",
+  "title": "Amount of substance",
+  "summary": "The mole lets chemists count particles by weighing.",
+  "concepts": [
+    { "title": "Relative formula mass", "topic": "relative-mass", "body": [
+      "Add the relative atomic masses of every atom in the formula. For [[NaCl]], 23.0 + 35.5 = 58.5."
+    ] },
+    { "title": "Moles and mass", "topic": "molar-mass", "body": [
+      "One mole of a substance has a mass in grams equal to its relative formula mass."
+    ] },
+    { "title": "The Avogadro constant", "topic": "the-mole", "body": [
+      "One mole contains 6.022 × 10^{23} particles."
+    ] },
+    { "title": "Concentration", "topic": "concentration", "body": [
+      "Concentration in mol/dm^{3} is the amount of solute divided by the volume of solution in dm^{3}."
+    ] },
+    { "title": "Percentage yield", "topic": "limiting-yield", "body": [
+      "Percentage yield compares the mass actually made with the most that could be made."
+    ] }
+  ],
+  "workedExamples": [
+    { "title": "Mass to moles", "problem": "How many moles are in 9.0 g of water, [[H2O]]?", "steps": ["M_{r} of [[H2O]] = 2 × 1.0 + 16.0 = 18.0.", "Moles = mass ÷ molar mass = 9.0 ÷ 18.0."], "answer": "0.50 mol" }
+  ],
+  "formulas": [
+    { "name": "Moles", "expression": "n = m ÷ M", "meaning": "Amount (mol) equals mass (g) divided by molar mass (g/mol)." },
+    { "name": "Concentration", "expression": "c = n ÷ V", "meaning": "Concentration (mol/dm^{3}) equals amount (mol) divided by volume (dm^{3})." }
+  ],
+  "glossary": [
+    { "term": "Mole", "definition": "The amount of substance that contains 6.022 × 10^{23} particles." }
+  ],
+  "misconceptions": ["molar-mass-is-atom-count"],
+  "sources": ["openstax-chem2e", "nist-avogadro"]
+}

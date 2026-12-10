@@ -1,0 +1,51 @@
+{
+  "module": "reactions",
+  "questions": [
+    {
+      "id": "rxn-s01", "v": 1, "module": "reactions", "topic": "balancing", "objective": "rxn.balance", "level": 1, "type": "balance",
+      "prompt": "Balance the equation for hydrogen burning in oxygen to make water.",
+      "equation": "H2 + O2 -> H2O", "answer": [2, 1, 2], "lowestTerms": true,
+      "explanation": "Two water molecules need two oxygen atoms, which one [[O2]] provides, and four hydrogen atoms, which two [[H2]] provide: [[2H2 + O2 -> 2H2O]].",
+      "misconceptions": ["balance-by-subscripts"], "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    },
+    {
+      "id": "rxn-s02", "v": 1, "module": "reactions", "topic": "balancing", "objective": "rxn.balance", "level": 2, "type": "balance",
+      "prompt": "Balance the equation for methane burning completely in oxygen.",
+      "equation": "CH4 + O2 -> CO2 + H2O", "answer": [1, 2, 1, 2], "lowestTerms": true,
+      "explanation": "The four hydrogen atoms in [[CH4]] make two [[H2O]]. Then there are four oxygen atoms on the right, so two [[O2]] are needed: [[CH4 + 2O2 -> CO2 + 2H2O]].",
+      "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    },
+    {
+      "id": "rxn-s03", "v": 1, "module": "reactions", "topic": "neutralisation", "objective": "rxn.acid-base", "level": 2, "type": "mc",
+      "prompt": "In the reaction [[HCl(aq) + NaOH(aq) -> NaCl(aq) + H2O(l)]], which substance is the base?",
+      "choices": [
+        { "text": "[[NaOH]]" },
+        { "text": "[[HCl]]", "why": "Hydrochloric acid is the acid: it supplies the hydrogen ions." },
+        { "text": "[[NaCl]]", "why": "Sodium chloride is the salt that the reaction makes." },
+        { "text": "[[H2O]]", "why": "Water is the other product of the neutralisation." }
+      ],
+      "answer": 0,
+      "explanation": "Sodium hydroxide is the base. Its hydroxide ions react with the acid's hydrogen ions to make water, leaving sodium chloride in solution.",
+      "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    },
+    {
+      "id": "rxn-s04", "v": 1, "module": "reactions", "topic": "balancing", "objective": "rxn.balance", "level": 1, "type": "tf",
+      "prompt": "True or false: you can balance an equation by changing the small numbers inside a formula.",
+      "answer": false,
+      "explanation": "False. Changing a subscript turns one substance into another, for example [[H2O]] into [[H2O2]]. Only the coefficients in front of the formulas can change.",
+      "misconceptions": ["balance-by-subscripts"], "criteria": ["A"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    },
+    {
+      "id": "rxn-s05", "v": 1, "module": "reactions", "topic": "balancing", "objective": "rxn.balance", "level": 3, "type": "order",
+      "prompt": "Put these steps for balancing [[Fe + O2 -> Fe2O3]] in a sensible order.",
+      "steps": [
+        "Count the atoms of each element on both sides",
+        "Write 3 in front of [[O2]] and 2 in front of [[Fe2O3]] so the oxygen atoms match",
+        "Write 4 in front of [[Fe]] so the iron atoms match",
+        "Check that every element now balances"
+      ],
+      "explanation": "Oxygen is the harder element here, so match it first: 3 × 2 = 2 × 3 = 6 oxygen atoms. That fixes 4 iron atoms on the right, giving [[4Fe + 3O2 -> 2Fe2O3]].",
+      "criteria": ["C"], "sources": ["openstax-chem2e"], "review": "auto-validated"
+    }
+  ]
+}

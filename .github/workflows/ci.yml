@@ -1,0 +1,44 @@
+# Runs every game's tests on its sample content, so anyone can see the published code builds and works.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cellitaire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 -m unittest discover -s dev -p 'test_*.py'
+      - run: python3 dev/build.py
+
+  games:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          for g in expedition a-sa-place trace-elements; do (cd $g && npm ci); done
+          (cd trace-elements && npx playwright install --with-deps chromium webkit)
+      - name: Expedition
+        working-directory: expedition
+        run: npm run check
+      - name: À sa place
+        working-directory: a-sa-place
+        run: npm run check
+      - name: Trace Elements and the extracredit.games pages
+        # The site tests visit /expedition/ and /a-sa-place/, built above.
+        working-directory: trace-elements
+        run: npm run check
