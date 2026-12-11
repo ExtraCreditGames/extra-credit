@@ -18,9 +18,9 @@ await page.setViewportSize({ width: 1200, height: 630 });
 await page.setContent(`<!doctype html><style>
   body{margin:0;width:1200px;height:630px;display:flex;align-items:center;gap:56px;padding:0 80px;box-sizing:border-box;
   background:linear-gradient(#2f5d62,#24494d);font-family:Arial,Helvetica,sans-serif;color:#fff}
-  h1{font-size:80px;margin:0}p{font-size:40px;margin:12px 0 0;opacity:.95}small{display:block;font-size:26px;margin-top:28px;opacity:.85}
-</style>${icon.replace('<svg ', '<svg width="330" height="330" ')}<div><h1>Trace Elements</h1><p>Think before you react.</p>
-<small>Number clues, hidden hazards, and a little chemistry.<br>Free · ad-free · no accounts.</small></div>`);
+  h1{font-size:80px;margin:0}p{font-size:38px;margin:12px 0 0;opacity:.95}small{display:block;font-size:26px;margin-top:28px;opacity:.85}
+</style>${icon.replace('<svg ', '<svg width="330" height="330" ')}<div><h1>Trace Elements</h1><p>A number-clue grid<br>with chemistry questions.</p>
+<small>Free, with no ads and no accounts.</small></div>`);
 await page.screenshot({ path: join(ROOT, 'assets/og-image.png') });
 await browser.close();
 console.log('wrote assets/icon-{180,192,512}.png and assets/og-image.png');
