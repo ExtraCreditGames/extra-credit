@@ -394,7 +394,7 @@ function showAbout() {
     h('p', { text: 'Les questions ont été écrites avec l’aide d’une IA et vérifiées par des tests automatiques, mais pas encore relues par un professeur. Si une réponse ne correspond pas à ton cours, c’est ton professeur qui a raison.' }),
     h('p', { text: 'Sans pub, sans compte et sans suivi : ta progression reste dans ton navigateur, et rien de ce que tu fais dans le jeu ne nous est envoyé. Comme pour tout site web, notre hébergeur (Cloudflare) voit des informations de connexion, comme l’adresse IP, pour afficher les pages.' }),
     h('p', {}, 'Une erreur, une idée ? Demande à un adulte de nous écrire à ', h('a', { href: 'mailto:feedback@extracredit.games', text: 'feedback@extracredit.games' }), '.'),
-    h('p', {}, h('a', { href: 'https://github.com/ExtraCreditGames/extra-credit', text: 'Code vérifiable' }), '. Le code est public sous la licence PolyForm Noncommercial 1.0.0 : autorisé pour tout usage non commercial, y compris à l’école. Les enseignants, les élèves et les familles peuvent utiliser ces jeux librement, en classe et à la maison. Les questions, les puzzles et les illustrations appartiennent à Extra Credit Games et ne peuvent pas être copiés ni republiés.'),
+    h('p', {}, 'Le code du jeu est public ', h('a', { href: 'https://github.com/ExtraCreditGames/extra-credit', text: 'sur GitHub' }), ', sous la licence PolyForm Noncommercial 1.0.0 : autorisé pour tout usage non commercial, y compris à l’école. Les enseignants, les élèves et les familles peuvent utiliser ces jeux librement, en classe et à la maison. Les questions, les puzzles et les illustrations appartiennent à Extra Credit Games et ne peuvent pas être copiés ni republiés.'),
   ] });
 }
 

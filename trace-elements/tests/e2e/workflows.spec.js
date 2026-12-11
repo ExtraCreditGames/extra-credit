@@ -266,9 +266,9 @@ test('About: "Code you can check" links the public code and says the questions a
   await fresh(page);
   await page.locator('.menubar').getByRole('button', { name: 'About' }).click();
   const d = page.locator('dialog[open]');
-  await expect(d.getByRole('heading', { name: 'Code you can check' })).toBeVisible();
+  await expect(d.getByRole('heading', { name: 'Code and content' })).toBeVisible();
   await expect(d.locator('a[href="https://github.com/ExtraCreditGames/extra-credit"]')).toHaveCount(1);
   await expect(d).toContainText('PolyForm Noncommercial');
   await expect(d).not.toContainText(/open source|CC BY-NC-SA/i);
-  await expect(page.locator('.desktop-foot a[href="https://github.com/ExtraCreditGames/extra-credit"]')).toHaveText('Code you can check');
+  await expect(page.locator('.desktop-foot a[href="https://github.com/ExtraCreditGames/extra-credit"]')).toHaveText('Our code');
 });

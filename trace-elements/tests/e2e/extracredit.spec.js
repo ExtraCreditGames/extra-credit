@@ -531,7 +531,7 @@ test('the Trace Elements guide for teachers: linked from both About pages, acces
 
 test('code you can check: footers and About pages link the public code, with the new licence and no CC BY-NC-SA', async ({ page }) => {
   const REPO = 'https://github.com/ExtraCreditGames/extra-credit';
-  for (const [path, label] of [['/', 'Code you can check'], ['/fr/', 'Code vérifiable']]) {
+  for (const [path, label] of [['/', 'Our code'], ['/fr/', 'Notre code']]) {
     await page.goto(path);
     await expect(page.locator('footer').getByRole('link', { name: label })).toHaveAttribute('href', REPO);
   }
