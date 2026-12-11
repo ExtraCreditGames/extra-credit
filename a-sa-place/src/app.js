@@ -42,6 +42,13 @@ function renderHouse() {
         type: 'button', class: `drawer${isDone(L.id) ? ' done' : ''}`, onclick: () => openLevel(L.id),
       }, h('span', { class: 'num', text: String(k + 1) }), h('span', { class: 'name', text: L.title }), isDone(L.id) ? h('span', { class: 'tick', 'aria-hidden': 'true', text: '✓' }) : null, isDone(L.id) ? h('span', { class: 'sr-only', text: ', rangé' }) : null))))));
   }
+  parts.push(h('section', { class: 'room about', 'aria-labelledby': 'about-h' }, h('h2', { id: 'about-h', text: 'À propos' }),
+    h('p', { class: 'story', text: 'À sa place a été créé pour les élèves de 5e, d’après le programme de mathématiques : produire et utiliser une expression littérale (calcul littéral). Les casse-tête sont les maths elles-mêmes : trier, associer, construire et calculer des expressions.' }),
+    h('p', { class: 'story' }, 'Il fait partie d’', h('a', { href: 'https://extracredit.games/fr/', text: 'Extra Credit Games' }), ', des jeux gratuits pour réviser.'),
+    h('p', { class: 'story', text: 'Les casse-tête ont été écrits avec l’aide d’une IA et vérifiés par des tests automatiques, mais pas encore relus par un professeur. Si une réponse ne correspond pas à ton cours, c’est ton professeur qui a raison.' }),
+    h('p', { class: 'story', text: 'Sans pub, sans compte et sans suivi : ta progression reste dans ton navigateur, et rien de ce que tu fais dans le jeu ne nous est envoyé. Comme pour tout site web, notre hébergeur (Cloudflare) voit des informations de connexion, comme l’adresse IP, pour afficher les pages.' }),
+    h('p', { class: 'story' }, 'Une erreur, une idée ? Demande à un adulte de nous écrire à ', h('a', { href: 'mailto:feedback@extracredit.games', text: 'feedback@extracredit.games' }), '.'),
+    h('p', { class: 'story' }, h('a', { href: 'https://github.com/ExtraCreditGames/extra-credit', text: 'Code vérifiable' }), '. Le code est public sous la licence PolyForm Noncommercial 1.0.0 : autorisé pour tout usage non commercial, y compris à l’école. Les enseignants, les élèves et les familles peuvent utiliser ces jeux librement, en classe et à la maison. Les questions, les puzzles et les illustrations appartiennent à Extra Credit Games et ne peuvent pas être copiés ni republiés.')));
   parts.push(h('section', { class: 'room' }, h('h2', { text: 'Recommencer' }),
     h('p', { class: 'story', text: 'Efface ta progression sur cet appareil.' }),
     h('button', { type: 'button', id: 'reset', onclick: resetAll, text: 'Tout effacer' })));

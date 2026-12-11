@@ -803,7 +803,7 @@ function showAbout() {
     h('p', { text: 'Cellitaire started when my daughter’s friend asked for a biology study game, and then I got asked for more. Trace Elements is the next one: a number-clue grid with a little chemistry, for students in Grade 10 chemistry.' }),
     h('h3', { text: 'Our promises' }),
     h('ul', {},
-      h('li', {}, h('b', { text: 'No ads. ' }), 'Not now, not ever.'),
+      h('li', {}, h('b', { text: 'No ads. ' }), 'The game has no ads and never will.'),
       h('li', {}, h('b', { text: 'No paywall and no accounts. ' }), 'Everything is free.'),
       h('li', {}, h('b', { text: 'No tracking. ' }), 'Nothing you do in the game is sent to us. Your progress is saved only in this browser, and you can export or delete it in Settings.')),
     h('h3', { text: 'About the chemistry' }),

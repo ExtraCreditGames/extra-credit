@@ -1,6 +1,6 @@
 # Trace Elements 🧪
 
-**Think before you react.** A grid of number clues with a little chemistry: the sister game to
+A grid of number clues with a little chemistry: the sister game to
 [Cellitaire](https://cellitaire.com/). Free, ad-free, no accounts, no tracking.
 
 Status: **0.1.0 preview**.
