@@ -7,7 +7,7 @@ const S = 26; // unit size
 
 const DESCRIBE = {
   triangles: (n) => `${n} triangle${n > 1 ? 's' : ''} séparé${n > 1 ? 's' : ''}`,
-  'squares-row': (n) => `${n} carré${n > 1 ? 's' : ''} collé${n > 1 ? 's' : ''} en ligne, faits d’allumettes`,
+  'squares-row': (n) => `${n} carré${n > 1 ? 's' : ''} collé${n > 1 ? 's' : ''} en ligne, fait${n > 1 ? 's' : ''} d’allumettes`,
   'squares-apart': (n) => `${n} carré${n > 1 ? 's' : ''} séparé${n > 1 ? 's' : ''}`,
   'dots-square': (n) => `un carré de ${n} point${n > 1 ? 's' : ''} sur ${n}`,
 };
@@ -51,5 +51,5 @@ export function drawFigure(fig) {
   const dots = el('text', { x: x - gap / 2 + 4, y: pad + 18, class: 'label' }); dots.textContent = '…'; svg.append(dots);
   svg.setAttribute('viewBox', `0 0 ${x + 10} ${height + pad}`);
   svg.setAttribute('width', String(Math.round((x + 10) * 1.5)));
-  return h('figure', { class: 'figure-wrap' }, svg, h('figcaption', { text: `Au rang n, combien de ${fig.unit} ? Écris l’expression.` }));
+  return h('figure', { class: 'figure-wrap' }, svg, h('figcaption', { text: `Au rang n, combien ${/^[aeiouyéèêh]/i.test(fig.unit) ? 'd’' : 'de '}${fig.unit} ? Écris l’expression.` }));
 }

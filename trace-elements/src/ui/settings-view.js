@@ -20,7 +20,7 @@ export function openSettings(dialog, { settings, modules, onSave, onExport, onIm
         h('span', {}, h('b', { text: label }), h('small', { text: desc }))))));
 
   const levels = h('fieldset', {}, h('legend', { text: 'Chemistry difficulty' }),
-    h('p', { class: 'fine', text: 'Separate from board difficulty: easy boards can have hard questions, and the other way round.' }),
+    h('p', { class: 'fine', text: 'Separate from board difficulty: easy boards can have hard questions, and the other way around.' }),
     h('div', { class: 'field-row' }, [1, 2, 3, 4].map(n => h('label', { class: 'check' },
       h('input', { type: 'checkbox', checked: s.chemLevels.includes(n), onchange: (e) => {
         s.chemLevels = e.target.checked ? [...new Set([...s.chemLevels, n])].sort() : s.chemLevels.filter(x => x !== n);

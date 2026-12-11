@@ -92,7 +92,7 @@ function slider(c) {
     const bars = rows.map(([lab, val, w, col]) => { const i_ = h('i', { style: `background:${col}` }); return { el: h('div', { class: 'row' }, h('div', { class: 'lab' }, h('span', { text: lab }), h('span', { text: val })), h('div', { class: 'b' }, i_)), bar: i_, w }; });
     const off = Math.abs(g - c.actual);
     const beatUsual = c.usual != null && off < Math.abs(c.usual - c.actual);
-    let verdict = off <= 5 ? 'Within 5 points.' : `Off by ${off} points.`;
+    let verdict = off <= 5 ? 'Within five points.' : `Off by ${off} points.`;
     if (beatUsual) verdict += ' Closer than the usual guess.';
     const good = off <= 10 || beatUsual;
     box.replaceChildren(h('div', { class: 'reveal' },
@@ -156,7 +156,7 @@ function end() {
     h('ol', { class: 'learned' }, CARDS.map((c, k) => h('li', {}, h('span', { class: 'n', text: String(k + 1) }), h('span', { text: c.learned })))),
     h('h2', { text: 'References' }),
     h('ul', { class: 'refs' }, used.map(k => { const r = REFS[k]; return h('li', {}, r.r[0], h('i', { text: r.r[1] }), r.r[2], r.doi ? ' ' : '', r.doi ? doiLink(r, `https://doi.org/${r.doi}`) : ''); })),
-    h('div', { class: 'end-actions' }, h('button', { class: 'primary', text: 'Play again', onclick: () => { i = 0; render(); } }), h('a', { href: '/', text: 'Back to Extra Credit' })));
+    h('div', { class: 'end-actions' }, h('button', { class: 'primary', text: 'Play again', onclick: () => { i = 0; render(); } }), h('a', { href: '/', text: 'Back to Extra Credit Games' })));
   announce('That’s the round.');
 }
 

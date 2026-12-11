@@ -29,8 +29,8 @@ export const REGIONS = {
   4: {
     name: 'Le stade', chapter: 'L’organisme pendant un effort', color: '#2f6fa8', wall: '#b3cfe8',
     block: 'ballon', blocks: 'ballons', pad: 'cible',
-    intro: 'Pendant l’effort, le cœur et les poumons accélèrent. Place les ballons sur les cibles avant la fin de l’échauffement.',
-    outro: 'Première expédition terminée ! La seconde t’emmène sous tes pieds, au cœur de la Terre.',
+    intro: 'Pendant l’effort, la fréquence cardiaque et la fréquence respiratoire augmentent. Place les ballons sur les cibles pour lancer l’entraînement.',
+    outro: 'Première expédition terminée ! La deuxième t’emmène sous tes pieds, au cœur de la Terre.',
   },
   5: {
     name: 'La faille', chapter: 'Séismes et risques sismiques', color: '#7a5c3e', wall: '#d6c3a8',

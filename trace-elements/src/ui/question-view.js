@@ -101,7 +101,7 @@ export function askQuestion(dialog, opts) {
 
     function showError(msg) {
       feedback.className = 'feedback bad';
-      feedback.replaceChildren(h('strong', { text: 'Almost — check the format' }), h('p', {}, md(msg)));
+      feedback.replaceChildren(h('strong', { text: 'Check the format' }), h('p', {}, md(msg)));
       announce(msg);
     }
 

@@ -47,7 +47,7 @@ test('every level can be solved through the screen, and progress is saved', asyn
     await expect(page.locator('#solved-h'), id).toHaveText('Rangé.');
   }
   await page.goto('./'); await page.reload();
-  await expect(page.locator('.count')).toHaveText(`${ids.length} rangés sur ${ids.length}`);
+  await expect(page.locator('.count')).toHaveText(`${ids.length} tiroirs rangés sur ${ids.length}`);
   await expect(page.locator('.all-done')).toBeVisible();
 });
 
@@ -140,11 +140,11 @@ test('keyboard only: Tab and Enter solve a sorting drawer', async ({ page }) => 
 
 test('reset asks twice before erasing', async ({ page }) => {
   await fresh(page); await go(page, '1-3'); await solveOpen(page);
-  await page.goto('./'); await expect(page.locator('.count')).toContainText('1 rangés');
+  await page.goto('./'); await expect(page.locator('.count')).toContainText('1 tiroir rangé');
   await page.getByRole('button', { name: 'Tout effacer' }).click();
   await expect(page.locator('#reset')).toHaveText('Vraiment tout effacer ?');
   await page.locator('#reset').click();
-  await expect(page.locator('.count')).toContainText('0 rangés');
+  await expect(page.locator('.count')).toContainText('0 tiroir rangé');
 });
 
 for (const scheme of ['light', 'dark']) {

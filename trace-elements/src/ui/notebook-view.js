@@ -145,9 +145,9 @@ export function openNotebook(dialog, ctx) {
   function review() {
     const box = h('div', { class: 'dialog-body paper' });
     const due = ctx.dueItems;
-    box.append(h('p', { text: due.length ? `${due.length} question${due.length === 1 ? ' is' : 's are'} ready for review. Practising them now helps them stick.` : 'Nothing is due for review right now. Nice — come back after a few more questions.' }));
+    box.append(h('p', { text: due.length ? `${due.length} question${due.length === 1 ? ' is' : 's are'} ready for review. Practicing them now helps them stick.` : 'Nothing is due for review right now.' }));
     if (due.length) {
-      box.append(h('button', { type: 'button', class: 'primary', text: `Practise ${Math.min(10, due.length)} now`, onclick: () => { dialog.close(); ctx.onPractise(due.slice(0, 10).map(d => d.key)); } }));
+      box.append(h('button', { type: 'button', class: 'primary', text: `Practice ${Math.min(10, due.length)} now`, onclick: () => { dialog.close(); ctx.onPractise(due.slice(0, 10).map(d => d.key)); } }));
       const byModule = new Map();
       due.forEach(d => { if (!byModule.has(d.moduleTitle)) byModule.set(d.moduleTitle, []); byModule.get(d.moduleTitle).push(d); });
       for (const [title, items] of byModule) {

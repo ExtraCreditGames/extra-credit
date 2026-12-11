@@ -29,9 +29,9 @@ function renderHouse() {
   const total = DATA.levels.length, done = DATA.levels.filter(L => isDone(L.id)).length;
   const parts = [
     h('h1', { text: 'À sa place' }),
-    h('p', { class: 'lede', text: 'Une vieille maison à ranger, pièce par pièce. Dans chaque tiroir, chaque expression a sa place : à toi de la trouver. Pas de chrono, et les indices sont libres.' }),
+    h('p', { class: 'lede', text: 'Une vieille maison à ranger, pièce par pièce. Dans chaque tiroir, chaque expression a sa place : à toi de la trouver. Pas de chrono, et tu peux demander un indice quand tu veux.' }),
     h('p', {}, next ? h('button', { type: 'button', class: 'primary', id: 'continue', onclick: () => openLevel(next.id), text: done ? `Continuer : ${next.title}` : 'Commencer le rangement' }) : h('span', { class: 'all-done', text: 'Toute la maison est rangée.' }),
-      ' ', h('span', { class: 'count', text: `${done} rangés sur ${total}` })),
+      ' ', h('span', { class: 'count', text: `${done} ${done > 1 ? 'tiroirs rangés' : 'tiroir rangé'} sur ${total}` })),
   ];
   for (const c of DATA.chapters) {
     const ls = levelsOf(c.id);
@@ -192,7 +192,7 @@ function drawOrder(L, body) {
   const s = cur.state;
   const inLine = new Set(s.line);
   body.append(
-    h('p', { class: 'situation' }, 'Calculer ', h('b', { text: format(L.expression) }), ` pour ${envText(L.env)}.`),
+    h('p', { class: 'situation' }, 'Calcule ', h('b', { text: format(L.expression) }), ` pour ${envText(L.env)}.`),
     h('ol', { class: 'ladder', 'aria-label': 'Ton calcul, dans l’ordre' }, ...s.steps.map((_, k) => h('li', {},
       s.line[k] !== undefined
         ? h('button', { type: 'button', class: 'step placed', 'data-k': k, disabled: cur.solved, 'aria-label': `${k + 1} : ${s.steps[s.line[k]]}. Appuie pour la retirer.`, onclick: () => { s.line.splice(k); cur.msg = ''; renderLevel('.pool .step'); } }, (k ? '= ' : '') + s.steps[s.line[k]])
@@ -237,7 +237,7 @@ function check() {
     const c = first.checks[0];
     const gv = tryParse(given).ok ? valueOf(given, c.env) : NaN;
     wrong.forEach(k => { s.slot[k] = null; });
-    return say(`${wrong.length === 1 ? 'Une expression n’était pas à sa place' : `${wrong.length} expressions n’étaient pas à leur place`} : elles sont revenues. Par exemple, avec ${envText(c.env)}, « ${given} » donne ${fmtNum(gv)}, alors que la situation ${wrong[0] + 1} donne ${fmtNum(c.value)}.`, '.tray .card');
+    return say(`${wrong.length === 1 ? 'Une expression n’était pas à sa place : elle est revenue' : `${wrong.length} expressions n’étaient pas à leur place : elles sont revenues`}. Par exemple, avec ${envText(c.env)}, « ${given} » donne ${fmtNum(gv)}, alors que la situation ${wrong[0] + 1} donne ${fmtNum(c.value)}.`, '.tray .card');
   }
   if (L.type === 'build' || L.type === 'pattern') {
     const toks = s.line.map(i => L.tiles[i]);
@@ -246,7 +246,7 @@ function check() {
     if (!p.ok) return say(`Cette expression ne se lit pas encore : ${p.message}.`, '#check');
     const want = L.answer;
     const letters = lettersOf(want), got = lettersOf(toks.join(' '));
-    if (got.join() !== letters.join()) return say(letters.length ? `L’expression doit utiliser la lettre ${letters.join(' et ')}.` : 'Il ne faut pas de lettre ici.', '#check');
+    if (got.join() !== letters.join()) return say(letters.length ? `L’expression doit utiliser ${letters.length > 1 ? 'les lettres' : 'la lettre'} ${letters.join(' et ')}.` : 'Il ne faut pas de lettre ici.', '#check');
     if (equivalent(toks, want)) return solved();
     if (L.type === 'pattern') {
       const l = letters[0];
@@ -261,7 +261,7 @@ function check() {
     const bad = s.line.findIndex((i, k) => i !== k);
     if (bad < 0) return solved();
     s.line.splice(bad);
-    return say(bad === 0 ? 'On commence par remplacer la lettre par sa valeur.' : `Les ${bad} première${bad > 1 ? 's' : ''} ligne${bad > 1 ? 's sont' : ' est'} bien placée${bad > 1 ? 's' : ''}. La suite est revenue : quelle opération a la priorité ?`, '.pool .step');
+    return say(bad === 0 ? 'On commence par remplacer la lettre par sa valeur.' : `${bad > 1 ? `Les ${bad} premières lignes sont bien placées` : 'La première ligne est bien placée'}. La suite est revenue : quelle opération a la priorité ?`, '.pool .step');
   }
 }
 const fmtNum = (v) => (Number.isFinite(v) ? String(Math.round(v * 1000) / 1000).replace('.', ',') : 'un calcul impossible');

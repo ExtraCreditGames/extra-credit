@@ -80,7 +80,7 @@ async function boot() {
 
   if (save.game && save.game.status !== 'won' && save.game.status !== 'lost') {
     game = save.game;
-    setStatus(game.status === 'playing' ? 'Welcome back — your sample is where you left it.' : 'Click any tile to start analysing the sample.');
+    setStatus(game.status === 'playing' ? 'Welcome back — your sample is where you left it.' : 'Click any tile to start analyzing the sample.');
   } else newSample();
 
   wireUi();
@@ -148,7 +148,7 @@ function applyShareConfig(cfg, ignored) {
   if (cfg.noGuess !== undefined) s.noGuess = cfg.noGuess;
   writeSave(save);
   const names = (cfg.modules || []).map(id => content.modules.find(m => m.id === id)?.title).filter(Boolean);
-  shareNotice = `Settings from a shared link were applied${names.length ? `: ${names.join(', ')}` : ''}.${ignored.length ? ' Some parts of the link were not recognised and were ignored.' : ''} You can change them any time in Settings.`;
+  shareNotice = `Settings from a shared link were applied${names.length ? `: ${names.join(', ')}` : ''}.${ignored.length ? ' Some parts of the link were not recognized and were ignored.' : ''} You can change them any time in Settings.`;
   history.replaceState(null, '', location.pathname);
 }
 
@@ -164,7 +164,7 @@ function newSample(cfg = boardConfig()) {
   board?.clearHint();
   persist();
   renderAll();
-  setStatus(shareNotice || 'New sample ready. Click any tile to start analysing it.');
+  setStatus(shareNotice || 'New sample ready. Click any tile to start analyzing it.');
   shareNotice = null;
 }
 
@@ -361,7 +361,7 @@ async function runQuestion(item, { contextLabel, study }) {
     save.learning.tick += 1;
     save.learning.records[key] = recordSkip(save.learning.records[key] || emptyRecord(), { tick: save.learning.tick });
     persist();
-    if (!study) setStatus('Question skipped — no penalty. It will come back later.');
+    if (!study) setStatus('Question skipped.');
   }
   if (study) study.onDone(item, outcome, resultInfo);
   renderTools();
@@ -657,7 +657,7 @@ function openStudy(preset = {}) {
       h('h2', { id: 'study-title', tabindex: '-1', text: 'Session summary' }),
       h('p', { text: `You answered ${answered.length} question${answered.length === 1 ? '' : 's'}${results.length > answered.length ? ` and skipped ${results.length - answered.length}` : ''}, and earned ${kJ} kJ.` }),
       missedObjectives.length
-        ? h('div', {}, h('h3', { text: 'Worth practising next' }), h('ul', {}, missedObjectives.map(o => h('li', {}, renderMarkup(objTitle(o))))),
+        ? h('div', {}, h('h3', { text: 'Worth practicing next' }), h('ul', {}, missedObjectives.map(o => h('li', {}, renderMarkup(objTitle(o))))),
           h('p', { class: 'fine', text: 'These will come back in future questions so you can check they have stuck.' }))
         : answered.length ? h('p', { text: 'Everything you answered was correct. These questions will come back later to check they stick.' }) : null,
       right.length ? h('p', { class: 'fine', text: `Correct this session: ${right.length}.` }) : null,
@@ -778,10 +778,10 @@ function showHelp() {
   body.append(
     h('h3', { text: 'The sample' }),
     p('Somewhere under the tiles are hidden hazards. Reveal every safe tile to complete the analysis. Your first click is always safe and opens an area.'),
-    p('A number tells you how many of the 8 touching tiles hide a hazard. Use the numbers to work out which tiles are safe.'),
+    p('A number tells you how many of the eight touching tiles hide a hazard. Use the numbers to work out which tiles are safe.'),
     h('h3', { text: 'Controls' }),
     h('ul', {},
-      h('li', { text: 'Mouse: left-click reveals, right-click marks a hazard. Click a number whose hazards are all marked to clear the rest of its neighbours.' }),
+      h('li', { text: 'Mouse: left-click reveals, right-click marks a hazard. Click a number whose hazards are all marked to clear the rest of its neighbors.' }),
       h('li', { text: 'Touch: tap reveals, long-press marks. Use the “Tap: reveal / mark” button to swap them. Drag to scroll big boards; +/− change tile size.' }),
       h('li', { text: 'Keyboard: Tab to the board, arrow keys to move, Enter or Space to reveal, F to mark, C to clear around a number.' })),
     h('h3', { text: 'Chemistry and energy' }),

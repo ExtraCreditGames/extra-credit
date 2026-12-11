@@ -247,7 +247,7 @@ async function hint() {
   if (!game || game.busy || save.hints <= 0) return;
   const sol = solve(game.board, game.state, { maxStates: 200000 });
   if (!sol) { status('Plus de solution depuis cette position. Annule quelques pas ou recommence.'); announce('Plus de solution depuis cette position.'); return; }
-  if (sol.unknown) { status('Indice trop long à calculer d’ici : recommence la salle puis redemande.'); return; }
+  if (sol.unknown) { status('Impossible de calculer un indice depuis cette position : recommence la salle, puis redemande.'); return; }
   const firstPush = (() => { let s = game.state; for (let k = 0; k < sol.moves.length; k++) { s = move(game.board, s, sol.moves[k]); if (s.pushed) return k; } return sol.moves.length - 1; })();
   const steps = sol.moves.slice(0, firstPush + 1);
   save.hints -= 1; persist();
@@ -304,7 +304,7 @@ async function roomSolved() {
   if (firstTime) {
     const n = lastInRegion ? 3 : 1;
     for (let k = 0; k < n; k++) await runQuestion({ tag: lastInRegion ? `Épreuve · ${k + 1} sur 3` : 'Point de contrôle', focus: r, regionColor: R.color });
-    if (lastInRegion) await infoDialog({ title: `${R.name} : terminé !`, tag: `Chapitre ${r}`, content: h('p', { class: 'story', text: R.outro }), buttons: [{ text: 'Continuer', primary: true }] });
+    if (lastInRegion) await infoDialog({ title: `Région terminée : ${R.name}`, tag: `Chapitre ${r}`, content: h('p', { class: 'story', text: R.outro }), buttons: [{ text: 'Continuer', primary: true }] });
     if (lastOfAll) { save.finished = true; persist(); return renderEnding(); }
     if (open && lastInRegion) { game.busy = false; return renderMap(); }
     return startLevel(i + 1);
@@ -341,7 +341,7 @@ function renderNotebook() {
     const st = chapterStats(QUESTIONS, save.learning.records, c);
     const pct = st.total ? Math.round(100 * st.mastered / st.total) : 0;
     const row = h('section', { class: 'chapter', 'aria-label': `Chapitre ${c} : ${R.chapter}` },
-      h('div', {}, h('h3', { text: `${c}. ${R.chapter}` }), h('div', { class: 'nums', text: `${st.seen} vues sur ${st.total} · ${st.mastered} maîtrisées${st.toReview ? ` · ${st.toReview} à revoir` : ''}` })),
+      h('div', {}, h('h3', { text: `${c}. ${R.chapter}` }), h('div', { class: 'nums', text: `${st.seen} ${st.seen > 1 ? 'vues' : 'vue'} sur ${st.total} · ${st.mastered} ${st.mastered > 1 ? 'maîtrisées' : 'maîtrisée'}${st.toReview ? ` · ${st.toReview} à revoir` : ''}` })),
       h('div', { class: 'meter', role: 'img', 'aria-label': `${pct} % maîtrisé` }, h('span', { style: { width: `${pct}%` } })),
       allowed.includes(c) ? h('button', { type: 'button', onclick: () => review(c), text: 'Réviser' }) : h('span', { class: 'nums', text: 'Pas encore atteint' }));
     setRegionVars(row, c);
@@ -381,7 +381,7 @@ function showHelp() {
   infoDialog({ title: 'Comment jouer', content: [
     h('p', { text: 'Déplace l’explorateur avec les flèches du clavier ou Z Q S D (sur téléphone : glisse le doigt sur le plateau, ou utilise les flèches à l’écran).' }),
     h('p', { text: 'Tu peux pousser un bloc, jamais le tirer, et un seul à la fois. Quand tous les blocs sont sur les cercles, la sortie s’ouvre : rejoins-la.' }),
-    h('p', { text: 'Coincé ? « Annuler » (touche U) revient d’un pas, « Recommencer » (touche R) remet la salle à zéro. Un indice (touche I) joue les prochains pas à ta place.' }),
+    h('p', { text: 'Tu bloques ? « Annuler » (touche U) revient d’un pas, « Recommencer » (touche R) remet la salle à zéro. Un indice (touche I) joue les prochains pas à ta place.' }),
     h('p', { text: 'Entre deux salles, un point de contrôle te pose une question sur le chapitre de la région. Chaque bonne réponse te donne un indice. Après une mauvaise réponse, lis l’explication : la question reviendra plus tard.' }),
     h('p', { text: 'Étoiles : 3 si tu termines en autant de pas que l’objectif ou moins, 2 jusqu’à une fois et demie l’objectif, 1 au-delà. Avec un indice, 2 étoiles au plus.' }),
   ] });
@@ -389,12 +389,12 @@ function showHelp() {
 
 function showAbout() {
   infoDialog({ title: 'À propos', content: [
-    h('p', { text: 'Expédition SVT a été créé pour une élève de 5e, d’après le programme de sa classe : nutrition des animaux et des végétaux, alimentation, effort physique, séismes, volcans, et la dynamique des fluides sur Terre (vents et courants).' }),
+    h('p', { text: 'Expédition SVT a été créé pour une élève de 5e, d’après le programme de sa classe : nutrition des animaux et des végétaux, alimentation, effort physique, séismes, volcans et la dynamique des fluides sur Terre (vents et courants).' }),
     h('p', {}, 'Il fait partie d’', h('a', { href: 'https://extracredit.games/fr/', text: 'Extra Credit Games' }), ', des jeux classiques avec de petites questions de révision entre deux coups.'),
     h('p', { text: 'Les questions ont été écrites avec l’aide d’une IA et vérifiées par des tests automatiques, mais pas encore relues par un professeur. Si une réponse ne correspond pas à ton cours, c’est ton professeur qui a raison.' }),
     h('p', { text: 'Sans pub, sans compte et sans suivi : ta progression reste dans ton navigateur, et rien de ce que tu fais dans le jeu ne nous est envoyé. Comme pour tout site web, notre hébergeur (Cloudflare) voit des informations de connexion, comme l’adresse IP, pour afficher les pages.' }),
     h('p', {}, 'Une erreur, une idée ? Demande à un adulte de nous écrire à ', h('a', { href: 'mailto:feedback@extracredit.games', text: 'feedback@extracredit.games' }), '.'),
-    h('p', {}, h('a', { href: 'https://github.com/ExtraCreditGames/extra-credit', text: 'Code vérifiable' }), '. Le code est public sous la licence PolyForm Noncommercial 1.0.0 : libre pour tout usage non commercial, y compris à l’école. Les enseignants, les élèves et les familles peuvent utiliser ces jeux librement, en classe et à la maison. Les questions, les puzzles et les illustrations appartiennent à Extra Credit Games et ne peuvent pas être copiés ni republiés.'),
+    h('p', {}, h('a', { href: 'https://github.com/ExtraCreditGames/extra-credit', text: 'Code vérifiable' }), '. Le code est public sous la licence PolyForm Noncommercial 1.0.0 : autorisé pour tout usage non commercial, y compris à l’école. Les enseignants, les élèves et les familles peuvent utiliser ces jeux librement, en classe et à la maison. Les questions, les puzzles et les illustrations appartiennent à Extra Credit Games et ne peuvent pas être copiés ni republiés.'),
   ] });
 }
 

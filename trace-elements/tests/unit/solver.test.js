@@ -46,14 +46,14 @@ test('single: a 1 with one hidden neighbour', () => {
   assert.deepEqual(d.safe, []);
   assert.equal(d.reasons[0].technique, 'single');
   assert.deepEqual(d.reasons[0].from, [0]);
-  assert.equal(d.reasons[0].text, 'This 1 has only one hidden neighbour left, so that tile must be a hazard.');
+  assert.equal(d.reasons[0].text, 'This 1 has only one hidden neighbor left, so that tile must be a hazard.');
 });
 
 test('single: a 2 touching two marked hazards (flags trusted)', () => {
   const view = viewFrom(['FF.', '2..'], 2);
   const d = deduce(view, { totalHazards: 2, techniques: ['single'], trustFlags: true });
   assert.deepEqual(d.safe, [4]);
-  assert.equal(d.reasons[0].text, 'This 2 already touches two marked hazards, so its other hidden neighbours are safe.');
+  assert.equal(d.reasons[0].text, 'This 2 already touches two marked hazards, so its other hidden neighbors are safe.');
   // Untrusted (default): the flags prove nothing on their own.
   const u = deduce(view, { totalHazards: 2, techniques: ['single'] });
   assert.deepEqual(u.safe, []);

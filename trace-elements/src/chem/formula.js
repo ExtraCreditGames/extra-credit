@@ -37,7 +37,7 @@ function parseCharge(raw, whole) {
     return { ok: false, error: `Write the number before the sign in a charge: ^${flipped[2]}${flipped[1]} rather than ^${s}.` };
   }
   if (s === '') return { ok: false, error: `Nothing follows the ^ in "${whole}". A charge looks like ^2- or ^+.` };
-  return { ok: false, error: `"${raw}" isn't a charge I recognise. Charges look like ^+, ^2-, or ^3+.` };
+  return { ok: false, error: `"${raw}" is not a recognized charge. Charges look like ^+, ^2-, or ^3+.` };
 }
 
 /**

@@ -81,7 +81,7 @@ test('charges', () => {
   bad('Na+', /\^/);
   bad('Fe^', /Nothing follows/);
   bad('Fe^0+', /charge of 0/);
-  bad('Fe^x', /recognise/);
+  bad('Fe^x', /recognized/);
 });
 
 test('electron', () => {

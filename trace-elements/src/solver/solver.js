@@ -143,10 +143,10 @@ function deduceCore({ width, height, kind, count, flagged, total, techniques }) 
       const num = count[c];
       if (con.need === 0) {
         let text;
-        if (num === 0) text = 'This 0 has no hazards next to it, so all its hidden neighbours are safe.';
+        if (num === 0) text = 'This 0 has no hazards next to it, so all its hidden neighbors are safe.';
         else {
           const desc = con.knownFlagged === con.known ? 'marked' : 'known';
-          text = `This ${num} already touches ${plural(con.known, `${desc} hazard`)}, so its other hidden neighbours are safe.`;
+          text = `This ${num} already touches ${plural(con.known, `${desc} hazard`)}, so its other hidden neighbors are safe.`;
         }
         for (const j of con.unknown) if (mark(j, 'safe', 'single', [c], text)) progress = true;
       } else if (con.need === u) {
@@ -154,10 +154,10 @@ function deduceCore({ width, height, kind, count, flagged, total, techniques }) 
         if (con.known === 0) {
           text =
             u === 1
-              ? `This ${num} has only one hidden neighbour left, so that tile must be a hazard.`
-              : `This ${num} has exactly ${plural(u, 'hidden neighbour')}, so they must all be hazards.`;
+              ? `This ${num} has only one hidden neighbor left, so that tile must be a hazard.`
+              : `This ${num} has exactly ${plural(u, 'hidden neighbor')}, so they must all be hazards.`;
         } else {
-          text = `This ${num} already touches ${plural(con.known, 'known hazard')} and needs ${word(con.need)} more. It has exactly ${plural(u, 'hidden neighbour')} left, so ${u === 1 ? 'that tile must be a hazard' : 'they must all be hazards'}.`;
+          text = `This ${num} already touches ${plural(con.known, 'known hazard')} and needs ${word(con.need)} more. It has exactly ${plural(u, 'hidden neighbor')} left, so ${u === 1 ? 'that tile must be a hazard' : 'they must all be hazards'}.`;
         }
         for (const j of con.unknown) if (mark(j, 'hazard', 'single', [c], text)) progress = true;
       }
@@ -191,10 +191,10 @@ function deduceCore({ width, height, kind, count, flagged, total, techniques }) 
           const rest = b.need - a.need;
           const head = `Every hidden tile next to the ${count[a.c]} at ${where(a.c, width)} is also next to the ${count[b.c]} at ${where(b.c, width)}. The ${count[a.c]} needs exactly ${plural(a.need, 'more hazard', 'more hazards')} among those shared tiles`;
           if (rest === 0) {
-            const text = `${head}, which is all the ${count[b.c]} still needs, so the ${count[b.c]}'s other hidden neighbours are safe.`;
+            const text = `${head}, which is all the ${count[b.c]} still needs, so the ${count[b.c]}'s other hidden neighbors are safe.`;
             for (const j of diff) if (mark(j, 'safe', 'subset', [a.c, b.c], text)) progress = true;
           } else if (rest === diff.length) {
-            const text = `${head}. The ${count[b.c]} still needs ${word(b.need)}, so its ${plural(diff.length, 'other hidden neighbour')} must ${diff.length === 1 ? 'be a hazard' : 'all be hazards'}.`;
+            const text = `${head}. The ${count[b.c]} still needs ${word(b.need)}, so its ${plural(diff.length, 'other hidden neighbor')} must ${diff.length === 1 ? 'be a hazard' : 'all be hazards'}.`;
             for (const j of diff) if (mark(j, 'hazard', 'subset', [a.c, b.c], text)) progress = true;
           }
         }

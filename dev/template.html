@@ -297,14 +297,14 @@ kbd{background:#fff;border:1px solid #cdb8ea;border-bottom-width:3px;border-radi
   <p>Cellitaire started when my daughter’s friend asked for a biology study game. My daughter wanted one too, so I did a quick interview with her about what would help and built it from her answers. The idea was simple: take a game that’s already fun, classic solitaire, and slip in quick questions about the cell, so studying feels more like a break than homework.</p>
   <p>It was built with the help of AI tools. The questions were written and checked with AI help, so if something ever disagrees with your teacher or textbook, go with them.</p>
   <h3>More games</h3>
-  <p>Cellitaire is part of <a href="https://extracredit.games/">Extra Credit Games</a>, a small set of classic games with quick study questions between moves. Another is Trace Elements, a number-clue grid with chemistry.</p>
+  <p>Cellitaire is part of <a href="https://extracredit.games/">Extra Credit Games</a>, a small set of classic games with quick study questions between moves. The others are Trace Elements, a number-clue grid with chemistry, and two games in French.</p>
   <h3>Who it’s for</h3>
   <p>Cellitaire is for early high school students learning about organelles: what each one does and how they work together. The questions are aimed at early high school biology, around Grades 9 and 10. Anyone who likes solitaire is welcome too.</p>
   <h3>Our promises</h3>
   <ul class="promises">
     <li><b>No ads.</b> Not now, not ever.</li>
     <li><b>No paywall.</b> Every feature is free. There’s nothing to buy and no account to make.</li>
-    <li><b>No tracking.</b> Nothing you do in the game is sent to us. There are no accounts, no trackers, and no cookies. Like any website, the hosted game reaches you through Cloudflare, which sees basic connection details such as IP addresses. Your score, ATP, and Cell Atlas progress are saved only in your own browser, and clearing your browser data erases them.</li>
+    <li><b>No tracking.</b> Nothing you do in the game is sent to us. There are no accounts, no trackers, and no cookies. Like any website, Cellitaire reaches you through a hosting service (Cloudflare), which handles basic connection details, like your IP address, to deliver the page. The only thing we look at is how many times pages are visited. Your score, ATP, and Cell Atlas progress are saved only in your own browser, and clearing your browser data erases them.</li>
   </ul>
   <h3>Bugs, ideas, and wrong answers</h3>
   <p>Found a bug, spotted a question that looks wrong, or have an idea for the game? Parents and teachers can email <a href="mailto:feedback@extracredit.games">feedback@extracredit.games</a>; it comes straight to me and isn’t posted anywhere. Students can ask a parent or teacher to send it for them.</p>
@@ -312,7 +312,6 @@ kbd{background:#fff;border:1px solid #cdb8ea;border-bottom-width:3px;border-radi
   <p>To play without an internet connection, <a href="https://cellitaire.com/cellitaire.html" download>download cellitaire.html</a> and open the saved file in a browser.</p>
   <h3>Code you can check</h3>
   <p>The code is <a href="https://github.com/ExtraCreditGames/extra-credit" target="_blank" rel="noopener">public on GitHub</a> under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a>: free for noncommercial use, including in schools. Teachers, students, and families can use Cellitaire freely, in class and at home. The questions, Cell Atlas pages, and art belong to Extra Credit Games and may not be copied or republished.</p>
-  <p class="fine">Like any website, Cellitaire reaches you through a hosting service (Cloudflare), which handles basic connection details, like your IP address, to deliver the page. The only thing we look at is how many times pages are visited, from Cloudflare’s own counts. Cellitaire doesn’t use those details for anything.</p>
 </dialog>
 
 <dialog id="help" aria-labelledby="help-title">
@@ -335,7 +334,7 @@ kbd{background:#fff;border:1px solid #cdb8ea;border-bottom-width:3px;border-radi
     <li>Keyboard: <kbd>Tab</kbd> moves between cards, and <kbd>Enter</kbd> or <kbd>Space</kbd> selects. <kbd>D</kbd> draws, <kbd>U</kbd> undoes, <kbd>H</kbd> gives a hint, <kbd>M</kbd> opens the microscope, and <kbd>Esc</kbd> cancels.</li>
   </ul>
   <h3>When questions appear</h3>
-  <p>Questions come after card moves. Choose <b>Question frequency</b>: after every move, every 3rd move, or every 5th move. A move is any successful card move to the tableau or a foundation.</p>
+  <p>Questions come after card moves. Choose <b>Question frequency</b>: after every move, every third move, or every fifth move. A move is any successful card move to the tableau or a foundation.</p>
   <p>Draws, recycles, invalid moves, Undo, Restart, and menus never trigger a question. One action triggers at most one question. The counts start over with each deal.</p>
   <h3>Question types</h3>
   <ul>
@@ -350,7 +349,7 @@ kbd{background:#fff;border:1px solid #cdb8ea;border-bottom-width:3px;border-radi
   <h3>Scoring</h3>
   <ul>
     <li><b>Score:</b> +10 for each card in a foundation, +5 for each face-down card you reveal. Moving a card off a foundation removes its 10. Undo restores the score exactly, so you can’t farm points. Draws earn nothing. The maximum is 625, or 775 with a perfect bonus round.</li>
-    <li><b>Bonus round:</b> when all 52 cards are home, you get 3 final questions worth +50 points each, up to +150. Skipping just means no bonus for that one.</li>
+    <li><b>Bonus round:</b> when all 52 cards are home, you get three final questions worth +50 points each, up to +150. Skipping just means no bonus for that one.</li>
     <li><b>Best:</b> the highest score you’ve reached in any game, finished or not, including any bonus.</li>
     <li><b>Biology:</b> correct out of answered. <b>Accuracy</b> leaves out skipped questions.</li>
     <li><b>ATP:</b> +2 for each correct answer, +1 more for stretch questions, and +1 bonus every 3 correct in a row. Wrong answers and skips earn no ATP. ATP carries over between games.</li>
@@ -939,7 +938,7 @@ function autoStep() {
 }
 function autoFinish() {
   autoRunning = true; selected = null; clearHelpers();
-  status('Every card is face up, so you’ve got this one! Stacking the rest for you…');
+  status('Every card is face up. Stacking the rest…');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const step = () => {
     if (!autoStep() || foundationCount() === 52 || reduce) {
@@ -1261,7 +1260,7 @@ function answer(value,node) {
   // Feedback
   const fb = $('feedback');
   fb.className = 'feedback ' + (correct ? 'good' : 'bad');
-  const head = el('strong',correct ? pick(['Correct!','Nice work!','Nailed it!','Exactly right!']) + ' +' + earned + ' ATP' + (progress.streak >= 3 ? ' · ' + progress.streak + ' in a row' : '') :
+  const head = el('strong',correct ? 'Correct.' + ' +' + earned + ' ATP' + (progress.streak >= 3 ? ' · ' + progress.streak + ' in a row' : '') :
     'Not quite.');
   if (quiz.bonus) head.append(document.createTextNode(correct ? ' · +' + BONUS_POINTS + ' bonus points!' : ' No bonus points for this one.'));
   const parts = [head];
@@ -1288,7 +1287,7 @@ function finishQuestion(skip) {
     const s = progress.stats[quiz.q.id] || {box:0,due:0,right:0,wrong:0};
     s.due = progress.qcount + 5;
     progress.stats[quiz.q.id] = s; saveProgress();
-    status(quiz.bonus ? 'Bonus question skipped.' : 'Question skipped. It will come back later. Keep playing!');
+    status(quiz.bonus ? 'Bonus question skipped.' : 'Question skipped.');
   }
   const wasBonus = quiz.bonus;
   quiz = null;
@@ -1429,7 +1428,7 @@ window.cellitaireDebugEndgame = () => {
 window.cellitairePreview = id => { const q = bank.questions.find(x => x.id === id); if (q && !quiz && !document.querySelector('dialog[open]')) openQuiz(q); return Boolean(q); };
 
 start(true);
-if (!activeQuestions().length) status('New deal! (Questions are paused. Turn on a topic in the Question Bank.)');
+if (!activeQuestions().length) status('New deal. Questions are paused: turn on a topic in Topics.');
 })();
 </script>
 </body>

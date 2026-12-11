@@ -152,7 +152,7 @@ test('end of a region: three questions, the story, then the next region', async 
     await expect(page.locator('#question .tag')).toContainText(`${k} sur 3`);
     await answer(page, true);
   }
-  await expect(page.locator('#info')).toContainText('Le tube digestif : terminé');
+  await expect(page.locator('#info')).toContainText('Région terminée : Le tube digestif');
   await page.locator('#info button.primary').click();
   await expect(page.locator('#info')).toContainText('La forêt');
   await page.getByRole('button', { name: 'C’est parti' }).click();
@@ -248,7 +248,7 @@ test('open region: the last room ends with three questions and the story, then t
   await solveRoom(page);
   await page.getByRole('button', { name: 'Au point de contrôle' }).click();
   for (let k = 1; k <= 3; k++) { await expect(page.locator('#question .tag')).toContainText(`${k} sur 3`); await answer(page, true); }
-  await expect(page.locator('#info')).toContainText('L’océan et le ciel : terminé');
+  await expect(page.locator('#info')).toContainText('Région terminée : L’océan et le ciel');
   await page.locator('#info button.primary').click();
   await expect(page.locator('h1')).toHaveText('Ta carte d’expédition');
   const s = await page.evaluate(() => window.expeditionDev.save);
