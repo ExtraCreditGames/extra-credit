@@ -75,9 +75,9 @@ test('about: axe light and dark', async ({ page }) => {
 test('about: claims are attributed to the right game', async ({ page }) => {
   await page.goto('/about/');
   const items = await page.locator('#how li, #how p').allInnerTexts();
-  const free = items.find(t => /always free to read/i.test(t));
+  const free = items.find(t => /always open to read/i.test(t));
   expect(free).toBeTruthy();
-  expect(free).not.toMatch(/Cell Atlas[^.]*always free|always free[^.]*Cell Atlas/); // Cellitaire's Atlas unlocks as you play
+  expect(free).not.toMatch(/Cell Atlas[^.]*always open|always open[^.]*Cell Atlas/); // Cellitaire's Atlas unlocks as you play
   const off = items.find(t => /turn questions/i.test(t));
   expect(off).toMatch(/Trace Elements/);                  // only Trace Elements can turn questions off / ask any time
   const why = items.find(t => /wrong options/i.test(t));
@@ -560,12 +560,12 @@ test('the game formerly called ChemSweeper: old links redirect, and no page name
 });
 
 // The research page: every section and reference, checked against docs/research-page-notes.md (private).
-const RESEARCH_ANCHORS = ['retrieval', 'spacing', 'feedback', 'misconceptions', 'mistakes', 'choice', 'hints', 'vocabulary'];
+const RESEARCH_ANCHORS = ['retrieval', 'spacing', 'feedback', 'misconceptions', 'mistakes', 'choice', 'hints', 'vocabulary', 'touch'];
 const RESEARCH_DOIS = [
   '10.1111/j.1467-9280.2006.01693.x', '10.3102/0034654316689306', '10.1037/0033-2909.132.3.354', '10.1177/2372732215624708',
   '10.3102/003465430298487', '10.1037/a0031026', '10.1002/(SICI)1098-2736(199803)35:3<265::AID-TEA3>3.0.CO;2-P', '10.3102/0034654317726529',
   '10.1037/a0015729', '10.1146/annurev-psych-010416-044022', '10.1037/0033-2909.134.2.270', '10.1111/j.1469-7610.1976.tb00381.x',
-  '10.1007/s40593-015-0089-1', '10.1002/rrq.163', '10.3389/fpsyg.2019.03087',
+  '10.1007/s40593-015-0089-1', '10.1002/rrq.163', '10.3389/fpsyg.2019.03087', '10.1007/978-3-540-73279-2_104', '10.1145/3025453.3025603',
 ].map(d => `https://doi.org/${d}`);
 const RESEARCH_GAMES = {
   retrieval: ['Cellitaire', 'Trace Elements', 'Expédition SVT', 'By Definition'],
@@ -576,6 +576,7 @@ const RESEARCH_GAMES = {
   choice: ['Cellitaire', 'Trace Elements'],
   hints: ['Daily Logic'],
   vocabulary: ['By Definition'],
+  touch: ['By Definition'],
 };
 const researchLinks = (page) => page.locator('ol.refs a').evaluateAll(as => as.map(a => a.getAttribute('href')));
 
@@ -653,4 +654,18 @@ test('research: the page names itself in a heading, and its lists stay lists for
   }
   await page.goto('/fr/recherche/');
   await expect(page.locator('#misconceptions')).toContainText('si sa réponse est juste');
+});
+
+test('research: the tap-target entry does not claim the game meets a study’s numbers', async ({ page }) => {
+  for (const path of ['/research/', '/fr/recherche/']) {
+    await page.goto(path);
+    expect(await page.locator('#touch').innerText(), path).not.toMatch(/\bmm\b|farther apart|plus espacés/);
+  }
+});
+
+test('about: help and notes are never described as "free" (that sounds like pricing)', async ({ page }) => {
+  for (const path of ['/about/', '/fr/a-propos/', '/about/trace-elements/']) {
+    await page.goto(path);
+    expect(await page.locator('article').innerText(), path).not.toMatch(/always free|toujours gratuite/i);
+  }
 });
