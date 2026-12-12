@@ -182,3 +182,8 @@ test('À propos links to the research behind the games', async ({ page }) => {
   await fresh(page);
   await expect(page.locator('section.about a', { hasText: 'travaux de recherche publiés' })).toHaveAttribute('href', 'https://extracredit.games/fr/recherche/');
 });
+
+test('À propos says clearing browser data clears progress too', async ({ page }) => {
+  await fresh(page);
+  await expect(page.locator('section.about')).toContainText('Effacer l’historique ou les données du navigateur efface aussi ta progression et tes réglages dans ce jeu, et les explications du début réapparaissent.');
+});

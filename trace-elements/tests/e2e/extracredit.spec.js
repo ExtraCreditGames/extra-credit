@@ -669,3 +669,10 @@ test('about: help and notes are never described as "free" (that sounds like pric
     expect(await page.locator('article').innerText(), path).not.toMatch(/always free|toujours gratuite/i);
   }
 });
+
+test('privacy EN/FR: clearing browser data clears progress too', async ({ page }) => {
+  await page.goto('/about/');
+  await expect(page.locator('#privacy')).toContainText('Clearing your browser’s history or site data also clears your progress and settings in these games, and the How to play instructions will show again.');
+  await page.goto('/fr/a-propos/');
+  await expect(page.locator('#privacy')).toContainText('Effacer l’historique ou les données du navigateur efface aussi votre progression et vos réglages dans ces jeux, et les explications du début réapparaissent.');
+});

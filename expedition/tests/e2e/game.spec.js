@@ -342,6 +342,7 @@ test('privacy wording: progress stays local, hosting is disclosed, and feedback 
   await page.getByRole('button', { name: 'À propos' }).click();
   const about = await page.locator('#info').innerText();
   expect(about).toMatch(/sans suivi/i);
+  expect(about).toContain('Effacer l’historique ou les données du navigateur efface aussi ta progression et tes réglages dans ce jeu, et les explications du début réapparaissent.');
   expect(about).toMatch(/Cloudflare.*adresse IP/);
   expect(about).not.toMatch(/donnée personnelle/i);
   await expect(page.locator('#info a[href="mailto:feedback@extracredit.games"]')).toHaveCount(1);

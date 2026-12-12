@@ -35,6 +35,9 @@ class SampleBuild(unittest.TestCase):
             self.assertEqual((self.tmp / rel).read_text(), self.html, rel)
         self.assertIn('/cellitaire.html\n  Content-Disposition: attachment', (self.tmp / 'site/_headers').read_text())
 
+    def test_clearing_browser_note(self):
+        self.assertIn('Clearing your browser’s history or site data also clears your progress and settings in this game, and the How to play instructions will show again.', self.html)
+
     def test_research_link(self):
         self.assertIn('<a href="https://extracredit.games/research/" target="_blank" rel="noopener">published research</a>', self.html)
 

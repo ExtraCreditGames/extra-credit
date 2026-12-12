@@ -805,7 +805,7 @@ function showAbout() {
     h('ul', {},
       h('li', {}, h('b', { text: 'No ads.' })),
       h('li', {}, h('b', { text: 'No paywall and no accounts. ' }), 'Everything is free.'),
-      h('li', {}, h('b', { text: 'No tracking. ' }), 'Nothing you do in the game is sent to us. Your progress is saved only in this browser, and you can export or delete it in Settings.')),
+      h('li', {}, h('b', { text: 'No tracking. ' }), 'Nothing you do in the game is sent to us. Your progress is saved only in this browser, and you can export or delete it in Settings. Clearing your browser’s history or site data also clears your progress and settings in this game, and the How to play instructions will show again.')),
     h('h3', { text: 'About the chemistry' }),
     h('p', { text: 'The questions and notes were written with AI assistance and checked by automated tests (formulas, equations, and calculations). They have not yet been reviewed by a chemistry teacher, so if something disagrees with your teacher or textbook, go with them — and please report it using the link under any question.' }),
     h('p', { text: 'The course outline is a proposed Grade 10 chemistry sequence. Trace Elements is an independent educational resource.' }),
