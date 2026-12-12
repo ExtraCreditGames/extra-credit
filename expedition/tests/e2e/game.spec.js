@@ -347,6 +347,7 @@ test('privacy wording: progress stays local, hosting is disclosed, and feedback 
   await expect(page.locator('#info a[href="mailto:feedback@extracredit.games"]')).toHaveCount(1);
   await expect(page.locator('#info a[href*="/issues"]')).toHaveCount(0);
   await expect(page.locator('#info a', { hasText: 'sur GitHub' })).toHaveAttribute('href', 'https://github.com/ExtraCreditGames/extra-credit');
+  await expect(page.locator('#info a', { hasText: 'travaux de recherche publiés' })).toHaveAttribute('href', 'https://extracredit.games/fr/recherche/');
   expect(about).toMatch(/PolyForm Noncommercial 1\.0\.0/);
   expect(about).not.toMatch(/open source|CC BY/i);
 });

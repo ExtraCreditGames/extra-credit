@@ -87,7 +87,7 @@ test('about: claims are attributed to the right game', async ({ page }) => {
 // Text drawn straight on the graph paper: axe can't judge contrast over a background image,
 // so compute it against both the paper and the grid-line colour, in both colour schemes.
 for (const scheme of ['light', 'dark']) {
-  for (const path of ['/', '/about/', '/fr/', '/fr/a-propos/', '/support/', '/fr/soutenir/']) {
+  for (const path of ['/', '/about/', '/fr/', '/fr/a-propos/', '/support/', '/fr/soutenir/', '/research/', '/fr/recherche/']) {
     test(`contrast on graph paper: ${path} ${scheme}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.setViewportSize({ width: 375, height: 800 });
@@ -556,5 +556,91 @@ test('the game formerly called ChemSweeper: old links redirect, and no page name
     await page.goto(path);
     const html = await page.content();
     expect(html, path).not.toMatch(/mine ?sweeper|démineur|chemsweeper/i);
+  }
+});
+
+// The research page: every section and reference, checked against docs/research-page-notes.md (private).
+const RESEARCH_ANCHORS = ['retrieval', 'spacing', 'feedback', 'misconceptions', 'mistakes', 'choice', 'hints', 'vocabulary'];
+const RESEARCH_DOIS = [
+  '10.1111/j.1467-9280.2006.01693.x', '10.3102/0034654316689306', '10.1037/0033-2909.132.3.354', '10.1177/2372732215624708',
+  '10.3102/003465430298487', '10.1037/a0031026', '10.1002/(SICI)1098-2736(199803)35:3<265::AID-TEA3>3.0.CO;2-P', '10.3102/0034654317726529',
+  '10.1037/a0015729', '10.1146/annurev-psych-010416-044022', '10.1037/0033-2909.134.2.270', '10.1111/j.1469-7610.1976.tb00381.x',
+  '10.1007/s40593-015-0089-1', '10.1002/rrq.163', '10.3389/fpsyg.2019.03087',
+].map(d => `https://doi.org/${d}`);
+const RESEARCH_GAMES = {
+  retrieval: ['Cellitaire', 'Trace Elements', 'Expédition SVT', 'By Definition'],
+  spacing: ['Cellitaire', 'Trace Elements', 'Expédition SVT'],
+  feedback: ['Cellitaire', 'Trace Elements', 'Expédition SVT', 'À sa place'],
+  misconceptions: ['Trace Elements', 'Expédition SVT', 'À sa place'],
+  mistakes: ['Trace Elements', 'Expédition SVT', 'By Definition'],
+  choice: ['Cellitaire', 'Trace Elements'],
+  hints: ['Daily Logic'],
+  vocabulary: ['By Definition'],
+};
+const researchLinks = (page) => page.locator('ol.refs a').evaluateAll(as => as.map(a => a.getAttribute('href')));
+
+test('research: intro, sections, games, and references', async ({ page }) => {
+  await page.goto('/research/');
+  await expect(page.locator('main')).toContainText('The development of Extra Credit Games and The Daily Extra is informed by published research.');
+  await expect(page.locator('body')).not.toContainText(/science-backed|research-based/i);
+  expect(await page.locator('article section[id]').evaluateAll(s => s.map(x => x.id))).toEqual(RESEARCH_ANCHORS);
+  for (const id of RESEARCH_ANCHORS) {
+    await expect(page.locator(`section#${id} h2`)).toHaveCount(1);
+    expect(await page.locator(`section#${id} ul.labels li`).allInnerTexts(), id).toEqual(RESEARCH_GAMES[id]);
+  }
+  for (const li of await page.locator('ol.refs li').all()) await expect(li.locator('a[href^="https://doi.org/"]')).toHaveCount(1);
+  expect((await researchLinks(page)).sort()).toEqual([...RESEARCH_DOIS].sort());
+});
+
+test('research: axe light and dark', async ({ page }) => {
+  await page.goto('/research/');
+  expect(await axe(page)).toEqual([]);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await axe(page)).toEqual([]);
+});
+
+test('research: no sideways scrolling on a 320px phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/research/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('recherche: same sections, games, and references as the English page', async ({ page }) => {
+  await page.goto('/fr/recherche/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.locator('main')).toContainText('Le développement d’Extra Credit Games et de The Daily Extra s’appuie sur des travaux de recherche publiés.');
+  expect(await page.locator('article section[id]').evaluateAll(s => s.map(x => x.id))).toEqual(RESEARCH_ANCHORS);
+  for (const id of RESEARCH_ANCHORS) expect(await page.locator(`section#${id} ul.labels li`).allInnerTexts(), id).toEqual(RESEARCH_GAMES[id]);
+  expect((await researchLinks(page)).sort()).toEqual([...RESEARCH_DOIS].sort());
+  await expect(page.locator('nav.lang a[hreflang="en"]')).toHaveAttribute('href', '/research/');
+  await page.goto('/research/');
+  await expect(page.locator('nav.lang a[hreflang="fr"]')).toHaveAttribute('href', '/fr/recherche/');
+});
+
+test('recherche: axe light and dark, and no sideways scrolling on a 320px phone', async ({ page }) => {
+  await page.goto('/fr/recherche/');
+  expect(await axe(page)).toEqual([]);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await axe(page)).toEqual([]);
+  await page.setViewportSize({ width: 320, height: 568 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('research links: home footers and the Trace Elements About page', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('footer').getByRole('link', { name: 'Research' })).toHaveAttribute('href', '/research/');
+  await page.goto('/fr/');
+  await expect(page.locator('footer').getByRole('link', { name: 'Recherche' })).toHaveAttribute('href', '/fr/recherche/');
+  await page.goto('/about/trace-elements/');
+  await expect(page.locator('#learning a', { hasText: 'published research' })).toHaveAttribute('href', '/research/');
+});
+
+test('research: summaries claim only what the games and papers support', async ({ page }) => {
+  for (const path of ['/research/', '/fr/recherche/']) {
+    await page.goto(path);
+    const text = await page.locator('article').innerText();
+    expect(text, path).not.toMatch(/no points or progress|ni points ni progression/);   // mastery can drop after a miss
+    expect(text, path).not.toMatch(/show the answer and the reason|donnent la réponse et la raison/); // À sa place lets you retry
+    expect(text, path).not.toMatch(/Help works best|fonctionne le mieux/);               // the cited papers don't say "best"
   }
 });

@@ -269,6 +269,7 @@ test('About: "Code you can check" links the public code and says the questions a
   await expect(d.getByRole('heading', { name: 'Code and content' })).toBeVisible();
   await expect(d.locator('a[href="https://github.com/ExtraCreditGames/extra-credit"]')).toHaveCount(1);
   await expect(d).toContainText('PolyForm Noncommercial');
+  await expect(d.locator('a', { hasText: 'published research' })).toHaveAttribute('href', 'https://extracredit.games/research/');
   await expect(d).not.toContainText(/open source|CC BY-NC-SA/i);
   await expect(page.locator('.desktop-foot a[href="https://github.com/ExtraCreditGames/extra-credit"]')).toHaveText('Our code');
 });

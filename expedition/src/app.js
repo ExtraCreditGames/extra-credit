@@ -391,6 +391,7 @@ function showAbout() {
   infoDialog({ title: 'À propos', content: [
     h('p', { text: 'Expédition SVT a été créé pour une élève de 5e, d’après le programme de sa classe : nutrition des animaux et des végétaux, alimentation, effort physique, séismes, volcans et la dynamique des fluides sur Terre (vents et courants).' }),
     h('p', {}, 'Il fait partie d’', h('a', { href: 'https://extracredit.games/fr/', text: 'Extra Credit Games' }), ', des jeux classiques avec de petites questions de révision entre deux coups.'),
+    h('p', {}, 'La conception du jeu s’appuie sur des ', h('a', { href: 'https://extracredit.games/fr/recherche/', text: 'travaux de recherche publiés' }), '.'),
     h('p', { text: 'Les questions ont été écrites avec l’aide d’une IA et vérifiées par des tests automatiques, mais pas encore relues par un professeur. Si une réponse ne correspond pas à ton cours, c’est ton professeur qui a raison.' }),
     h('p', { text: 'Sans pub, sans compte et sans suivi : ta progression reste dans ton navigateur, et rien de ce que tu fais dans le jeu ne nous est envoyé. Comme pour tout site web, notre hébergeur (Cloudflare) voit des informations de connexion, comme l’adresse IP, pour afficher les pages.' }),
     h('p', {}, 'Une erreur, une idée ? Demande à un adulte de nous écrire à ', h('a', { href: 'mailto:feedback@extracredit.games', text: 'feedback@extracredit.games' }), '.'),

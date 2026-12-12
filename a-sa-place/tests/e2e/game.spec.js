@@ -177,3 +177,8 @@ test('privacy: no requests to other sites; the footer links back to Extra Credit
   await expect(page.locator('.foot')).toContainText('Progression gardée sur l’appareil');
   await expect(page.locator('.foot a').last()).toHaveAttribute('href', 'https://extracredit.games/fr/a-propos/#feedback');
 });
+
+test('À propos links to the research behind the games', async ({ page }) => {
+  await fresh(page);
+  await expect(page.locator('section.about a', { hasText: 'travaux de recherche publiés' })).toHaveAttribute('href', 'https://extracredit.games/fr/recherche/');
+});

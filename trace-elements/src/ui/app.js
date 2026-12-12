@@ -810,6 +810,7 @@ function showAbout() {
     h('p', { text: 'The questions and notes were written with AI assistance and checked by automated tests (formulas, equations, and calculations). They have not yet been reviewed by a chemistry teacher, so if something disagrees with your teacher or textbook, go with them — and please report it using the link under any question.' }),
     h('p', { text: 'The course outline is a proposed Grade 10 chemistry sequence. Trace Elements is an independent educational resource.' }),
     h('p', { text: 'Hazards, energy, and instruments in the game are fictional — they are not how real chemicals or lab equipment behave.' }),
+    h('p', {}, 'The game’s design is informed by ', h('a', { href: 'https://extracredit.games/research/', target: '_blank', rel: 'noopener', text: 'published research' }), '.'),
     h('h3', { text: 'Code and content' }),
     h('p', {}, 'The code that runs Trace Elements is public on ', h('a', { href: 'https://github.com/ExtraCreditGames/extra-credit', target: '_blank', rel: 'noopener', text: 'GitHub' }),
       ' under the PolyForm Noncommercial License 1.0.0: free for noncommercial use, including in schools. The questions, notes, and art are not part of it: they belong to Extra Credit Games and may not be copied or republished. Teachers, students, and families can use the game freely, in class and at home.'),

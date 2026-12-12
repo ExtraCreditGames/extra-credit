@@ -35,6 +35,9 @@ class SampleBuild(unittest.TestCase):
             self.assertEqual((self.tmp / rel).read_text(), self.html, rel)
         self.assertIn('/cellitaire.html\n  Content-Disposition: attachment', (self.tmp / 'site/_headers').read_text())
 
+    def test_research_link(self):
+        self.assertIn('<a href="https://extracredit.games/research/" target="_blank" rel="noopener">published research</a>', self.html)
+
     def test_placeholders_replaced(self):
         for mark in ('/*__QUESTIONS__*/', '/*__ATLAS__*/', '__SCRIPT_HASH__'):
             self.assertNotIn(mark, self.html)
