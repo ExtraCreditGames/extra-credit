@@ -644,3 +644,13 @@ test('research: summaries claim only what the games and papers support', async (
     expect(text, path).not.toMatch(/Help works best|fonctionne le mieux/);               // the cited papers don't say "best"
   }
 });
+
+test('research: the page names itself in a heading, and its lists stay lists for screen readers', async ({ page }) => {
+  for (const [path, name] of [['/research/', 'The research behind the games'], ['/fr/recherche/', 'La recherche derrière les jeux']]) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 2, name })).toHaveCount(1);
+    expect(await page.locator('ul.labels:not([role="list"]), ol.refs:not([role="list"])').count(), path).toBe(0);
+  }
+  await page.goto('/fr/recherche/');
+  await expect(page.locator('#misconceptions')).toContainText('si sa réponse est juste');
+});
