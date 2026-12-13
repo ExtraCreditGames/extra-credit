@@ -96,10 +96,21 @@
   @media (prefers-reduced-motion: reduce) { .give:hover { transform: none; } }
   .fine { font-size: .92rem; }
   .signoff { margin-top: 36px; font-weight: 800; }
+  /* back to top: fades in once you scroll (no script); where scroll-linked animation isn't supported it simply stays visible */
+  .to-top { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 10;
+            width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+            background: var(--tile); color: var(--ink); border: 2.5px solid var(--line); box-shadow: 3px 3px 0 var(--accent); }
+  .to-top svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  @supports (animation-timeline: scroll()) {
+    .to-top { animation: to-top-show linear both; animation-timeline: scroll(root); animation-range: 0 240px; }
+    @keyframes to-top-show { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+  }
+  main { padding-bottom: 96px; } /* room so the button never covers the last line */
+  .to-top .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
 <body>
-<main>
+<main id="top">
   <nav class="lang" aria-label="Langue / Language"><a href="/support/" hreflang="en" lang="en">English</a> · <span aria-current="page">Français</span></nav>
   <a class="back" href="/fr/"><h1>Extra Credit Games</h1></a>
   <p class="lede">Un petit coup de pouce.</p>
@@ -140,5 +151,6 @@
   <p class="signoff">Et si vous préférez simplement jouer et apprendre quelque chose de nouveau, c’est à cela que servent les jeux.</p>
   <footer><p><a href="/fr/">← Retour aux jeux</a></p></footer>
 </main>
+<a class="to-top" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg><span class="sr-only">Retour en haut</span></a>
 </body>
 </html>

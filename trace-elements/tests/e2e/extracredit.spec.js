@@ -676,3 +676,28 @@ test('privacy EN/FR: clearing browser data clears progress too', async ({ page }
   await page.goto('/fr/a-propos/');
   await expect(page.locator('#privacy')).toContainText('Effacer l’historique ou les données du navigateur efface aussi votre progression et vos réglages dans ces jeux, et les explications du début réapparaissent.');
 });
+
+test('research, support, and updates pages (EN/FR): a back-to-top button appears after scrolling, with no script', async ({ page }) => {
+  const pages = [['/research/', 'Back to top'], ['/updates/', 'Back to top'], ['/support/', 'Back to top'], ['/fr/recherche/', 'Retour en haut'], ['/fr/nouveautes/', 'Retour en haut'], ['/fr/soutenir/', 'Retour en haut']];
+  await page.setViewportSize({ width: 390, height: 600 });
+  for (const [path, name] of pages) {
+    await page.goto(path);
+    const up = page.locator('a.to-top');
+    await expect(up, path).toHaveCount(1);
+    await expect(up, path).toBeHidden();
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await expect(up, path).toBeVisible();
+    await expect(up, path).toHaveAccessibleName(name);
+    await expect(up, path).toHaveAttribute('href', '#top');
+    const b = await up.boundingBox();
+    expect(b.width, path).toBeGreaterThanOrEqual(44);
+    expect(b.x + b.width, path).toBeGreaterThan(390 - 40);
+    expect(b.y + b.height, path).toBeGreaterThan(600 - 60);
+    const lastText = await page.evaluate(() => { const els = [...document.querySelectorAll('main p, main li')].filter(e => !e.closest('.to-top')); return els.at(-1).getBoundingClientRect().bottom; });
+    expect(lastText, `${path}: button clears the last line`).toBeLessThanOrEqual(b.y);
+    expect(await page.locator('script').count(), path).toBe(0);
+    expect(await axe(page), path).toEqual([]);
+    await up.click();
+    await expect.poll(() => page.evaluate(() => scrollY), path).toBeLessThan(5);
+  }
+});
