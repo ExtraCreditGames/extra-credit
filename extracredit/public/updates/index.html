@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recent updates</title>
+<meta name="description" content="What has changed lately in Extra Credit Games and The Daily Extra.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Recent updates">
+<meta property="og:description" content="What has changed lately in Extra Credit Games and The Daily Extra.">
+<meta property="og:url" content="https://extracredit.games/updates/">
+<meta property="og:image" content="https://extracredit.games/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Extra Credit Games: a smiling star reading a book, with letter tiles, a number grid, and playing cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://extracredit.games/updates/">
+<link rel="alternate" hreflang="fr" href="https://extracredit.games/fr/nouveautes/">
+<link rel="alternate" hreflang="x-default" href="https://extracredit.games/updates/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #ffffff; --grid: #edf1f5; --ink: #111111; --muted: #3c434b; --soft: #5b636c;
+    --tile: #ffffff; --line: #111111; --accent: #e05a2b; --accent-text: #b23a0c; --chem: #2f5d62; --cell: #8e3b72; --cell-bar: #d94f7c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #15181b; --grid: #22272c; --ink: #f1f1f1; --muted: #c9ced4; --soft: #a9b0b8;
+            --tile: #1d2125; --line: #f1f1f1; --accent: #ff7a45; --accent-text: #ff7a45; --chem: #7fd1c6; --cell: #f19cc1; --cell-bar: #d94f7c; }
+  }
+  * { box-sizing: border-box; }
+  main { position: relative; }
+  .lang { position: absolute; top: 18px; right: 22px; margin: 0; font-size: .85rem; font-weight: 700; color: var(--muted); }
+  .lang [aria-current="page"] { color: var(--ink); border-bottom: 2.5px solid var(--accent); }
+  .lang a { color: var(--muted); text-decoration: none; }
+  .lang a:hover { color: var(--accent-text); }
+  html { background: var(--paper); }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.5;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 40px; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  h1 { margin: 0; font-size: clamp(2.6rem, 9vw, 3.6rem); font-weight: 900; letter-spacing: -.045em; line-height: .95; }
+  h1 sup { font-size: .4em; color: var(--accent-text); font-weight: 800; letter-spacing: 0; margin-left: .1em; }
+  .lede { margin: 12px 0 28px; font-size: 1.1rem; color: var(--muted); }
+
+  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .game { display: flex; flex-direction: column; gap: 6px; padding: 0 18px 18px; background: var(--tile);
+          border: 2.5px solid var(--line); text-decoration: none; }
+  .game .bar { height: 7px; margin: 0 -18px 12px; }
+  .game .subject { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .game .name { font-size: 1.6rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+  .game .desc { color: var(--muted); }
+  .game .go { margin-top: auto; padding-top: 6px; font-weight: 800; }
+  .game:hover .go { color: var(--accent-text); }
+  .game:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--line); }
+  @media (prefers-reduced-motion: reduce) { .game:hover { transform: none; } }
+  .more { margin: 14px 0 0; font-size: .9rem; color: var(--soft); }
+
+  h2 { margin: 52px 0 6px; font-size: .85rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .rule { height: 2.5px; background: var(--line); margin-bottom: 16px; }
+  .adults { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; }
+  .adults section { display: flex; flex-direction: column; align-items: flex-start; }
+  .adults h3 { margin: 0 0 4px; font-size: 1.05rem; letter-spacing: -.01em; }
+  .adults p { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
+  .adults a { margin-top: auto; font-weight: 700; text-decoration: none; border-bottom: 2.5px solid var(--accent); }
+  .adults a:hover { color: var(--accent-text); }
+
+  .promises { list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .promises li { border: 2px solid var(--line); background: var(--tile); padding: 4px 12px; font-size: .85rem; font-weight: 800; }
+  footer { margin-top: 28px; font-size: .85rem; color: var(--soft); }
+  footer p { margin: 0 0 6px; }
+  .back { display: inline-block; margin-bottom: 26px; font-weight: 800; text-decoration: none; }
+  .back h1 { font-size: 2rem; }
+  article section { margin-top: 40px; scroll-margin-top: 16px; }
+  article h2 { margin: 0 0 6px; }
+  article p, article li { color: var(--muted); max-width: 40em; }
+  article ul { padding-left: 1.2em; }
+  article a { font-weight: 700; text-decoration: none; border-bottom: 2.5px solid var(--accent); }
+  table { border-collapse: collapse; margin: 10px 0; font-size: .92rem; background: var(--tile); }
+  th, td { text-align: left; padding: 6px 12px; border: 2px solid var(--line); vertical-align: top; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; overflow-wrap: anywhere; }
+  table.settings th[scope=row] { font-weight: 400; white-space: nowrap; }
+  table.settings td:nth-child(2) { min-width: 12em; }
+  @media (max-width: 600px) {
+    table.settings, table.settings tbody, table.settings tr, table.settings th, table.settings td { display: block; }
+    table.settings { background: none; }
+    table.settings thead { display: none; }
+    table.settings tr { background: var(--tile); border: 2px solid var(--line); padding: 8px 12px; margin-bottom: 8px; }
+    table.settings th, table.settings td { border: 0; padding: 2px 0; }
+    table.settings th[scope=row] code { font-weight: 700; }
+    table.settings td:nth-child(2) { min-width: 0; }
+  }
+  .example { background: var(--tile); border: 2px solid var(--line); padding: 10px 12px; display: block; }
+  .scroll { overflow-x: auto; }
+  .labels { list-style: none; margin: 8px 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  article .labels li { border: 2px solid var(--line); background: var(--tile); color: var(--ink); padding: 1px 9px; font-size: .8rem; font-weight: 800; }
+  .refs { margin: 10px 0 0; padding-left: 0; list-style: none; }
+  article .refs li { font-size: .88rem; margin: 0 0 8px; padding-left: 1.6em; text-indent: -1.6em; }
+  article .refs a { font-weight: 600; overflow-wrap: anywhere; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .entries { list-style: none; margin: 0; padding: 0; }
+  article .entries li { margin: 0 0 12px; }
+  article .entries strong { color: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="lang" aria-label="Language / Langue"><span aria-current="page">English</span> · <a href="/fr/nouveautes/" hreflang="fr" lang="fr">Français</a></nav>
+  <a class="back" href="/"><h1>Extra Credit Games</h1></a>
+  <h2 class="sr">Recent updates</h2>
+  <p class="lede">What has changed lately in the games, newest first.</p>
+    <article>
+    <section aria-labelledby="d-2026-12-12">
+      <h2 id="d-2026-12-12"><time datetime="2026-12-12">December 12, 2026</time></h2>
+      <div class="rule" aria-hidden="true"></div>
+      <ul class="entries" role="list">
+        <li><strong>By Definition:</strong> Letters stay where they are when you use them, and a faint copy of each used letter stays in its spot. The keys are bigger and farther apart, long words fit on one line, and Undo takes back your last move.</li>
+        <li><strong>By Definition:</strong> On phones, a note beside Hear it explains that the word won’t play when the phone is set to silent.</li>
+        <li><strong>Daily Logic:</strong> Placing a number clears it from the notes it rules out, and Undo brings those notes back. Choosing a filled square shows its number or letter in bold in every note. The number pad turns gray while notes are on.</li>
+        <li><strong>The Daily Extra:</strong> Each game has its own color and icon, on the home page and in the game.</li>
+        <li><strong>All games:</strong> A new <a href="/research/">research page</a> lists the published studies that inform how the games are designed.</li>
+        <li><strong>All games:</strong> The privacy notes now say that clearing your browser’s history or site data also clears your progress and settings.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="d-2026-12-10">
+      <h2 id="d-2026-12-10"><time datetime="2026-12-10">December 10, 2026</time></h2>
+      <div class="rule" aria-hidden="true"></div>
+      <ul class="entries" role="list">
+        <li><strong>The Daily Extra:</strong> Puzzles follow your own date: a new set arrives at midnight where you are.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="d-2026-12-09">
+      <h2 id="d-2026-12-09"><time datetime="2026-12-09">December 9, 2026</time></h2>
+      <div class="rule" aria-hidden="true"></div>
+      <ul class="entries" role="list">
+        <li><strong>Daily Logic:</strong> You can play with letters instead of numbers.</li>
+        <li><strong>The Daily Extra:</strong> You can add it to your phone’s home screen, and it opens full screen.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="d-2026-12-08">
+      <h2 id="d-2026-12-08"><time datetime="2026-12-08">December 8, 2026</time></h2>
+      <div class="rule" aria-hidden="true"></div>
+      <ul class="entries" role="list">
+        <li><strong>The Daily Extra:</strong> The puzzles have their own address: <a href="https://dailyextra.fun/">dailyextra.fun</a>.</li>
+        <li><strong>Make It Count:</strong> Hints follow the goal you’re working toward.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="d-2026-12-07">
+      <h2 id="d-2026-12-07"><time datetime="2026-12-07">December 7, 2026</time></h2>
+      <div class="rule" aria-hidden="true"></div>
+      <ul class="entries" role="list">
+        <li><strong>Cellitaire and Expédition SVT:</strong> Three biology explanations were corrected.</li>
+      </ul>
+    </section>
+  </article>
+  <footer><p><a href="/">← Back to the games</a></p></footer>
+</main>
+</body>
+</html>
