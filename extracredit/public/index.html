@@ -33,8 +33,11 @@
             --tile: #1d2125; --line: #f1f1f1; --accent: #ff7a45; --accent-text: #ff7a45; --chem: #7fd1c6; --cell: #f19cc1; --cell-bar: #d94f7c; --svt: #8fd18a; --svt-bar: #3d7a3a; --math: #b3a8f5; --math-bar: #5b4bc4; }
   }
   * { box-sizing: border-box; }
-  main { position: relative; }
-  .lang { position: absolute; top: 18px; right: 22px; margin: 0; font-size: .85rem; font-weight: 700; color: var(--muted); }
+  .topline { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin: 0 0 26px; font-size: .85rem; font-weight: 700; }
+  .lang { margin: 0; color: var(--muted); }
+  .daily-top { margin: 0; }
+  .daily-top a { color: var(--accent-text); text-decoration: none; }
+  .daily-top a:hover { text-decoration: underline; }
   .lang [aria-current="page"] { color: var(--ink); border-bottom: 2.5px solid var(--accent); }
   .lang a { color: var(--muted); text-decoration: none; }
   .lang a:hover { color: var(--accent-text); }
@@ -46,7 +49,7 @@
     background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 16px 16px;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 40px; }
+  main { max-width: 760px; margin: 0 auto; padding: 18px 22px 40px; }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   h1 { margin: 0; font-size: clamp(2.6rem, 9vw, 3.6rem); font-weight: 900; letter-spacing: -.045em; line-height: .95; }
@@ -90,17 +93,14 @@
   .stage h3 { margin: 0 0 10px; font-size: 1.05rem; letter-spacing: -.01em; }
   .other-track a { font-weight: 700; text-decoration: none; border-bottom: 2.5px solid var(--accent); }
   .other-track a:hover { color: var(--accent-text); }
-  /* The Daily Extra lives at dailyextra.fun: one quiet navy strip links across */
-  .daily-strip { margin: 22px 0 0; padding: 12px 16px; background: #012c43; color: #d6e2e9; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; align-items: center; }
-  .daily-strip b { color: #fcd257; }
-  .daily-strip a { color: #fff; font-weight: 700; text-decoration: none; border-bottom: 2.5px solid #fcd257; white-space: nowrap; }
-  .daily-strip a:hover { color: #fcd257; }
-  .daily-strip a:focus-visible { outline-color: #fcd257; }
 </style>
 </head>
 <body>
 <main>
+  <div class="topline">
   <nav class="lang" aria-label="Language / Langue"><span aria-current="page">English</span> · <a href="/fr/" hreflang="fr" lang="fr">Français</a></nav>
+  <p class="daily-top"><a href="https://dailyextra.fun/">Looking for The Daily Extra? →</a></p>
+  </div>
   <div class="brand"><img src="/icons/badge.png" alt="" width="84" height="84"><h1>Extra Credit Games</h1></div>
   <p class="lede">Free games for curious students.</p>
 <section id="study" aria-labelledby="study-h">
@@ -148,8 +148,6 @@
       <a href="/about/#story">The story →</a>
     </section>
   </div>
-
-  <p class="daily-strip"><span><b>The Daily Extra</b> · little daily puzzles for all ages</span> <a href="https://dailyextra.fun/">dailyextra.fun →</a></p>
 
   <p class="more support-line">Extra Credit Games is free for everyone. If you’d like to help cover what it costs to run, you can <a href="/support/">give a little extra</a>.</p>
 

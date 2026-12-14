@@ -43,8 +43,8 @@ test('home: phone layout', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   const xs = await page.locator('.games a').evaluateAll(as => as.map(a => Math.round(a.getBoundingClientRect().x)));
   expect(xs[0]).toBe(xs[1]);
-  const strip = await page.locator('.daily-strip').boundingBox();
-  expect(strip.x + strip.width).toBeLessThanOrEqual(375);
+  const top = await page.locator('.daily-top').boundingBox();
+  expect(top.x + top.width).toBeLessThanOrEqual(375);
 });
 
 test('home: axe light and dark', async ({ page }) => {
@@ -98,10 +98,10 @@ for (const scheme of ['light', 'dark']) {
         const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
         const probe = (v) => { const d = document.createElement('div'); d.style.color = `var(${v})`; document.body.append(d); const c = rgb(getComputedStyle(d).color); d.remove(); return c; };
         const backs = [probe('--paper'), probe('--grid')];
-        const sel = '.lang a, .lang span, h1, h1 sup, .lede, main > h2, .more, .more a, .signoff, .adults h3, .adults p, .adults a, footer, footer a, article h2, article p, article li, article a';
+        const sel = '.lang a, .lang span, .daily-top a, h1, h1 sup, .lede, main > h2, .more, .more a, .signoff, .adults h3, .adults p, .adults a, footer, footer a, article h2, article p, article li, article a';
         const out = [];
         for (const el of document.querySelectorAll(sel)) {
-          if (el.closest('.game, table, .example, .promises, .give, .daily-strip')) continue; // own solid backgrounds: axe checks these
+          if (el.closest('.game, table, .example, .promises, .give')) continue; // own solid backgrounds: axe checks these
           const cs = getComputedStyle(el);
           const size = parseFloat(cs.fontSize), bold = Number(cs.fontWeight) >= 700;
           const need = size >= 24 || (bold && size >= 18.66) ? 3 : 4.5;
@@ -229,7 +229,7 @@ test('fr home: French tagline, the French track only, a link to the English game
   await expect(page.locator('a.game[href="/trace-elements/"], a.game[href="https://cellitaire.com/"]')).toHaveCount(0);
   await expect(page.locator('.other-track a')).toHaveAttribute('href', '/#study');
   await expect(page.locator('.other-track')).toContainText(/en anglais/i);
-  await expect(page.locator('.daily-strip')).toContainText('en anglais');
+  await expect(page.locator('.daily-top')).toContainText('en anglais');
   for (const id of ['how', 'teachers', 'story']) await expect(page.locator(`a[href="/fr/a-propos/#${id}"]`)).toHaveCount(1);
   for (const badge of ['Sans pub', 'Sans abonnement', 'Sans compte', 'Progression gardée sur l’appareil']) await expect(page.getByText(badge, { exact: true })).toBeVisible();
 });
@@ -427,13 +427,23 @@ test('support pages: a plain Lightning address and Strike link for bitcoin tips,
   }
 });
 
-test('home pages: The Daily Extra is a strip linking to dailyextra.fun; old /daily links forward there', async ({ page, request }) => {
-  for (const [path, text] of [['/', 'The Daily Extra · little daily puzzles for all ages'], ['/fr/', 'The Daily Extra · de petits casse-tête quotidiens pour tous les âges, en anglais']]) {
-    await page.goto(path);
-    const strip = page.locator('.daily-strip');
-    await expect(strip, path).toHaveCount(1);
-    await expect(strip.locator('span')).toHaveText(text);
-    await expect(strip.locator('a')).toHaveAttribute('href', 'https://dailyextra.fun/');
+test('home pages: a line at the top points to The Daily Extra; old /daily links forward there', async ({ page, request }) => {
+  for (const [path, text] of [['/', 'Looking for The Daily Extra? →'], ['/fr/', 'Vous cherchez The Daily Extra\u202f? (en anglais) →']]) {
+    for (const width of [320, 375, 1024]) {
+      await page.setViewportSize({ width, height: 740 });
+      await page.goto(path);
+      const link = page.locator('.daily-top a');
+      await expect(link, path).toHaveCount(1);
+      await expect(link).toHaveText(text);
+      await expect(link).toHaveAttribute('href', 'https://dailyextra.fun/');
+      await expect(page.locator('a[href="https://dailyextra.fun/"]'), `${path}: one link, not two`).toHaveCount(1);
+      await expect(page.locator('.daily-strip')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${path} ${width}`).toBeLessThanOrEqual(width);
+      const [d, b, l] = await Promise.all(['.daily-top', '.brand', '.lang'].map(s => page.locator(s).boundingBox()));
+      expect(d.y + d.height <= b.y, `${path} ${width}: above the title`).toBe(true);
+      const apart = d.y >= l.y + l.height || l.y >= d.y + d.height || d.x + d.width <= l.x || l.x + l.width <= d.x;
+      expect(apart, `${path} ${width}: clear of the language switch`).toBe(true);
+    }
     expect(await page.locator('a[href^="/daily"], script[src^="/daily"]').count(), path).toBe(0);
     await expect(page.locator('body')).not.toContainText('A Little Extra');
   }
