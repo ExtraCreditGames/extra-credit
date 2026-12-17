@@ -484,25 +484,203 @@ test('The Science of You (rough version): unlisted, plays through every card, ci
   await expect(page.locator('a[href*="science-of-you"]')).toHaveCount(0);
   await page.goto('/lab/science-of-you/');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex, nofollow');
-  await page.getByRole('button', { name: 'Start' }).click();
-  // The cards load from cards.json (sample cards in the browser tests).
-  const cards = await page.evaluate(() => window.scienceOfYou.CARDS);
+  // The cards load from cards.json (sample cards in CI). Play every pack from the start screen.
+  await expect(page.locator('#screen .packs button').first()).toBeVisible();
+  const packs = await page.evaluate(() => window.scienceOfYou.PACKS);
+  expect(packs.length).toBeGreaterThan(1);
+  for (const pack of packs) {
+  await page.goto('/lab/science-of-you/');
+  await page.getByRole('button', { name: new RegExp(pack.title) }).click();
+  const cards = (await page.evaluate(() => window.scienceOfYou.CARDS)).filter(c => c.pack === pack.id);
   expect(cards.length).toBeGreaterThan(0);
   for (const c of cards) {
     if (c.figure) await expect(page.locator('.exp svg[role=img]')).toHaveAttribute('aria-label', c.figure.label);
+    expect((await page.locator('#screen').innerText()).trim().split(/\s+/).length, c.learned).toBeLessThanOrEqual(40);
+    expect(await page.locator('#screen').innerText(), c.learned).not.toMatch(/null|undefined/);
     if (c.kind === 'slider') { await page.locator('#guess').fill('30'); await page.getByRole('button', { name: 'Check my guess' }).click(); }
     else if (c.kind === 'choice') await page.locator('.options button').first().click();
     else await page.getByRole('button', { name: /Myth/ }).click();
-    await expect(page.locator('.reveal .verdict')).toBeVisible();
-    await expect(page.locator('.reveal .src')).toContainText(/\(\d{4}\)/);
+    if (c.kind === 'slider') await expect(page.locator('.reveal .verdict')).toHaveCount(0);
+    else await expect(page.locator('.reveal .verdict')).toBeVisible();
+    await expect(page.locator('.reveal .takeaway')).toHaveText(c.learned);
+    await expect(page.locator('details.more')).toHaveCount(1);
+    await page.locator('.reveal details.more summary').click();
+    await expect(page.locator('.reveal details.more .src')).toContainText(/\(\d{4}\)/);
     expect(await axe(page)).toEqual([]);
     await page.locator('.reveal button.primary').click();
   }
   await expect(page.getByRole('heading', { name: 'That’s the round.' })).toBeVisible();
   await expect(page.locator('.refs li')).toHaveCount(new Set(cards.flatMap(c => c.src)).size);
   for (const a of await page.locator('.refs a').all()) expect(await a.getAttribute('href')).toMatch(/^https:\/\/doi\.org\/10\./);
+  }
   expect(errors).toEqual([]);
   expect(outside).toEqual([]);
+});
+
+test('The Science of You slider shows the guess and the answer, with no verdict on closeness', async ({ page }) => {
+  await page.route('**/lab/science-of-you/cards.json', route => route.fulfill({ json: {
+    refs: { t: { cite: 'Test (2000)', doi: null, r: ['Test. ', 'Title', '.'] } },
+    cards: [{ kind: 'slider', topic: 'Test', learned: 'Test.', q: 'What share?', setup: ['One.', 'Two.'], ask: 'What share?', actual: 25, actualText: 'about 1 in 4', usual: 50, usualText: 'about half', usualLabel: 'What people guessed', explain: 'Because.', src: ['t'] }],
+  } }));
+  await page.goto('/lab/science-of-you/');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.locator('#guess').fill('25');
+  await page.getByRole('button', { name: 'Check my guess' }).click();
+  await expect(page.locator('.reveal .row .lab')).toHaveText(['What people guessedabout half', 'Your call25%', 'What the study foundabout 1 in 4']);
+  await expect(page.locator('.reveal .verdict')).toHaveCount(0);
+  await expect(page.locator('.reveal')).not.toContainText(/within|off by|points|closer/i);
+  await expect(page.locator('#live')).toHaveText('Your call: 25%. The study found about 1 in 4. Test.');
+});
+
+test('The Science of You cards use American English', async () => {
+  const { readFileSync } = await import('node:fs');
+  const text = readFileSync(new URL('../../../extracredit/content/science-of-you.json', import.meta.url), 'utf8');
+  expect(text).not.toMatch(/\bmaths\b/i);
+});
+
+test('The Science of You study cards have a short question of at most 25 words', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const dir of ['content', 'content-sample']) {
+    const data = JSON.parse(readFileSync(new URL(`../../../extracredit/${dir}/science-of-you.json`, import.meta.url), 'utf8'));
+    for (const c of data.cards.filter(c => c.kind !== 'myth')) {
+      expect(typeof c.q, `${dir}: ${c.learned}`).toBe('string');
+      expect(c.q.trim().split(/\s+/).length, `${dir}: ${c.q}`).toBeLessThanOrEqual(25);
+    }
+  }
+});
+
+test('The Science of You opens each card with a short question; one Tell me more fold holds the details', async ({ page }) => {
+  const figure = { type: 'lines', label: 'Test figure.', caption: 'Test caption.', left: 50, right: [['X', 30], ['Y', 50], ['Z', 70]] };
+  await page.route('**/lab/science-of-you/cards.json', route => route.fulfill({ json: {
+    refs: { t: { cite: 'Test (2000)', doi: null, r: ['Test. ', 'Title', '.'] } },
+    cards: [
+      { kind: 'slider', topic: 'Alpha', learned: 'Slider takeaway.', q: 'Students did a thing in a room. What share of them noticed it?', setup: ['A long experiment description goes here with many words.', 'Second sentence of the experiment.'], ask: 'Old ask.', actual: 25, actualText: 'about 1 in 4', usual: 50, usualText: 'about half', usualLabel: 'What people guessed', explain: 'Slider explanation.', src: ['t'] },
+      { kind: 'choice', topic: 'Beta', learned: 'Choice takeaway.', q: 'Which line matched?', setup: ['Setup one.', 'Setup two.'], figure, ask: 'Old ask.', options: ['A', 'B', 'C'], answer: 0, explain: 'Choice explanation.', src: ['t'] },
+      { kind: 'myth', topic: 'Gamma', learned: 'Myth takeaway.', claim: 'A claim.', fact: false, explain: 'Myth explanation.', src: ['t'] },
+    ],
+  } }));
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/lab/science-of-you/');
+  const intro = page.locator('#screen p.muted');
+  await expect(intro).toHaveCount(1);
+  expect((await intro.innerText()).trim().split(/\s+/).length).toBeLessThanOrEqual(25);
+  await page.getByRole('button', { name: 'Start' }).click();
+  const words = async () => (await page.locator('#screen').innerText()).trim().split(/\s+/).length;
+  const checkEnding = async (learned, explain, setup) => {
+    await expect(page.locator('.reveal .takeaway')).toHaveText(learned);
+    await expect(page.locator('details.more')).toHaveCount(1);
+    const why = page.locator('.reveal .takeaway + details.more');
+    await expect(why.locator('summary')).toHaveText('Tell me more');
+    await expect(why).not.toHaveAttribute('open', '');
+    await expect(why.locator('.src')).toBeHidden();
+    await expect(page.locator('#live')).toContainText(learned);
+    await why.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(why.getByText(explain)).toBeVisible();
+    await expect(why.locator('.src')).toBeVisible();
+    if (setup) await expect(why.getByText(setup)).toBeVisible();
+    expect(await axe(page)).toEqual([]);
+    await page.locator('.reveal button.primary').click();
+  };
+  // Slider: question first, experiment folded.
+  await expect(page.locator('p.ask')).toHaveText('Students did a thing in a room. What share of them noticed it?');
+  await expect(page.locator('details.more')).toHaveCount(1);
+  await expect(page.locator('details.more summary')).toHaveText('Tell me more');
+  await expect(page.locator('details.more')).not.toHaveAttribute('open', '');
+  await expect(page.locator('details.more').getByText('Slider explanation.')).toHaveCount(0);
+  await expect(page.getByText('A long experiment description')).toBeHidden();
+  expect(await words()).toBeLessThanOrEqual(40);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(await axe(page)).toEqual([]);
+  await page.locator('details.more summary').click();
+  await expect(page.getByText('A long experiment description')).toBeVisible();
+  await page.getByRole('button', { name: 'Check my guess' }).click();
+  await checkEnding('Slider takeaway.', 'Slider explanation.', 'A long experiment description goes here with many words.');
+  // Choice with a figure: the figure stays visible outside the fold.
+  await expect(page.locator('p.ask')).toHaveText('Which line matched?');
+  await expect(page.locator('.exp svg[role=img]')).toBeVisible();
+  await expect(page.locator('details.more svg')).toHaveCount(0);
+  await page.locator('.options button').first().click();
+  await checkEnding('Choice takeaway.', 'Choice explanation.');
+  // Myth: same ending.
+  await page.getByRole('button', { name: /Myth/ }).click();
+  await checkEnding('Myth takeaway.', 'Myth explanation.');
+});
+
+test('The Science of You keeps keyboard focus on the result after answering, with one Tell me more fold under the takeaway', async ({ page }) => {
+  await page.route('**/lab/science-of-you/cards.json', route => route.fulfill({ json: {
+    refs: { t: { cite: 'Test (2000)', doi: null, r: ['Test. ', 'Title', '.'] } },
+    cards: [
+      { kind: 'slider', topic: 'A', learned: 'One.', q: 'What share?', setup: ['S.'], actual: 25, actualText: '25%', explain: 'E.', src: ['t'] },
+      { kind: 'choice', topic: 'B', learned: 'Two.', q: 'Which?', setup: ['S.'], options: ['A', 'B'], answer: 0, explain: 'E.', src: ['t'] },
+      { kind: 'myth', topic: 'C', learned: 'Three.', claim: 'C.', fact: false, explain: 'E.', src: ['t'] },
+    ],
+  } }));
+  await page.goto('/lab/science-of-you/');
+  await page.getByRole('button', { name: 'Start' }).click();
+  const check = async () => {
+    expect(await page.evaluate(() => !!document.activeElement?.closest('.reveal'))).toBe(true);
+    await expect(page.locator('details.more')).toHaveCount(1);
+    await expect(page.locator('.reveal .takeaway + details.more')).toHaveCount(1);
+    await page.locator('.reveal button.primary').click();
+  };
+  await page.getByRole('button', { name: 'Check my guess' }).focus();
+  await page.keyboard.press('Enter');
+  await check();
+  await page.locator('.options button').first().focus();
+  await page.keyboard.press('Enter');
+  await check();
+  await page.getByRole('button', { name: /Myth/ }).focus();
+  await page.keyboard.press('Enter');
+  expect(await page.evaluate(() => !!document.activeElement?.closest('.reveal'))).toBe(true);
+});
+
+test('The Science of You comes in packs: pick one, play only its cards, then the other pack is offered', async ({ page }) => {
+  const card = (pack, n) => ({ kind: 'myth', topic: 'T', pack, learned: `${pack} takeaway ${n}.`, claim: `${pack} claim ${n}.`, fact: true, explain: 'E.', src: [pack] });
+  await page.route('**/lab/science-of-you/cards.json', route => route.fulfill({ json: {
+    refs: { a: { cite: 'A (2000)', doi: null, r: ['A. ', 'Title', '.'] }, b: { cite: 'B (2001)', doi: null, r: ['B. ', 'Title', '.'] } },
+    packs: [{ id: 'a', title: 'First pack', hook: 'Is the first one true?' }, { id: 'b', title: 'Second pack', hook: 'What about the second?' }],
+    cards: [card('a', 1), card('b', 1), card('a', 2)],
+  } }));
+  await page.goto('/lab/science-of-you/');
+  await expect(page.locator('#screen p.muted')).toHaveText('Guess what real studies found.');
+  await expect(page.locator('.packs button .pack-title')).toHaveText(['First pack', 'Second pack']);
+  await expect(page.locator('.packs button .pack-hook')).toHaveText(['Is the first one true?', 'What about the second?']);
+  await expect(page.locator('.packs')).not.toContainText(/card/);
+  await expect(page.locator('.packs button.primary')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^First pack\s+Is the first one true\?$/ })).toHaveCount(1);
+  expect(await axe(page)).toEqual([]);
+  await page.getByRole('button', { name: /First pack/ }).click();
+  await expect(page.locator('#step')).toHaveText('1 of 2');
+  await expect(page.locator('.claim')).toHaveText('a claim 1.');
+  for (let k = 0; k < 2; k++) { await page.getByRole('button', { name: /Fact/ }).click(); await page.locator('.reveal button.primary').click(); }
+  await expect(page.locator('.learned li')).toHaveText(['1a takeaway 1.', '2a takeaway 2.']);
+  await expect(page.getByRole('heading', { name: 'The Research' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'References' })).toHaveCount(0);
+  await expect(page.locator('.refs li')).toHaveCount(1);
+  // The footer already links home, so the end screen doesn't repeat it.
+  await expect(page.locator('a[href="/"]')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Play the other pack' }).click();
+  await expect(page.locator('#step')).toHaveText('1 of 1');
+  await expect(page.locator('.claim')).toHaveText('b claim 1.');
+  // A teacher's link to one pack shows only that pack.
+  await page.goto('/lab/science-of-you/?pack=b');
+  await expect(page.locator('.packs button')).toHaveText([/Second pack/]);
+  await page.goto('/lab/science-of-you/?pack=nope');
+  await expect(page.locator('.packs button')).toHaveCount(2);
+});
+
+test('The Science of You content: every card belongs to a pack, and the real packs have five cards each', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const dir of ['content', 'content-sample']) {
+    const data = JSON.parse(readFileSync(new URL(`../../../extracredit/${dir}/science-of-you.json`, import.meta.url), 'utf8'));
+    const ids = data.packs.map(p => p.id);
+    expect(ids.length, dir).toBeGreaterThan(1);
+    for (const c of data.cards) expect(ids, `${dir}: ${c.learned}`).toContain(c.pack);
+    for (const p of data.packs) expect(typeof p.hook, `${dir}: ${p.id} hook`).toBe('string');
+    for (const id of ids) expect(data.cards.filter(c => c.pack === id).length, `${dir}: ${id}`).toBeGreaterThan(0);
+    if (dir === 'content') expect(ids.map(id => data.cards.filter(c => c.pack === id).length)).toEqual([5, 5]);
+  }
 });
 
 test('The Science of You draws a line-matching figure from the card data', async ({ page }) => {

@@ -6,6 +6,9 @@
 // References are APA 7th; each is [plain text, italic part, plain text].
 let REFS = {};
 let CARDS = [];
+let PACKS = []; // [{ id, title }], in order; each card names its pack
+let deck = [];  // the cards of the pack being played
+let pack = null;
 
 // ---------- tiny DOM helpers (text always via textContent) ----------
 const $ = (id) => document.getElementById(id);
@@ -29,36 +32,56 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 let i = 0;
 const screen = $('screen');
 function show(...nodes) {
-  screen.replaceChildren(...nodes);
+  screen.replaceChildren(...nodes.filter(n => n != null)); // replaceChildren would print null as text
   screen.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
 }
 const setStep = (t) => { $('step').textContent = t; };
-const nextButton = () => h('button', { class: 'primary', text: i === CARDS.length - 1 ? 'See the round' : 'Next card', onclick: () => { i++; render(); } });
+const nextButton = () => h('button', { class: 'primary', text: i === deck.length - 1 ? 'See the round' : 'Next card', onclick: () => { i++; render(); } });
 
 // ---------- screens ----------
 function intro() {
   setStep('');
   show(
     h('h1', { text: 'The Science of You' }),
-    h('p', { class: 'muted', text: 'Each card describes a real study about how people think, feel, sleep, or get along. Guess what the researchers found, then see what actually happened. A few cards ask whether a common belief is true.' }),
-    h('p', { class: 'muted', text: `There are ${count(CARDS.length)} cards, and a round takes about ${count(Math.max(1, Math.round(CARDS.length / 2)))} minute${Math.round(CARDS.length / 2) > 1 ? "s" : ""}. Each answer links to the study it’s based on.` }),
-    h('button', { class: 'primary', text: 'Start', onclick: () => { i = 0; render(); } }));
+    h('p', { class: 'muted', text: 'Guess what real studies found.' }),
+    h('div', { class: 'packs' }, offered().map(p =>
+      h('button', { class: 'pack', onclick: () => start(p) }, h('span', { class: 'pack-title', text: p.title }), p.hook ? h('span', { class: 'pack-hook', text: p.hook }) : null))));
 }
+const cardsIn = (p) => CARDS.filter(c => c.pack === p.id);
+// A teacher can link to one pack with ?pack=<id>; an unknown id shows them all.
+function offered() {
+  const want = new URLSearchParams(location.search).get('pack');
+  const one = PACKS.filter(p => p.id === want);
+  return one.length ? one : PACKS;
+}
+function start(p) { pack = p; deck = cardsIn(p); i = 0; render(); }
 
 function render() {
-  if (i >= CARDS.length) return end();
-  const c = CARDS[i];
-  setStep(`${i + 1} of ${CARDS.length}`);
+  if (i >= deck.length) return end();
+  const c = deck[i];
+  setStep(`${i + 1} of ${deck.length}`);
   ({ slider, choice: pick, myth })[c.kind](c);
 }
 
 const head = (c) => [h('span', { class: 'chip', text: c.topic })];
-const experiment = (c) => {
-  const paras = c.setup.map(t => h('p', { text: t }));
-  if (c.figure && FIGURES[c.figure.type]) paras.splice(1, 0, FIGURES[c.figure.type](c.figure));
-  return h('div', { class: 'exp' }, h('p', { class: 'label', text: 'The experiment' }), ...paras);
-};
+// A figure stays in view above the question (some questions need it); the full experiment is folded.
+const figure = (c) => (c.figure && FIGURES[c.figure.type] ? h('div', { class: 'exp' }, FIGURES[c.figure.type](c.figure)) : null);
+// One "Tell me more" fold per card: before answering it holds how the study was done; after answering
+// it moves under the takeaway and adds the explanation and the source.
+const more = (...kids) => h('details', { class: 'more' }, h('summary', { text: 'Tell me more' }), ...kids);
+const setupParas = (c) => (c.setup ?? []).map(t => h('p', { text: t }));
+const howTested = (c) => more(...setupParas(c));
+// After answering: the result, the one-line takeaway, and "Tell me more".
+function ending(c, result, spoken) {
+  screen.querySelector(':scope > details.more')?.remove();
+  const node = h('div', { class: 'reveal', tabindex: '-1' }, ...result, h('p', { class: 'takeaway', text: c.learned }),
+    more(...setupParas(c), h('p', { text: c.explain }), cite(c.src)), nextButton());
+  announce(`${spoken} ${c.learned}`);
+  // The button just used is removed or disabled, so keep keyboard and screen-reader focus on the result.
+  queueMicrotask(() => node.focus({ preventScroll: true }));
+  return node;
+}
 
 // Drawings for studies that are hard to picture from words alone.
 const svg = (tag, attrs = {}) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v)); return e; };
@@ -90,20 +113,13 @@ function slider(c) {
     if (c.usual != null) rows.push([c.usualLabel, c.usualText, c.usual, 'var(--usual)']);
     rows.push(['Your call', `${g}%`, g, 'var(--accent)'], ['What the study found', c.actualText, c.actual, 'var(--game)']);
     const bars = rows.map(([lab, val, w, col]) => { const i_ = h('i', { style: `background:${col}` }); return { el: h('div', { class: 'row' }, h('div', { class: 'lab' }, h('span', { text: lab }), h('span', { text: val })), h('div', { class: 'b' }, i_)), bar: i_, w }; });
-    const off = Math.abs(g - c.actual);
-    const beatUsual = c.usual != null && off < Math.abs(c.usual - c.actual);
-    let verdict = off <= 5 ? 'Within five points.' : `Off by ${off} points.`;
-    if (beatUsual) verdict += ' Closer than the usual guess.';
-    const good = off <= 10 || beatUsual;
-    box.replaceChildren(h('div', { class: 'reveal' },
-      h('p', { class: 'label', text: 'The result' }), h('div', { class: 'rows' }, bars.map(b => b.el)),
-      h('p', { class: `verdict ${good ? 'ok' : 'no'}`, text: verdict }),
-      h('p', { text: c.explain }), cite(c.src), nextButton()));
+    // Just the guess and the answer side by side; no verdict on how close the guess was.
+    box.replaceChildren(ending(c, [h('p', { class: 'label', text: 'The result' }), h('div', { class: 'rows' }, bars.map(b => b.el))],
+      `Your call: ${g}%. The study found ${c.actualText}.`));
     requestAnimationFrame(() => requestAnimationFrame(() => bars.forEach(b => { b.bar.style.width = `${b.w}%`; })));
-    announce(`${verdict} The study found ${c.actualText}.`);
   };
-  show(...head(c), experiment(c), h('p', { class: 'ask', text: c.ask }), out, h('label', { class: 'sr-only', for: 'guess', text: 'Your call, in percent' }), range,
-    h('div', { class: 'ticks', 'aria-hidden': 'true' }, h('span', { text: 'None' }), h('span', { text: 'Half' }), h('span', { text: 'All' })), call, box);
+  show(...head(c), figure(c), h('p', { class: 'ask', text: c.q }), out, h('label', { class: 'sr-only', for: 'guess', text: 'Your call, in percent' }), range,
+    h('div', { class: 'ticks', 'aria-hidden': 'true' }, h('span', { text: 'None' }), h('span', { text: 'Half' }), h('span', { text: 'All' })), call, howTested(c), box);
 }
 
 function pick(c) {
@@ -112,10 +128,10 @@ function pick(c) {
   function answer(j) {
     const ok = j === c.answer;
     buttons.forEach((b, k) => { b.disabled = true; if (k === c.answer) { b.classList.add('right'); b.append(h('span', { class: 'tag', text: '✓ Answer' })); } else if (k === j) b.classList.add('wrong'); });
-    box.replaceChildren(h('div', { class: 'reveal' }, h('p', { class: `verdict ${ok ? 'ok' : 'no'}`, text: ok ? 'Correct.' : 'Not quite.' }), h('p', { text: c.explain }), cite(c.src), nextButton()));
-    announce(`${ok ? 'Correct.' : 'Not quite.'} ${c.explain}`);
+    const verdict = ok ? 'Correct.' : 'Not quite.';
+    box.replaceChildren(ending(c, [h('p', { class: `verdict ${ok ? 'ok' : 'no'}`, text: verdict })], verdict));
   }
-  show(...head(c), experiment(c), h('p', { class: 'ask', text: c.ask }), h('div', { class: 'options' }, buttons), box);
+  show(...head(c), figure(c), h('p', { class: 'ask', text: c.q }), h('div', { class: 'options' }, buttons), howTested(c), box);
 }
 
 function myth(c) {
@@ -132,8 +148,7 @@ function myth(c) {
     if (!ok) (said ? factB : mythB).classList.add('wrong');
     top.style.transform = `translateX(${said ? 24 : -24}px) rotate(${said ? 3 : -3}deg)`;
     const verdict = `${ok ? 'Correct.' : 'Not quite.'} It’s a ${c.fact ? 'fact' : 'myth'}.`;
-    box.replaceChildren(h('div', { class: 'reveal' }, h('p', { class: `verdict ${ok ? 'ok' : 'no'}`, text: verdict }), h('p', { text: c.explain }), cite(c.src), nextButton()));
-    announce(`${verdict} ${c.explain}`);
+    box.replaceChildren(ending(c, [h('p', { class: `verdict ${ok ? 'ok' : 'no'}`, text: verdict })], verdict));
     document.removeEventListener('keydown', keys);
   }
   // swipe: drag the top card left or right
@@ -147,29 +162,36 @@ function myth(c) {
   show(h('p', { class: 'label', text: 'Myth or fact?' }), h('div', { class: 'deck' }, h('div', { class: 'card b2' }), h('div', { class: 'card b1' }), top), h('div', { class: 'two' }, mythB, factB), box);
 }
 
+// With two packs, offer the other one; with more, go back to the choice.
+function otherPack() {
+  if (PACKS.length < 2) return [];
+  if (PACKS.length === 2) { const o = PACKS.find(p => p !== pack); return [h('button', { class: 'primary', text: 'Play the other pack', onclick: () => start(o) })]; }
+  return [h('button', { class: 'primary', text: 'Choose another pack', onclick: intro })];
+}
+
 function end() {
   setStep('Done');
-  const used = [...new Set(CARDS.flatMap(c => c.src))].sort((a, b) => REFS[a].r.join('').replace(/& /g, '').localeCompare(REFS[b].r.join('').replace(/& /g, '')));
+  const used = [...new Set(deck.flatMap(c => c.src))].sort((a, b) => REFS[a].r.join('').replace(/& /g, '').localeCompare(REFS[b].r.join('').replace(/& /g, '')));
   show(
     h('h1', { text: 'That’s the round.' }),
     h('p', { class: 'muted', text: 'What the research found:' }),
-    h('ol', { class: 'learned' }, CARDS.map((c, k) => h('li', {}, h('span', { class: 'n', text: String(k + 1) }), h('span', { text: c.learned })))),
-    h('h2', { text: 'References' }),
+    h('ol', { class: 'learned' }, deck.map((c, k) => h('li', {}, h('span', { class: 'n', text: String(k + 1) }), h('span', { text: c.learned })))),
+    h('h2', { text: 'The Research' }),
     h('ul', { class: 'refs' }, used.map(k => { const r = REFS[k]; return h('li', {}, r.r[0], h('i', { text: r.r[1] }), r.r[2], r.doi ? ' ' : '', r.doi ? doiLink(r, `https://doi.org/${r.doi}`) : ''); })),
-    h('div', { class: 'end-actions' }, h('button', { class: 'primary', text: 'Play again', onclick: () => { i = 0; render(); } }), h('a', { href: '/', text: 'Back to Extra Credit Games' })));
+    h('div', { class: 'end-actions' }, ...otherPack(), h('button', { class: PACKS.length > 1 ? null : 'primary', text: 'Play again', onclick: () => start(pack) })));
   announce('That’s the round.');
 }
 
-const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
-const count = (n) => WORDS[n] ?? String(n);
 
 try {
   const res = await fetch('cards.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error(`cards ${res.status}`);
-  ({ refs: REFS, cards: CARDS } = await res.json());
+  ({ refs: REFS, cards: CARDS, packs: PACKS = [] } = await res.json());
+  // Content without packs plays as a single pack.
+  if (!PACKS.length) { PACKS = [{ id: 'all', title: 'Start' }]; CARDS.forEach(c => { c.pack = 'all'; }); }
   intro();
 } catch (err) {
   console.error(err);
   show(h('p', { text: 'The cards could not be loaded. Please try again later.' }));
 }
-window.scienceOfYou = { get CARDS() { return CARDS; }, get REFS() { return REFS; } };
+window.scienceOfYou = { get CARDS() { return CARDS; }, get REFS() { return REFS; }, get PACKS() { return PACKS; } };
