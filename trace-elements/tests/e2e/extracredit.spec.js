@@ -532,16 +532,24 @@ test('The Science of You slider shows the guess and the answer, with no verdict 
   await expect(page.locator('#live')).toHaveText('Your call: 25%. The study found about 1 in 4. Test.');
 });
 
+// The real content is private: the public repo has only content-sample. Check whichever folders are here.
+async function scienceOfYouContent() {
+  const { readFileSync, existsSync } = await import('node:fs');
+  return ['content', 'content-sample']
+    .map(dir => ({ dir, url: new URL(`../../../extracredit/${dir}/science-of-you.json`, import.meta.url) }))
+    .filter(({ url }) => existsSync(url))
+    .map(({ dir, url }) => ({ dir, text: readFileSync(url, 'utf8') }));
+}
+
 test('The Science of You cards use American English', async () => {
-  const { readFileSync } = await import('node:fs');
-  const text = readFileSync(new URL('../../../extracredit/content/science-of-you.json', import.meta.url), 'utf8');
-  expect(text).not.toMatch(/\bmaths\b/i);
+  const found = await scienceOfYouContent();
+  expect(found.length).toBeGreaterThan(0);
+  for (const { dir, text } of found) expect(text, dir).not.toMatch(/\bmaths\b/i);
 });
 
 test('The Science of You study cards have a short question of at most 25 words', async () => {
-  const { readFileSync } = await import('node:fs');
-  for (const dir of ['content', 'content-sample']) {
-    const data = JSON.parse(readFileSync(new URL(`../../../extracredit/${dir}/science-of-you.json`, import.meta.url), 'utf8'));
+  for (const { dir, text } of await scienceOfYouContent()) {
+    const data = JSON.parse(text);
     for (const c of data.cards.filter(c => c.kind !== 'myth')) {
       expect(typeof c.q, `${dir}: ${c.learned}`).toBe('string');
       expect(c.q.trim().split(/\s+/).length, `${dir}: ${c.q}`).toBeLessThanOrEqual(25);
@@ -671,9 +679,8 @@ test('The Science of You comes in packs: pick one, play only its cards, then the
 });
 
 test('The Science of You content: every card belongs to a pack, and the real packs have five cards each', async () => {
-  const { readFileSync } = await import('node:fs');
-  for (const dir of ['content', 'content-sample']) {
-    const data = JSON.parse(readFileSync(new URL(`../../../extracredit/${dir}/science-of-you.json`, import.meta.url), 'utf8'));
+  for (const { dir, text } of await scienceOfYouContent()) {
+    const data = JSON.parse(text);
     const ids = data.packs.map(p => p.id);
     expect(ids.length, dir).toBeGreaterThan(1);
     for (const c of data.cards) expect(ids, `${dir}: ${c.learned}`).toContain(c.pack);
