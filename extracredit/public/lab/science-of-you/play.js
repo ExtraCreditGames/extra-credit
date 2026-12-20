@@ -165,8 +165,8 @@ function myth(c) {
 // With two packs, offer the other one; with more, go back to the choice.
 function otherPack() {
   if (PACKS.length < 2) return [];
-  if (PACKS.length === 2) { const o = PACKS.find(p => p !== pack); return [h('button', { class: 'primary', text: 'Play the other pack', onclick: () => start(o) })]; }
-  return [h('button', { class: 'primary', text: 'Choose another pack', onclick: intro })];
+  if (PACKS.length === 2) { const o = PACKS.find(p => p !== pack); return [h('button', { text: 'Play the other pack', onclick: () => start(o) })]; }
+  return [h('button', { text: 'Choose another pack', onclick: intro })];
 }
 
 function end() {

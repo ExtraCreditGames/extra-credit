@@ -668,6 +668,9 @@ test('The Science of You comes in packs: pick one, play only its cards, then the
   await expect(page.locator('.refs li')).toHaveCount(1);
   // The footer already links home, so the end screen doesn't repeat it.
   await expect(page.locator('a[href="/"]')).toHaveCount(1);
+  // With two packs, neither end button is a solid black one: the round is over, nothing is pushed.
+  await expect(page.locator('.end-actions button')).toHaveText(['Play the other pack', 'Play again']);
+  await expect(page.locator('.end-actions button.primary')).toHaveCount(0);
   await page.getByRole('button', { name: 'Play the other pack' }).click();
   await expect(page.locator('#step')).toHaveText('1 of 1');
   await expect(page.locator('.claim')).toHaveText('b claim 1.');
@@ -687,6 +690,8 @@ test('The Science of You content: every card belongs to a pack, and the real pac
     for (const p of data.packs) expect(typeof p.hook, `${dir}: ${p.id} hook`).toBe('string');
     for (const id of ids) expect(data.cards.filter(c => c.pack === id).length, `${dir}: ${id}`).toBeGreaterThan(0);
     if (dir === 'content') expect(ids.map(id => data.cards.filter(c => c.pack === id).length)).toEqual([5, 5]);
+    // "Other people" read as vague on the card label; the real cards name the topic plainly.
+    if (dir === 'content') for (const c of data.cards) expect(c.topic, c.learned).not.toBe('Other people');
   }
 });
 
