@@ -25,14 +25,14 @@ body{margin:0;min-height:100vh;background:
 button,select,input,textarea{font:inherit;color:inherit}
 button,select{border:2px solid var(--lav);border-radius:999px;background:#fff;padding:.45em 1em;font-weight:650}
 button{cursor:pointer;transition:background .15s,transform .15s,border-color .15s}
-button:hover:not(:disabled){background:var(--lav2);border-color:#cdb8ea}
+@media (hover: hover) and (pointer: fine){button:hover:not(:disabled){background:var(--lav2);border-color:#cdb8ea}}
 button:active:not(:disabled){transform:translateY(1px)}
 button:disabled{opacity:.45;cursor:default}
 input,textarea,select{border:2px solid var(--lav);border-radius:12px;background:#fff}
 input:not([type=checkbox]):not([type=radio]),textarea{padding:.5em .7em;width:100%}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .primary{background:var(--hema);border-color:var(--hema);color:#fff}
-.primary:hover:not(:disabled){background:#5d3a93;border-color:#5d3a93}
+@media (hover: hover) and (pointer: fine){.primary:hover:not(:disabled){background:#5d3a93;border-color:#5d3a93}}
 .icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.3em}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -83,7 +83,7 @@ h1 span{color:var(--eosin)}
 /* Cards */
 .card,.slot{position:relative;display:block;width:100%;aspect-ratio:.72;padding:0;border-radius:clamp(5px,1vw,10px);font-weight:800}
 .card{background:var(--card);border:1px solid #e3d6cc;box-shadow:0 2px 4px rgba(42,24,64,.18);text-align:left;color:var(--black);overflow:hidden}
-.card:hover:not(:disabled){background:#fff;border-color:#cdb8ea}
+@media (hover: hover) and (pointer: fine){.card:hover:not(:disabled){background:#fff;border-color:#cdb8ea}}
 .card.red{color:var(--red)}
 .corner{position:absolute;top:4%;left:7%;display:flex;flex-direction:column;align-items:center;line-height:.95;font-size:clamp(11px,2vw,20px)}
 .corner b{font-weight:850}
@@ -92,7 +92,8 @@ h1 span{color:var(--eosin)}
 .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(18px,4.8vw,50px);line-height:1}
 .art{position:absolute;left:18%;right:18%;top:16%;bottom:14%;display:grid;place-items:center}
 .art svg{width:100%;height:100%}
-.back,.back:hover:not(:disabled){background:var(--back) center/cover,#4b2a7b;border:2px solid #fff;box-shadow:0 2px 4px rgba(42,24,64,.25)}
+.back{background:var(--back) center/cover,#4b2a7b;border:2px solid #fff;box-shadow:0 2px 4px rgba(42,24,64,.25)}
+@media (hover: hover) and (pointer: fine){.back:hover:not(:disabled){background:var(--back) center/cover,#4b2a7b;border:2px solid #fff;box-shadow:0 2px 4px rgba(42,24,64,.25)}}
 .slot{border:2px dashed #cdb8ea;background:rgba(255,255,255,.45);color:var(--hema2);text-align:center;display:grid;place-items:center;font-size:clamp(14px,3vw,30px);box-shadow:none}
 .slot svg{width:64%;height:auto;opacity:.38}
 .slot .sym{position:absolute;bottom:6%;left:0;right:0;font-size:.55em;opacity:.8}
@@ -153,7 +154,8 @@ dialog p,dialog li{line-height:1.5}
 .spot{cursor:pointer}
 .spot .mk circle{fill:#fff;stroke:var(--hema);stroke-width:2.5}
 .spot .mk text{font-size:12px;font-weight:850;fill:var(--hema);text-anchor:middle;dominant-baseline:central;font-family:inherit}
-.spot:hover .mk circle,.spot:focus .mk circle{fill:#ffd76a}
+.spot:focus .mk circle{fill:#ffd76a}
+@media (hover: hover) and (pointer: fine){.spot:hover .mk circle{fill:#ffd76a}}
 .spot:focus{outline:none}
 .spot:focus-visible .mk circle{stroke:var(--focus);stroke-width:4}
 .spot.is-right .mk circle{fill:var(--teal);stroke:var(--teal)}
@@ -203,7 +205,7 @@ legend{font-weight:800;color:var(--hema);padding:0 4px}
 .foot a{color:var(--hema);font-weight:750}
 .ec-badge{width:20px;height:20px;vertical-align:-5px;margin-right:5px}
 .linkish{border:none;background:none;padding:0;color:var(--hema);text-decoration:underline;font-weight:750;font-size:inherit}
-.linkish:hover:not(:disabled){background:none}
+@media (hover: hover) and (pointer: fine){.linkish:hover:not(:disabled){background:none}}
 .promises{padding-left:1.2em}
 .promises li{margin:.4em 0}
 .fine{font-size:.85rem;color:var(--ink2)}

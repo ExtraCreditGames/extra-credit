@@ -29,17 +29,15 @@ main p, .foot { background: var(--paper); }
 .label { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin: 0 0 6px; }
 a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 2px; }
 button { font: inherit; color: var(--ink); background: var(--tile); border: 2px solid var(--ink); padding: 11px 14px; min-height: 48px; font-weight: 700; cursor: pointer; }
-button:hover:not(:disabled) { box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); }
+@media (hover: hover) and (pointer: fine) { button:hover:not(:disabled) { box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); } }
 button:disabled { cursor: default; }
 button.primary { background: var(--ink); color: var(--paper); width: 100%; font-weight: 800; margin-top: 4px; }
 button.primary:disabled { background: var(--tile); color: var(--soft); border-color: var(--soft); }
-@media (prefers-reduced-motion: reduce) { button:hover:not(:disabled) { transform: none; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) { button:hover:not(:disabled) { transform: none; } }
 /* study: one word per box */
-.study-words { display: grid; gap: 10px; margin: 6px 0 16px; }
-.study-words button { font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; padding: 16px; text-align: left; display: flex; justify-content: space-between; align-items: center; }
-.study-words button::after { content: ''; width: 1.2em; text-align: center; color: var(--game); }
-.study-words button[aria-pressed=true] { border-color: var(--game); background: var(--game-soft); }
-.study-words button[aria-pressed=true]::after { content: '✓'; }
+.study-words { list-style: none; padding: 0; display: grid; gap: 10px; margin: 6px 0 14px; }
+.study-words li { font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; padding: 14px 16px; background: var(--tile); border: 2px solid var(--ink); border-left: 8px solid var(--game); }
+.tip { font-style: italic; }
 /* recall choices */
 .formats { display: grid; gap: 10px; }
 .formats button.format { display: grid; gap: 2px; width: 100%; text-align: left; padding: 14px 16px 14px 18px; border-left: 8px solid var(--game); }
@@ -51,7 +49,7 @@ button.primary:disabled { background: var(--tile); color: var(--soft); border-co
 .grid button { padding: 8px 4px; font-size: .95rem; overflow-wrap: anywhere; }
 .grid button[aria-pressed=true] { background: var(--game); color: var(--paper); border-color: var(--game); }
 .grid button:disabled { color: var(--soft); border-color: var(--soft); }
-/* write them down */
+/* write them down, and with a hint */
 .write { display: grid; gap: 10px; margin: 4px 0 14px; }
 .field { display: grid; gap: 2px; }
 .field label { font-weight: 700; font-size: .9rem; background: var(--paper); width: fit-content; }
@@ -63,3 +61,8 @@ button.primary:disabled { background: var(--tile); color: var(--soft); border-co
 .result-words .tag { font-size: .85rem; font-weight: 700; color: var(--muted); }
 .result-words li.got { background: var(--okbg); border-color: var(--ok); }
 .result-words li.got .tag { color: var(--ok); }
+.result-words .typed { font-weight: 500; color: var(--muted); }
+.result-words li.got .typed { color: var(--ink); }
+h2 { font-size: 1.1rem; font-weight: 800; margin: 4px 0 6px; background: var(--paper); width: fit-content; }
+.extra-words { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.extra-words li { background: var(--tile); border: 2px solid var(--soft); padding: 4px 10px; font-weight: 700; }

@@ -32,10 +32,10 @@ p { margin: 0 0 10px; }
 .exp p:last-child { margin: 0; }
 .ask { font-weight: 800; font-size: 1.15rem; line-height: 1.3; margin: 0 0 12px; }
 button { font: inherit; color: var(--ink); background: var(--tile); border: 2px solid var(--ink); padding: 11px 14px; min-height: 48px; font-weight: 700; cursor: pointer; }
-button:hover:not(:disabled) { box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); }
+@media (hover: hover) and (pointer: fine) { button:hover:not(:disabled) { box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); } }
 button:disabled { cursor: default; }
 button.primary { background: var(--ink); color: var(--paper); width: 100%; font-weight: 800; }
-@media (prefers-reduced-motion: reduce) { button:hover:not(:disabled) { transform: none; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) { button:hover:not(:disabled) { transform: none; } }
 .options { display: grid; gap: 8px; margin-bottom: 12px; }
 .options button { text-align: left; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
 .options button.right { background: var(--okbg); border-color: var(--ok); }

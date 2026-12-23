@@ -30,10 +30,10 @@ button, .btn {
   font: inherit; font-weight: 750; color: var(--ink); background: var(--tile);
   border: 2.5px solid var(--line); padding: 7px 14px; cursor: pointer; text-decoration: none; display: inline-block;
 }
-button:hover:not(:disabled), .btn:hover { box-shadow: 3px 3px 0 var(--line); transform: translate(-1px, -1px); }
+@media (hover: hover) and (pointer: fine) { button:hover:not(:disabled), .btn:hover { box-shadow: 3px 3px 0 var(--line); transform: translate(-1px, -1px); } }
 button:disabled { opacity: .45; cursor: not-allowed; }
 button.primary { background: var(--ink); color: var(--paper); }
-@media (prefers-reduced-motion: reduce) { button:hover:not(:disabled), .btn:hover { transform: none; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) { button:hover:not(:disabled), .btn:hover { transform: none; } }
 
 .top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
        max-width: 900px; width: 100%; margin: 0 auto; padding: 14px 16px 6px; }
