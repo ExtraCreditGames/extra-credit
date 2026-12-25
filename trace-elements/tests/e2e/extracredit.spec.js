@@ -249,7 +249,7 @@ test('fr about: privacy, AI note and back link in French', async ({ page }) => {
   expect(privacy).toMatch(/pas de suivi/);
   expect(privacy).toMatch(/Cloudflare.*adresse IP/);
   expect(privacy).toMatch(/combien de fois les pages sont visitées/);
-  await expect(page.locator('#questions')).toContainText('pas encore été relues par un enseignant');
+  await expect(page.locator('#questions')).toContainText('écrites avec l’aide d’outils d’IA');
   await expect(page.locator('a[href="/fr/"]').first()).toBeVisible();
   expect(await page.locator('main').innerText()).not.toMatch(/ [:;!?»]/); // French spacing uses narrow no-break spaces
 });
