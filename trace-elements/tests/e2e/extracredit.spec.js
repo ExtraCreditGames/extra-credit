@@ -774,7 +774,7 @@ const RESEARCH_GAMES = {
   misconceptions: ['Trace Elements', 'Expédition SVT', 'À sa place'],
   mistakes: ['Trace Elements', 'Expédition SVT', 'By Definition'],
   choice: ['Cellitaire', 'Trace Elements'],
-  hints: ['Daily Logic'],
+  hints: ['Six of One'],
   vocabulary: ['By Definition'],
   touch: ['By Definition'],
 };
