@@ -364,6 +364,11 @@ test('word bank: every word has a category; five categories a day; decoys outsid
   expect(bank.length).toBeGreaterThanOrEqual(200);
   expect(cats.length).toBeGreaterThanOrEqual(15);
   expect(new Set(bank).size).toBe(bank.length);
+  // No word from a clinical memory test's own list (Memory Alteration Test; the six Mini-Cog versions).
+  const clinical = ['cherry', 'axe', 'elephant', 'piano', 'green', 'hammer', 'yellow',
+    'banana', 'sunrise', 'chair', 'leader', 'season', 'table', 'village', 'kitchen', 'baby', 'river',
+    'nation', 'finger', 'captain', 'garden', 'picture', 'daughter', 'heaven', 'mountain'];
+  expect(bank.filter(w => clinical.includes(w))).toEqual([]);
   for (const w of bank) {
     expect(w).toMatch(/^[a-z]{4,8}$/);
     expect(cats).toContain(cat[w]);
