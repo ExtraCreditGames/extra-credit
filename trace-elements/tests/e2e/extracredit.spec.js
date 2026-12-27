@@ -760,12 +760,13 @@ test('the game formerly called ChemSweeper: old links redirect, and no page name
 });
 
 // The research page: every section and reference, checked against docs/research-page-notes.md (private).
-const RESEARCH_ANCHORS = ['retrieval', 'spacing', 'feedback', 'misconceptions', 'mistakes', 'choice', 'hints', 'vocabulary', 'touch'];
+const RESEARCH_ANCHORS = ['retrieval', 'spacing', 'feedback', 'misconceptions', 'mistakes', 'choice', 'hints', 'vocabulary', 'touch', 'plain'];
 const RESEARCH_DOIS = [
   '10.1111/j.1467-9280.2006.01693.x', '10.3102/0034654316689306', '10.1037/0033-2909.132.3.354', '10.1177/2372732215624708',
   '10.3102/003465430298487', '10.1037/a0031026', '10.1002/(SICI)1098-2736(199803)35:3<265::AID-TEA3>3.0.CO;2-P', '10.3102/0034654317726529',
   '10.1037/a0015729', '10.1146/annurev-psych-010416-044022', '10.1037/0033-2909.134.2.270', '10.1111/j.1469-7610.1976.tb00381.x',
   '10.1007/s40593-015-0089-1', '10.1002/rrq.163', '10.3389/fpsyg.2019.03087', '10.1007/978-3-540-73279-2_104', '10.1145/3025453.3025603',
+  '10.1016/j.ijmedinf.2010.05.001',
 ].map(d => `https://doi.org/${d}`);
 const RESEARCH_GAMES = {
   retrieval: ['Cellitaire', 'Trace Elements', 'Expédition SVT', 'By Definition'],
@@ -777,6 +778,7 @@ const RESEARCH_GAMES = {
   hints: ['Six of One'],
   vocabulary: ['By Definition'],
   touch: ['By Definition'],
+  plain: ['By Definition', 'Six of One', 'Make It Count'],
 };
 const researchLinks = (page) => page.locator('ol.refs a').evaluateAll(as => as.map(a => a.getAttribute('href')));
 
